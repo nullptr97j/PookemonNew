@@ -1,0 +1,41 @@
+package io.github.utp.juego;
+
+import io.github.utp.entidad.Jugador;
+import io.github.utp.sistemas.Textura;
+
+public class JugadorSkin {
+    private Jugador.Genero genero;
+    private Animaciones animaciones;
+    private Textura sprite;
+
+    public static final String ANIM_FRENTE  = "frente";
+    public static final String ANIM_DETRAS  = "detras";
+    public static final String ANIM_COSTADO = "costado";
+
+    public JugadorSkin(
+        Jugador.Genero genero,
+        Textura sprite,
+        Textura[] frames
+    ) {
+        this.sprite = sprite;
+        this.genero = genero;
+
+        animaciones = new Animaciones(frames);
+        animaciones.agregarAnimacion(ANIM_FRENTE,  0, 4).conDescanzo(true);
+        animaciones.agregarAnimacion(ANIM_DETRAS,  4, 4).conDescanzo(true);
+        animaciones.agregarAnimacion(ANIM_COSTADO, 8, 4).conDescanzo(true);
+        animaciones.setTiempoFrame(8);
+    }
+
+    public Jugador.Genero getGenero() {
+        return genero;
+    }
+
+    public Textura getSprite() {
+        return sprite;
+    }
+
+    public Animaciones getAnimaciones() {
+        return animaciones;
+    }
+}
