@@ -34,8 +34,9 @@ public class Main extends Game {
         Escena escena = null;
         if (screen != null) escena = (Escena)screen;
 
-        juego.actualizar();
-        if (escena != null) escena.update(Gdx.graphics.getDeltaTime());
+        float dt = Gdx.graphics.getDeltaTime();
+        juego.actualizar(dt);
+        if (escena != null) escena.update(dt);
 
         ScreenUtils.clear(Color.BLACK);
         SpriteBatch batch = juego.getSpriteBatch();

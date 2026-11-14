@@ -15,15 +15,16 @@ public class Estadio extends Escena {
     @Override    
     public void mostrar() {
         setFondo(Sprites.ESTADIO);
-        entidades.add(
-            new Jugador(
-                juego.getEntrada(),
-                juego.getSkinElejido()
-            )
+
+        Jugador jugador = new Jugador(
+            juego.getEntrada(),
+            juego.getCinematica(),
+            juego.getSkinElejido()
         );
+        entidades.add(jugador);
 
         entidades.add(
-            new Oponente(juego)
+            new Oponente(juego, jugador)
         );
     }
 }

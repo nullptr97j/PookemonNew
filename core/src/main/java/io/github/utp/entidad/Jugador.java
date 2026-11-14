@@ -6,6 +6,7 @@ import io.github.utp.juego.JugadorSkin;
 import io.github.utp.juego.Entrada.Boton;
 import io.github.utp.recursos.EstadioMapa;
 import io.github.utp.sistemas.Direccion;
+import io.github.utp.sistemas.cinematica.Cinematica;
 
 public class Jugador extends Humano {
     public enum Genero {
@@ -28,12 +29,14 @@ public class Jugador extends Humano {
     private static float HITBOX_LARGO = 6.0f;
 
     private final Entrada entrada;
+    private final Cinematica cinematica;
 
     // Estado de movimiento, encapsulado en una dirección
     private Direccion direccionActual = Direccion.NINGUNA;
 
     public Jugador(
         Entrada entrada,
+        Cinematica cinematica,
         JugadorSkin skin
     ) {
         super(
@@ -41,6 +44,7 @@ public class Jugador extends Humano {
             skin.getAnimaciones()
         );
         this.entrada = entrada;
+        this.cinematica = cinematica;
         aplicarDireccion(Direccion.ABAJO, false);
     }
 
@@ -88,6 +92,8 @@ public class Jugador extends Humano {
 
     /** Lee la intención de movimiento del jugador a partir de la entrada actual. */
     private Direccion leerDireccion() {
+        if (cinematica.corriendo()) return Direccion.NINGUNA;
+
         if (entrada.botonSostenido(Boton.Left))  return Direccion.IZQUIERDA;
         if (entrada.botonSostenido(Boton.Right)) return Direccion.DERECHA;
         if (entrada.botonSostenido(Boton.Up))    return Direccion.ARRIBA;

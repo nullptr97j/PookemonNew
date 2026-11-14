@@ -7,12 +7,14 @@ import io.github.utp.entidad.Jugador;
 import io.github.utp.recursos.Fuente;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.Camara;
+import io.github.utp.sistemas.cinematica.Cinematica;
 import io.github.utp.ui.Ui;
 
 public class Juego {
     private SpriteBatch batch;
     private Camara camera = new Camara();
     private Entrada entrada = new Entrada();
+    private Cinematica cinematica = new Cinematica();
     private Ui ui = new Ui();
     private Fuente fuente;
 
@@ -62,7 +64,7 @@ public class Juego {
         return getSkin(skinElejido.getGenero().opuesto());
     }
 
-    public void actualizar() {
+    public void actualizar(float dt) {
         if (nuevaEscena != null) {
             ui.limpiarMenus();
             main.setScreen(nuevaEscena);
@@ -71,6 +73,7 @@ public class Juego {
         }
 
         ui.actualizar(entrada);
+        cinematica.actualizar(dt);
     }
 
     public void cambiarEscena(Escena escena) {
@@ -83,6 +86,10 @@ public class Juego {
 
     public Camara getCamara() {
         return camera;
+    }
+
+    public Cinematica getCinematica() {
+        return cinematica;
     }
 
     public SpriteBatch getSpriteBatch() {

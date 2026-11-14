@@ -1,0 +1,46 @@
+package io.github.utp.sistemas.cinematica;
+
+import java.util.ArrayList;
+
+public class Cinematica {
+    private ArrayList<CinemaPaso> pasos = new ArrayList<>();
+    private int index = 0;
+    private CinemaPaso actual;
+    private boolean terminado = false;
+    private boolean corriendo = false;
+
+    public Cinematica add(CinemaPaso paso) {
+        pasos.add(paso);
+        return this;
+    }
+
+    public void comenzar() {
+        index = 0;
+        terminado = false;
+        corriendo = true;
+        advanzar();
+    }
+
+    public void actualizar(float dt) {
+        if (terminado || actual == null) return;
+        actual.actualizar(dt);
+        if (actual.terminado()) {
+            actual.terminar();
+            advanzar();
+        }
+    }
+
+    private void advanzar() {
+        if (index >= pasos.size()) {
+            terminado = true;
+            corriendo = false;
+            actual = null;
+            return;
+        }
+        actual = pasos.get(index++);
+        actual.comenzar();
+    }
+
+    public boolean corriendo() { return corriendo; }
+    public boolean terminado() { return terminado; }
+}
