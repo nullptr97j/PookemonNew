@@ -27,6 +27,10 @@ public class Ui {
     }
 
     private void mandarDireccion(Direccion direccion) {
+        if (!menus.isEmpty()) {
+            Audio.CLICK_SFX.reproducir();
+        }
+
         for (Menu menu : menus) {
             menu.mover(direccion);
         }
@@ -53,7 +57,7 @@ public class Ui {
             case A:
                 if (menuSeleccionadoId != -1) {
                     if (menus.get(menuSeleccionadoId).confirmar()) {
-                        Audio.CLICK_SFX.play();
+                        Audio.CLICK_SFX.reproducir();
                     }
                 }
             break;

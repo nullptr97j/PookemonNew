@@ -8,15 +8,28 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.utp.sistemas.Textura;
 
 public class Fuente {
-    private HashMap<Character, Textura> caracteres = new HashMap<>();
+    class CaracterSprite {
+        Textura caracter;
+        Textura borde;
+
+        public CaracterSprite(Textura caracter, Textura borde) {
+            this.caracter = caracter;
+            this.borde = borde;
+        }
+    }
+
+    private HashMap<Character, CaracterSprite> caracteres = new HashMap<>();
     private int lineaEspacio;
+
+    public static final Color COLOR = Color.WHITE;
+    public static final Color COLOR_BORDE = Color.DARK_GRAY;
 
     public Fuente(
         Textura textura,
         String caracteres
     ) {
         int x = 0;
-        int alto = textura.getAlto();
+        int alto = textura.getAlto() / 2;
         lineaEspacio = alto + 1;
 
         for (int i = 0; i < caracteres.length(); i++) {
@@ -32,10 +45,13 @@ public class Fuente {
             } while (textura.getColorPixel(x, 0).equals(Color.RED) != true);
 
             x++;
-            int ancho = x - antesX;
+            int ancho = x - antesX - 1;
             this.caracteres.put(
                 c,
-                textura.cortar(antesX, 0, ancho - 1, alto)
+                new CaracterSprite(
+                    textura.cortar(antesX, 0, ancho, alto),
+                    textura.cortar(antesX, alto, ancho, alto)
+                )
             );
         }
     }
@@ -45,7 +61,7 @@ public class Fuente {
         for (int i = 0; i < texto.length(); i++) {
             char c = texto.charAt(i);
 
-            Textura caracterTextura = this.caracteres.get(c);
+            Textura caracterTextura = this.caracteres.get(c).caracter;
             if (caracterTextura != null) {
                 ancho += caracterTextura.getAncho();
             }
@@ -58,6 +74,24 @@ public class Fuente {
         String texto,
         int x, int y
     ) {
+        dibujarTexto(
+            batch,
+            texto,
+            x, y,
+            COLOR,
+            COLOR_BORDE
+        );
+    }
+
+    public void dibujarTexto(
+        SpriteBatch batch,
+        String texto,
+        int x, int y,
+        Color color,
+        Color colorBorde
+    ) {
+        Color colorAnterior = batch.getColor();
+
         int xOriginal = x;
         for (int i = 0; i < texto.length(); i++) {
             char c = texto.charAt(i);
@@ -66,12 +100,18 @@ public class Fuente {
                 y += lineaEspacio;
                 continue;
             }
+            
+            CaracterSprite sprite = this.caracteres.get(c);
+            if (sprite != null) {
+                batch.setColor(colorBorde);
+                sprite.borde.dibujar(batch, x, y);
 
-            Textura caracterTextura = this.caracteres.get(c);
-            if (caracterTextura != null) {
-                caracterTextura.dibujar(batch, x, y);
-                x += caracterTextura.getAncho();
+                batch.setColor(color);
+                sprite.caracter.dibujar(batch, x, y);
+                x += sprite.caracter.getAncho();
             }
         }
+
+        batch.setColor(colorAnterior);
     }
 }

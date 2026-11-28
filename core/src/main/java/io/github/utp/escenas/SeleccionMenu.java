@@ -5,6 +5,7 @@ import io.github.utp.Consts;
 import io.github.utp.entidad.Jugador;
 import io.github.utp.juego.Escena;
 import io.github.utp.juego.Juego;
+import io.github.utp.recursos.Audio;
 import io.github.utp.recursos.Fuente;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.ui.MenuHorizontal;
@@ -35,6 +36,8 @@ public class SeleccionMenu extends Escena {
 
         juego.getUi().limpiarMenus();
         juego.getUi().agregarMenu(menu);
+
+        Audio.MENU_MUS.reproducir();
     }
 
     @Override

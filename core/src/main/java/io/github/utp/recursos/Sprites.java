@@ -30,41 +30,41 @@ public final class Sprites {
             pixmaps[i] = pages[i].getTextureData().consumePixmap();
         }
 
-        ALERTA = region(0, 1004, 1, 14, 14);
+        ALERTA = region(0, 1647, 1, 14, 14);
         ESTADIO = region(0, 1, 1, 240, 160);
         FONDO_MENU = region(0, 243, 1, 240, 160);
-        FUENTE = region(0, 1020, 1, 641, 12);
+        FUENTE = region(0, 596, 1, 641, 24);
         JUGADOR_HOMBRE_SPRITE = region(0, 485, 1, 36, 55);
         JUGADOR_MUJER_SPRITE = region(0, 523, 1, 37, 55);
         POKEBOLA = region(0, 562, 1, 32, 30);
 
         JUGADOR_HOMBRE_FRAMES = new Textura[] {
-            region(0, 596, 1, 15, 24),
-            region(0, 613, 1, 15, 24),
-            region(0, 630, 1, 15, 24),
-            region(0, 647, 1, 15, 24),
-            region(0, 664, 1, 15, 24),
-            region(0, 681, 1, 15, 24),
-            region(0, 698, 1, 15, 24),
-            region(0, 715, 1, 15, 24),
-            region(0, 732, 1, 15, 24),
-            region(0, 749, 1, 15, 24),
-            region(0, 766, 1, 15, 24),
-            region(0, 783, 1, 15, 24),
+            region(0, 1239, 1, 15, 24),
+            region(0, 1256, 1, 15, 24),
+            region(0, 1273, 1, 15, 24),
+            region(0, 1290, 1, 15, 24),
+            region(0, 1307, 1, 15, 24),
+            region(0, 1324, 1, 15, 24),
+            region(0, 1341, 1, 15, 24),
+            region(0, 1358, 1, 15, 24),
+            region(0, 1375, 1, 15, 24),
+            region(0, 1392, 1, 15, 24),
+            region(0, 1409, 1, 15, 24),
+            region(0, 1426, 1, 15, 24),
         };
         JUGADOR_MUJER_FRAMES = new Textura[] {
-            region(0, 800, 1, 15, 24),
-            region(0, 817, 1, 15, 24),
-            region(0, 834, 1, 15, 24),
-            region(0, 851, 1, 15, 24),
-            region(0, 868, 1, 15, 24),
-            region(0, 885, 1, 15, 24),
-            region(0, 902, 1, 15, 24),
-            region(0, 919, 1, 15, 24),
-            region(0, 936, 1, 15, 24),
-            region(0, 953, 1, 15, 24),
-            region(0, 970, 1, 15, 24),
-            region(0, 987, 1, 15, 24),
+            region(0, 1443, 1, 15, 24),
+            region(0, 1460, 1, 15, 24),
+            region(0, 1477, 1, 15, 24),
+            region(0, 1494, 1, 15, 24),
+            region(0, 1511, 1, 15, 24),
+            region(0, 1528, 1, 15, 24),
+            region(0, 1545, 1, 15, 24),
+            region(0, 1562, 1, 15, 24),
+            region(0, 1579, 1, 15, 24),
+            region(0, 1596, 1, 15, 24),
+            region(0, 1613, 1, 15, 24),
+            region(0, 1630, 1, 15, 24),
         };
         CAJA_FRAMES = new Textura[] {
             region(0, 1663, 1, 8, 8),

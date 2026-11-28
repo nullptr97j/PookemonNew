@@ -42,7 +42,7 @@ public class Oponente extends Humano {
         this.cinematica = juego.getCinematica();
         cinematica
         .add(new AccionPaso(() -> {
-            Audio.NOTIFICACION_SFX.play();
+            Audio.NOTIFICACION_SFX.reproducir();
             aplicarDireccion(Direccion.IZQUIERDA, false);
             mostrarNotificacion = true;
         }))
