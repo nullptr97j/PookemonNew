@@ -7,8 +7,10 @@ import io.github.utp.juego.JugadorSkin;
 import io.github.utp.recursos.Recursos;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.FabricaEscena;
+import io.github.utp.sistemas.GestorEscenas;
 import io.github.utp.sistemas.cinematica.Cinematica;
 import io.github.utp.sistemas.cinematica.DialogoPaso;
+import io.github.utp.sistemas.transiciones.TransicionBatalla;
 import io.github.utp.ui.CajaDialogo;
 
 public class Estadio extends Escena {
@@ -16,21 +18,25 @@ public class Estadio extends Escena {
     public static final FabricaEscena FABRICA = (juego, gestor) -> 
         new Estadio(
             juego.getEntrada(),
-            juego.getCinematica()
+            juego.getCinematica(),
+            gestor
         );
 
     private Entrada entrada;
     private Cinematica cinematica;
+    private GestorEscenas gestorEscenas;
 
     public Estadio(
         Entrada entrada,
-        Cinematica cinematica
+        Cinematica cinematica,
+        GestorEscenas gestorEscenas
     ) {
         this.entrada = entrada;
         this.cinematica = cinematica;
+        this.gestorEscenas = gestorEscenas;
     }
 
-    @Override    
+    @Override
     public void mostrar() {
         setFondo(Sprites.ESTADIO);
 
@@ -52,7 +58,10 @@ public class Estadio extends Escena {
 
         DialogoPaso pasoDialogo = new DialogoPaso();
     
-        cajaDialogo.setOnCerrar(pasoDialogo::marcarTerminado);
+        cajaDialogo.setOnCerrar(() -> {
+            gestorEscenas.cambiarConTransicion(Batalla.FABRICA, new TransicionBatalla());
+            //pasoDialogo.marcarTerminado();
+        });
 
         Oponente oponente = new Oponente(cinematica, skinOponente, jugador, pasoDialogo);
         oponente.setObservadorDialogo(cajaDialogo);
