@@ -4,6 +4,7 @@ import io.github.utp.entidad.*;
 import io.github.utp.juego.Entrada;
 import io.github.utp.juego.Escena;
 import io.github.utp.juego.JugadorSkin;
+import io.github.utp.recursos.Audio;
 import io.github.utp.recursos.Recursos;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.FabricaEscena;
@@ -59,6 +60,7 @@ public class Estadio extends Escena {
         DialogoPaso pasoDialogo = new DialogoPaso();
     
         cajaDialogo.setOnCerrar(() -> {
+            Audio.BATALLA_MUS.reproducir();
             gestorEscenas.cambiarConTransicion(Batalla.FABRICA, new TransicionBatalla());
             //pasoDialogo.marcarTerminado();
         });
