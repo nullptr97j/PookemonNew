@@ -4,13 +4,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Interpolation;
 
 import io.github.utp.Consts;
-import io.github.utp.juego.Juego;
 import io.github.utp.juego.JugadorSkin;
 import io.github.utp.recursos.Audio;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.Direccion;
+import io.github.utp.sistemas.ObservadorDialogo;
 import io.github.utp.sistemas.cinematica.AccionPaso;
 import io.github.utp.sistemas.cinematica.Cinematica;
+import io.github.utp.sistemas.cinematica.DialogoPaso;
 import io.github.utp.sistemas.cinematica.EsperaPaso;
 import io.github.utp.sistemas.cinematica.MoverPaso;
 import io.github.utp.sistemas.cinematica.TweenPaso;
@@ -22,24 +23,27 @@ public class Oponente extends Humano {
     private boolean notadoJugador = false;
     private boolean mostrarNotificacion = false;
 
+    private ObservadorDialogo observadorDialogo;
+
     private static final float POSICION_ENFRENTAMIENTO_X = 80.0f;
     private float altertaY = 16.0f;
 
     public Oponente(
-        Juego juego,
-        Jugador jugador
+        Cinematica cinematica,
+        JugadorSkin skinOponente,
+        Jugador jugador,
+        DialogoPaso pasoDialogo
     ) {
         super(
             new EntidadBuilder()
                 .conPosicion(Consts.ANCHO - Jugador.POSICION_INICIAL_X - 15.0f, Jugador.POSICION_INICIAL_Y),
-            juego.getSkinOponente().getAnimaciones()
+            skinOponente.getAnimaciones()
         );
-        skinOponente = juego.getSkinOponente();
         aplicarDireccion(Direccion.DERECHA, false);
 
         float destinoX = Consts.ANCHO - Jugador.POSICION_INICIAL_X - POSICION_ENFRENTAMIENTO_X - 4.0f;
         this.jugador = jugador;
-        this.cinematica = juego.getCinematica();
+        this.cinematica = cinematica;
         cinematica
         .add(new AccionPaso(() -> {
             Audio.NOTIFICACION_SFX.reproducir();
@@ -94,7 +98,27 @@ public class Oponente extends Humano {
                     aplicarDireccion(Direccion.IZQUIERDA, false);
                 }));
             }
-        }));
+        }))
+        .add(new AccionPaso(() -> {
+            notificarDialogo(new String[] {
+                "¡Hola, " + jugador.getSkin().getNombre() + "!",
+                "¡Que gusto verte en el estadio Pokémon!",
+                "¿Hm, Te gustaría tener una batalla Pokémon?",
+                "¡Claro! Preparate, ¡he estado entrenando!"
+            });
+        }))
+        .add(pasoDialogo);
+    }
+
+    public void setObservadorDialogo(ObservadorDialogo observadorDialogo) {
+        this.observadorDialogo = observadorDialogo;
+    }
+
+    
+    private void notificarDialogo(String mensajes[]) {
+        if (this.observadorDialogo != null) {
+            this.observadorDialogo.onMensajes(mensajes);
+        }
     }
 
     public void actualizar(float dt) {

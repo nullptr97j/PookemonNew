@@ -7,16 +7,19 @@ public class JugadorSkin {
     private Jugador.Genero genero;
     private Animaciones animaciones;
     private Textura sprite;
+    private String nombre;
 
     public static final String ANIM_FRENTE  = "frente";
     public static final String ANIM_DETRAS  = "detras";
     public static final String ANIM_COSTADO = "costado";
 
     public JugadorSkin(
+        String nombre,
         Jugador.Genero genero,
         Textura sprite,
         Textura[] frames
     ) {
+        this.nombre = nombre;
         this.sprite = sprite;
         this.genero = genero;
 
@@ -25,6 +28,10 @@ public class JugadorSkin {
         animaciones.agregarAnimacion(ANIM_DETRAS,  4, 4).conDescanzo(true);
         animaciones.agregarAnimacion(ANIM_COSTADO, 8, 4).conDescanzo(true);
         animaciones.setTiempoFrame(8);
+    }
+
+    public String getNombre() {
+        return nombre;
     }
 
     public Jugador.Genero getGenero() {

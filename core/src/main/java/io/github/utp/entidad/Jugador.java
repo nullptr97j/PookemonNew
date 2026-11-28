@@ -30,8 +30,8 @@ public class Jugador extends Humano {
 
     private final Entrada entrada;
     private final Cinematica cinematica;
+    private final JugadorSkin skin;
 
-    // Estado de movimiento, encapsulado en una dirección
     private Direccion direccionActual = Direccion.NINGUNA;
 
     public Jugador(
@@ -45,6 +45,7 @@ public class Jugador extends Humano {
         );
         this.entrada = entrada;
         this.cinematica = cinematica;
+        this.skin = skin;
         aplicarDireccion(Direccion.ABAJO, false);
     }
 
@@ -99,5 +100,9 @@ public class Jugador extends Humano {
         if (entrada.botonSostenido(Boton.Up))    return Direccion.ARRIBA;
         if (entrada.botonSostenido(Boton.Down))  return Direccion.ABAJO;
         return Direccion.NINGUNA;
+    }
+
+    public JugadorSkin getSkin() {
+        return skin;
     }
 }

@@ -11,11 +11,14 @@ public final class Sprites {
     public static final Pixmap[] pixmaps = new Pixmap[PAGE_COUNT];
 
     public static Textura ALERTA;
+    public static Textura CAJA_DIALOGO;
     public static Textura ESTADIO;
+    public static Textura FLECHA;
     public static Textura FONDO_MENU;
     public static Textura FUENTE;
     public static Textura JUGADOR_HOMBRE_SPRITE;
     public static Textura JUGADOR_MUJER_SPRITE;
+    public static Textura PIXEL_BLANCO;
     public static Textura POKEBOLA;
     public static Textura[] JUGADOR_HOMBRE_FRAMES;
     public static Textura[] JUGADOR_MUJER_FRAMES;
@@ -30,52 +33,55 @@ public final class Sprites {
             pixmaps[i] = pages[i].getTextureData().consumePixmap();
         }
 
-        ALERTA = region(0, 1647, 1, 14, 14);
+        ALERTA = region(0, 1891, 1, 14, 14);
+        CAJA_DIALOGO = region(0, 562, 1, 238, 42);
         ESTADIO = region(0, 1, 1, 240, 160);
+        FLECHA = region(0, 1997, 1, 7, 7);
         FONDO_MENU = region(0, 243, 1, 240, 160);
-        FUENTE = region(0, 596, 1, 641, 24);
+        FUENTE = region(0, 836, 1, 645, 24);
         JUGADOR_HOMBRE_SPRITE = region(0, 485, 1, 36, 55);
         JUGADOR_MUJER_SPRITE = region(0, 523, 1, 37, 55);
-        POKEBOLA = region(0, 562, 1, 32, 30);
+        PIXEL_BLANCO = region(0, 2006, 1, 1, 1);
+        POKEBOLA = region(0, 802, 1, 32, 30);
 
         JUGADOR_HOMBRE_FRAMES = new Textura[] {
-            region(0, 1239, 1, 15, 24),
-            region(0, 1256, 1, 15, 24),
-            region(0, 1273, 1, 15, 24),
-            region(0, 1290, 1, 15, 24),
-            region(0, 1307, 1, 15, 24),
-            region(0, 1324, 1, 15, 24),
-            region(0, 1341, 1, 15, 24),
-            region(0, 1358, 1, 15, 24),
-            region(0, 1375, 1, 15, 24),
-            region(0, 1392, 1, 15, 24),
-            region(0, 1409, 1, 15, 24),
-            region(0, 1426, 1, 15, 24),
+            region(0, 1483, 1, 15, 24),
+            region(0, 1500, 1, 15, 24),
+            region(0, 1517, 1, 15, 24),
+            region(0, 1534, 1, 15, 24),
+            region(0, 1551, 1, 15, 24),
+            region(0, 1568, 1, 15, 24),
+            region(0, 1585, 1, 15, 24),
+            region(0, 1602, 1, 15, 24),
+            region(0, 1619, 1, 15, 24),
+            region(0, 1636, 1, 15, 24),
+            region(0, 1653, 1, 15, 24),
+            region(0, 1670, 1, 15, 24),
         };
         JUGADOR_MUJER_FRAMES = new Textura[] {
-            region(0, 1443, 1, 15, 24),
-            region(0, 1460, 1, 15, 24),
-            region(0, 1477, 1, 15, 24),
-            region(0, 1494, 1, 15, 24),
-            region(0, 1511, 1, 15, 24),
-            region(0, 1528, 1, 15, 24),
-            region(0, 1545, 1, 15, 24),
-            region(0, 1562, 1, 15, 24),
-            region(0, 1579, 1, 15, 24),
-            region(0, 1596, 1, 15, 24),
-            region(0, 1613, 1, 15, 24),
-            region(0, 1630, 1, 15, 24),
+            region(0, 1687, 1, 15, 24),
+            region(0, 1704, 1, 15, 24),
+            region(0, 1721, 1, 15, 24),
+            region(0, 1738, 1, 15, 24),
+            region(0, 1755, 1, 15, 24),
+            region(0, 1772, 1, 15, 24),
+            region(0, 1789, 1, 15, 24),
+            region(0, 1806, 1, 15, 24),
+            region(0, 1823, 1, 15, 24),
+            region(0, 1840, 1, 15, 24),
+            region(0, 1857, 1, 15, 24),
+            region(0, 1874, 1, 15, 24),
         };
         CAJA_FRAMES = new Textura[] {
-            region(0, 1663, 1, 8, 8),
-            region(0, 1673, 1, 8, 8),
-            region(0, 1683, 1, 8, 8),
-            region(0, 1693, 1, 8, 8),
-            region(0, 1703, 1, 8, 8),
-            region(0, 1713, 1, 8, 8),
-            region(0, 1723, 1, 8, 8),
-            region(0, 1733, 1, 8, 8),
-            region(0, 1743, 1, 8, 8),
+            region(0, 1907, 1, 8, 8),
+            region(0, 1917, 1, 8, 8),
+            region(0, 1927, 1, 8, 8),
+            region(0, 1937, 1, 8, 8),
+            region(0, 1947, 1, 8, 8),
+            region(0, 1957, 1, 8, 8),
+            region(0, 1967, 1, 8, 8),
+            region(0, 1977, 1, 8, 8),
+            region(0, 1987, 1, 8, 8),
         };
     }
 

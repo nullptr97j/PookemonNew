@@ -10,18 +10,26 @@ import io.github.utp.escenas.SeleccionMenu;
 import io.github.utp.juego.Escena;
 import io.github.utp.juego.Juego;
 import io.github.utp.recursos.Audio;
+import io.github.utp.recursos.Recursos;
 import io.github.utp.recursos.Sprites;
+import io.github.utp.sistemas.GestorEscenas;
 
 public class Main extends Game {
     private Juego juego;
+    private GestorEscenas gestorEscenas;
 
     @Override
     public void create() {
         Sprites.cargar();
         Audio.cargar();
+
+        Recursos recursos = new Recursos();
+        recursos.cargar();
+        Recursos.setInstancia(recursos);
         
         juego = new Juego(this);
-        setScreen(new SeleccionMenu(juego));
+        gestorEscenas = new GestorEscenas(this, juego); 
+        gestorEscenas.cambiarA(SeleccionMenu.FABRICA);
     }
 
     @Override
@@ -30,25 +38,30 @@ public class Main extends Game {
     }
 
     @Override
-    public void render() { 
+    public void render() {
         Escena escena = null;
-        if (screen != null) escena = (Escena)screen;
-
+        if (screen != null)
+            escena = (Escena) screen;
         float dt = Gdx.graphics.getDeltaTime();
+
         juego.actualizar(dt);
-        if (escena != null) escena.update(dt);
+        gestorEscenas.actualizar(dt);
+
+        if (escena != null)
+            escena.update(dt);
 
         ScreenUtils.clear(Color.BLACK);
-        SpriteBatch batch = juego.getSpriteBatch();
+        SpriteBatch batch = juego.getBatch();
         juego.getCamara().aplicar(batch);
 
         batch.begin();
-        if (escena != null) escena.dibujar(batch);
+        if (escena != null)
+            escena.dibujar(batch);
+        gestorEscenas.dibujar(batch);
         batch.end();
     }
 
     @Override
     public void dispose() {
-        juego.terminar();
     }
 }

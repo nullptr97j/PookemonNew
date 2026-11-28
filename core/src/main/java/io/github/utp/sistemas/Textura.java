@@ -61,6 +61,24 @@ public class Textura {
         desvoltear();
     }
 
+    public static void dibujarRect(
+        SpriteBatch batch,
+        int x, int y,
+        int w, int h,
+        Color color
+    ) {
+        batch.setColor(color);
+        Sprites.PIXEL_BLANCO.dibujar(
+            batch,
+            x, y,
+            w, h,
+            false,
+            false
+        );
+
+        batch.setColor(Color.WHITE);
+    }
+
     public Color getColorPixel(int x, int y) {
         int globalX = region.getRegionX() + x;
         int globalY = region.getRegionY() + y;

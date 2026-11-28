@@ -12,6 +12,7 @@ import io.github.utp.sistemas.Direccion;
 public class Ui {
     protected ArrayList<Menu> menus = new ArrayList<>();
     protected int menuSeleccionadoId = -1;
+    protected boolean activado = true;
 
     public void limpiarMenus() {
         menus.clear();
@@ -73,7 +74,21 @@ public class Ui {
         }
     }
 
+    public void activar() {
+        this.activado = true;
+    }
+
+    public void desactivar() {
+        this.activado = false;
+    }
+
+    public boolean isActivado() {
+        return activado;
+    }
+
     public void actualizar(Entrada entrada) {
+        if (!activado) return;
+
         for (Boton boton: Boton.values()) {
             if (entrada.botonPresionado(boton)) {
                 mandarIngreso(boton);

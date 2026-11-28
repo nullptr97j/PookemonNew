@@ -1,30 +1,63 @@
 package io.github.utp.escenas;
 
 import io.github.utp.entidad.*;
+import io.github.utp.juego.Entrada;
 import io.github.utp.juego.Escena;
-import io.github.utp.juego.Juego;
+import io.github.utp.juego.JugadorSkin;
+import io.github.utp.recursos.Recursos;
 import io.github.utp.recursos.Sprites;
+import io.github.utp.sistemas.FabricaEscena;
+import io.github.utp.sistemas.cinematica.Cinematica;
+import io.github.utp.sistemas.cinematica.DialogoPaso;
+import io.github.utp.ui.CajaDialogo;
 
 public class Estadio extends Escena {
-    private Juego juego;
 
-    public Estadio(Juego juego) {
-        this.juego = juego;
+    public static final FabricaEscena FABRICA = (juego, gestor) -> 
+        new Estadio(
+            juego.getEntrada(),
+            juego.getCinematica()
+        );
+
+    private Entrada entrada;
+    private Cinematica cinematica;
+
+    public Estadio(
+        Entrada entrada,
+        Cinematica cinematica
+    ) {
+        this.entrada = entrada;
+        this.cinematica = cinematica;
     }
 
     @Override    
     public void mostrar() {
         setFondo(Sprites.ESTADIO);
 
+        Recursos recursos = Recursos.getInstancia();
+        JugadorSkin skinJugador = recursos.getSkinElegida();
+        JugadorSkin skinOponente = recursos.getSkinOponente();
+
         Jugador jugador = new Jugador(
-            juego.getEntrada(),
-            juego.getCinematica(),
-            juego.getSkinElejido()
+            entrada,
+            cinematica,
+            skinJugador
         );
         entidades.add(jugador);
 
-        entidades.add(
-            new Oponente(juego, jugador)
+        CajaDialogo cajaDialogo = new CajaDialogo(
+            recursos.getFuente(),
+            entrada
         );
+
+        DialogoPaso pasoDialogo = new DialogoPaso();
+    
+        cajaDialogo.setOnCerrar(pasoDialogo::marcarTerminado);
+
+        Oponente oponente = new Oponente(cinematica, skinOponente, jugador, pasoDialogo);
+        oponente.setObservadorDialogo(cajaDialogo);
+
+        entidades.add(oponente);
+        entidades.add(cajaDialogo);
     }
 }

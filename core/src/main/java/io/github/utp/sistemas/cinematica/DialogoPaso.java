@@ -1,0 +1,22 @@
+package io.github.utp.sistemas.cinematica;
+
+public class DialogoPaso implements CinemaPaso {
+    private boolean terminado = false;
+
+    public void comenzar() { 
+        terminado = false; 
+    }
+
+    public void actualizar(float dt) {
+        // No hace nada, solo espera
+    }
+
+    public boolean terminado() { 
+        return terminado; 
+    }
+
+    // Lo llama la CajaDialogo cuando el jugador cierra el último mensaje
+    public void marcarTerminado() { 
+        terminado = true; 
+    }
+}

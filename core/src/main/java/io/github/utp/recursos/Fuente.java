@@ -4,6 +4,7 @@ import java.util.HashMap;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Vector2;
 
 import io.github.utp.sistemas.Textura;
 
@@ -19,6 +20,7 @@ public class Fuente {
     }
 
     private HashMap<Character, CaracterSprite> caracteres = new HashMap<>();
+    private int espacioX = 1;
     private int lineaEspacio;
 
     public static final Color COLOR = Color.WHITE;
@@ -63,7 +65,7 @@ public class Fuente {
 
             Textura caracterTextura = this.caracteres.get(c).caracter;
             if (caracterTextura != null) {
-                ancho += caracterTextura.getAncho();
+                ancho += caracterTextura.getAncho() + espacioX;
             }
         }
         return ancho;
@@ -83,15 +85,13 @@ public class Fuente {
         );
     }
 
-    public void dibujarTexto(
+    public Vector2 dibujarTexto(
         SpriteBatch batch,
         String texto,
         int x, int y,
         Color color,
         Color colorBorde
     ) {
-        Color colorAnterior = batch.getColor();
-
         int xOriginal = x;
         for (int i = 0; i < texto.length(); i++) {
             char c = texto.charAt(i);
@@ -108,10 +108,11 @@ public class Fuente {
 
                 batch.setColor(color);
                 sprite.caracter.dibujar(batch, x, y);
-                x += sprite.caracter.getAncho();
+                x += sprite.caracter.getAncho() + espacioX;
             }
         }
 
-        batch.setColor(colorAnterior);
+        batch.setColor(Color.WHITE);
+        return new Vector2(x, y);
     }
 }
