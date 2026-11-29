@@ -1,12 +1,16 @@
 package io.github.utp.batalla.transicion;
 
+import java.util.List;
+
 import com.badlogic.gdx.math.Interpolation;
 import io.github.utp.Consts;
 import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.SpriteAnimado;
 import io.github.utp.juego.JugadorSkin;
+import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.cinematica.AccionPaso;
 import io.github.utp.sistemas.cinematica.Cinematica;
+import io.github.utp.sistemas.cinematica.DialogoPaso;
 import io.github.utp.sistemas.cinematica.EsperaPaso;
 import io.github.utp.sistemas.cinematica.MoverPaso;
 import io.github.utp.sistemas.cinematica.ParaleloPaso;
@@ -25,6 +29,10 @@ public class IntroBatallaBuilder {
     private ParticulasViento particulas;
     private CajaDialogo cajaDialogo;
     private JugadorSkin oponenteSkin;
+
+    private List<Entidad> entidades;
+    private Entidad miniPokebola;
+    private DialogoPaso pasoDialogo;
 
     private static final float VELOCIDAD_CORTINA = 100.0f; 
     private static final float VELOCIDAD_PASTO = 120.0f;
@@ -65,12 +73,29 @@ public class IntroBatallaBuilder {
         this.oponenteSkin = oponenteSkin;
         return this;
     }
+    public IntroBatallaBuilder conEntidades(List<Entidad> entidades) {
+        this.entidades = entidades;
+        return this;
+    }
+
+    public IntroBatallaBuilder conMiniPokebola(Entidad miniPokebola) {
+        this.miniPokebola = miniPokebola;
+        return this;
+    }
+
+    public IntroBatallaBuilder conPasoDialogo(DialogoPaso pasoDialogo) {
+        this.pasoDialogo = pasoDialogo;
+        return this;
+    }
 
     public Cinematica construir(
         float offsetJugadorX, float offsetJugadorY,
         float offsetOponenteX, float offsetOponenteY,
         float pastoOponenteX, float pastoJugadorX
     ) {
+        String titulo = oponenteSkin.getTitulo();
+        float oponenteFinalX = pastoOponenteX + offsetOponenteX;
+
         cinematica
             .add(new MoverPaso(0.0f, Consts.ALTO / 2.0f, VELOCIDAD_CORTINA, cortina::setApertura))
             .add(new EsperaPaso(0.08f))
@@ -79,19 +104,57 @@ public class IntroBatallaBuilder {
                 new MoverPaso(oponenteBatalla.x, pastoOponenteX + offsetOponenteX, VELOCIDAD_PASTO, x -> oponenteBatalla.x = x),
                 new MoverPaso(pastoJugador.x, pastoJugadorX, VELOCIDAD_PASTO, x -> pastoJugador.x = x),
                 new MoverPaso(jugadorBatalla.x, pastoJugadorX + offsetJugadorX, VELOCIDAD_PASTO, x -> jugadorBatalla.x = x),
-
                 new TweenPaso(0.5f, 0.0f, 0.5f, Interpolation.linear, particulas::setOpacidad)
             ))
+            
             .add(new AccionPaso(() -> {
+                pasoDialogo.comenzar();
+                cajaDialogo.setOnCerrar(() -> pasoDialogo.marcarTerminado());
                 cajaDialogo.onMensajes(new String[] {
-                    "¡" + oponenteSkin.getTitulo() + " te ha retado a una batalla!",
-                    "¡" + oponenteSkin.getTitulo() + " sacó a [inserte nombre de pokemon aquí]!",
-                    // En este punto, el entrenador hace su animacion de sacar a su pokemon
-                    "¡Vamos, [inserte nombre de pokemon aquí]!",
-                    // Aquí comienza la batalla de por sí
+                    "¡" + titulo + " te ha retado a una batalla!",
+                    "¡" + titulo + " sacó a [Pokemon]!"
                 });
-            }));
+                cajaDialogo.setSaltable(false);
+            }))
+            .add(pasoDialogo)
+            
+            // animacion de lanzamiento
+            .add(new AccionPaso(() -> {
+                // Aparece la mini pokebola a los pies del oponente
+                miniPokebola.x = oponenteBatalla.x + oponenteSkin.getSprite().getAncho() / 2;
+                miniPokebola.y = oponenteBatalla.y + oponenteSkin.getSprite().getAlto();
+                entidades.add(miniPokebola);
+            }))
+            .add(new EsperaPaso(0.2f)) // Pausa dramática con la pokebola cerrada
+            
+            .add(new ParaleloPaso(
+                // La pokebola se abre (cambio de textura)
+                new AccionPaso(() -> {
+                    miniPokebola.textura = Sprites.MINI_POKEBOLA_ABRIR;
+                }),
+                // El entrenador sale corriendo a la DERECHA
+                new MoverPaso(
+                    oponenteFinalX,
+                    Consts.ANCHO + 50f,
+                    100f, 
+                    x -> oponenteBatalla.x = x
+                )
+            ))
+            .add(new EsperaPaso(0.3f))
+            .add(new AccionPaso(() -> {
+                // Limpiamos al entrenador de la escena (ya se fue)
+                entidades.remove(oponenteBatalla);
+            }))
+            
+            .add(new AccionPaso(() -> {
+                pasoDialogo.comenzar();
+                cajaDialogo.setOnCerrar(() -> pasoDialogo.marcarTerminado());
+                cajaDialogo.setSaltable(false);
+                cajaDialogo.onMensajes(new String[] {
+                    "¡Vamos, [Pokemon]!"
+                });
+            }))
+            .add(pasoDialogo);
             
         return cinematica;
-    }
-}
+    }}

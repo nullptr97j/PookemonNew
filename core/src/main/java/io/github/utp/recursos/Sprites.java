@@ -21,6 +21,8 @@ public final class Sprites {
     public static Textura FUENTE;
     public static Textura JUGADOR_HOMBRE_SPRITE;
     public static Textura JUGADOR_MUJER_SPRITE;
+    public static Textura MINI_POKEBOLA;
+    public static Textura MINI_POKEBOLA_ABRIR;
     public static Textura PARTICULAS;
     public static Textura PASTO;
     public static Textura PIXEL_BLANCO;
@@ -45,16 +47,18 @@ public final class Sprites {
         CAJA_DIALOGO = region(0, 1, 163, 238, 42);
         CAJA_DIALOGO_BATALLA = region(0, 1460, 1, 240, 48);
         ESTADIO = region(0, 1, 1, 240, 160);
-        FLECHA = region(0, 1585, 163, 7, 7);
-        FLECHA_BATALLA = region(0, 1594, 163, 7, 7);
+        FLECHA = region(0, 1613, 163, 7, 7);
+        FLECHA_BATALLA = region(0, 1622, 163, 7, 7);
         FONDO_BATALLA = region(0, 243, 1, 240, 160);
         FONDO_MENU = region(0, 485, 1, 240, 160);
         FUENTE = region(0, 424, 163, 645, 24);
         JUGADOR_HOMBRE_SPRITE = region(0, 1383, 1, 36, 55);
         JUGADOR_MUJER_SPRITE = region(0, 1421, 1, 37, 55);
+        MINI_POKEBOLA = region(0, 1509, 163, 12, 12);
+        MINI_POKEBOLA_ABRIR = region(0, 1495, 163, 12, 13);
         PARTICULAS = region(0, 1702, 1, 257, 48);
         PASTO = region(0, 241, 163, 129, 32);
-        PIXEL_BLANCO = region(0, 1603, 163, 1, 1);
+        PIXEL_BLANCO = region(0, 1631, 163, 1, 1);
         PKM_TEXTO = region(0, 406, 163, 16, 28);
         POKEBOLA = region(0, 372, 163, 32, 30);
 
@@ -99,15 +103,15 @@ public final class Sprites {
             region(0, 1462, 163, 15, 24),
         };
         CAJA_FRAMES = new Textura[] {
-            region(0, 1495, 163, 8, 8),
-            region(0, 1505, 163, 8, 8),
-            region(0, 1515, 163, 8, 8),
-            region(0, 1525, 163, 8, 8),
-            region(0, 1535, 163, 8, 8),
-            region(0, 1545, 163, 8, 8),
-            region(0, 1555, 163, 8, 8),
-            region(0, 1565, 163, 8, 8),
-            region(0, 1575, 163, 8, 8),
+            region(0, 1523, 163, 8, 8),
+            region(0, 1533, 163, 8, 8),
+            region(0, 1543, 163, 8, 8),
+            region(0, 1553, 163, 8, 8),
+            region(0, 1563, 163, 8, 8),
+            region(0, 1573, 163, 8, 8),
+            region(0, 1583, 163, 8, 8),
+            region(0, 1593, 163, 8, 8),
+            region(0, 1603, 163, 8, 8),
         };
     }
 

@@ -102,12 +102,13 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
 
     public void siguienteMensaje() {
         this.mensajeActualIdx++;
-        this.textoVisible = "";
         this.indiceCaracter = 0;
         this.temporizador = 0;
 
         if (mensajeActualIdx >= this.mensajes.length) {
             estado = Estado.OCULTO;
+            if (saltable) this.textoVisible = "";
+
             saltable = true;
             if (onCerrar != null) {
                 onCerrar.run();
@@ -115,6 +116,7 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
             return;
         }
 
+        this.textoVisible = "";
         this.estado = Estado.ESCRIBIENDO;
         this.textoCompleto = procesarMensaje(this.mensajes[this.mensajeActualIdx]);
     }

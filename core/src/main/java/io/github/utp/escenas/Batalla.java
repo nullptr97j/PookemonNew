@@ -19,6 +19,7 @@ import io.github.utp.sistemas.FabricaEscena;
 import io.github.utp.sistemas.GestorEscenas;
 import io.github.utp.sistemas.Textura;
 import io.github.utp.sistemas.cinematica.Cinematica;
+import io.github.utp.sistemas.cinematica.DialogoPaso;
 import io.github.utp.ui.CajaDialogo;
 import io.github.utp.ui.CajaDialogoBuilder;
 import io.github.utp.ui.Ui;
@@ -106,6 +107,11 @@ public class Batalla extends Escena {
             .conPersistente(true)
             .construir(entrada);
 
+        DialogoPaso pasoDialogo = new DialogoPaso();
+
+        Entidad miniPokebola = new EntidadBuilder()
+            .construir(Sprites.MINI_POKEBOLA);
+
         entidades.add(pastoOponente);
         entidades.add(pastoJugador);
         entidades.add(particulas);
@@ -124,6 +130,10 @@ public class Batalla extends Escena {
             .conParticulas(particulas)
             .conCajaDialogo(cajaDialogo)
             .conOponenteSkin(skinOponente)
+
+            .conEntidades(entidades)
+            .conMiniPokebola(miniPokebola)
+            .conPasoDialogo(pasoDialogo)
             .construir(offsetJugadorX, offsetJugadorY, offsetOponenteX, offsetOponenteY, PASTO_OPONENTE_X, PASTO_JUGADOR_X);
             
         intro.comenzar();
