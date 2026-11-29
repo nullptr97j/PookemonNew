@@ -1,6 +1,7 @@
 package io.github.utp.juego;
 
 import io.github.utp.entidad.Jugador;
+import io.github.utp.recursos.Fuente;
 import io.github.utp.sistemas.Textura;
 
 public class JugadorSkin {
@@ -36,6 +37,12 @@ public class JugadorSkin {
         animacionesBatalla.agregarAnimacion(ANIM_BATALLA,  0, 4)
             .conDescanzo(true);
         animacionesBatalla.setTiempoFrame(12);
+    }
+
+    public String getTitulo() {
+        return genero.getTitulo().toUpperCase() + " "
+            + Fuente.PKM_SYMBOLO + " "
+            + nombre.toUpperCase();
     }
 
     public String getNombre() {

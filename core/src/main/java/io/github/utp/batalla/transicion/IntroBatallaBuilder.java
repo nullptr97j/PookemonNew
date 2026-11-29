@@ -5,7 +5,6 @@ import io.github.utp.Consts;
 import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.SpriteAnimado;
 import io.github.utp.juego.JugadorSkin;
-import io.github.utp.recursos.Fuente;
 import io.github.utp.sistemas.cinematica.AccionPaso;
 import io.github.utp.sistemas.cinematica.Cinematica;
 import io.github.utp.sistemas.cinematica.EsperaPaso;
@@ -19,8 +18,10 @@ public class IntroBatallaBuilder {
     private CortinaVertical cortina;
     private Entidad pastoOponente;
     private Entidad pastoJugador;
+
     private SpriteAnimado jugadorBatalla;
     private Entidad oponenteBatalla;
+
     private ParticulasViento particulas;
     private CajaDialogo cajaDialogo;
     private JugadorSkin oponenteSkin;
@@ -78,15 +79,16 @@ public class IntroBatallaBuilder {
                 new MoverPaso(oponenteBatalla.x, pastoOponenteX + offsetOponenteX, VELOCIDAD_PASTO, x -> oponenteBatalla.x = x),
                 new MoverPaso(pastoJugador.x, pastoJugadorX, VELOCIDAD_PASTO, x -> pastoJugador.x = x),
                 new MoverPaso(jugadorBatalla.x, pastoJugadorX + offsetJugadorX, VELOCIDAD_PASTO, x -> jugadorBatalla.x = x),
+
                 new TweenPaso(0.5f, 0.0f, 0.5f, Interpolation.linear, particulas::setOpacidad)
             ))
-            .add(new EsperaPaso(0.25f))
             .add(new AccionPaso(() -> {
                 cajaDialogo.onMensajes(new String[] {
-                    "¡" + oponenteSkin.getGenero().getTitulo().toUpperCase() + " "
-                        + Fuente.PKM_SYMBOLO + " "
-                        + oponenteSkin.getNombre().toUpperCase()
-                        + " te a retado a una batalla!"
+                    "¡" + oponenteSkin.getTitulo() + " te ha retado a una batalla!",
+                    "¡" + oponenteSkin.getTitulo() + " sacó a [inserte nombre de pokemon aquí]!",
+                    // En este punto, el entrenador hace su animacion de sacar a su pokemon
+                    "¡Vamos, [inserte nombre de pokemon aquí]!",
+                    // Aquí comienza la batalla de por sí
                 });
             }));
             
