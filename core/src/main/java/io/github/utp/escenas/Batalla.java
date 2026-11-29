@@ -1,23 +1,149 @@
 package io.github.utp.escenas;
 
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import io.github.utp.Consts;
+import io.github.utp.batalla.transicion.IntroBatallaBuilder;
+import io.github.utp.batalla.transicion.ParticulasViento;
+import io.github.utp.batalla.transicion.CortinaVertical;
+import io.github.utp.entidad.Entidad;
+import io.github.utp.entidad.EntidadBuilder;
+import io.github.utp.entidad.SpriteAnimado;
+import io.github.utp.juego.Entrada;
 import io.github.utp.juego.Escena;
-import io.github.utp.juego.Juego;
+import io.github.utp.juego.JugadorSkin;
+import io.github.utp.recursos.Fuente;
+import io.github.utp.recursos.Recursos;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.FabricaEscena;
+import io.github.utp.sistemas.GestorEscenas;
+import io.github.utp.sistemas.Textura;
+import io.github.utp.sistemas.cinematica.Cinematica;
+import io.github.utp.ui.CajaDialogo;
+import io.github.utp.ui.CajaDialogoBuilder;
+import io.github.utp.ui.Ui;
 
 public class Batalla extends Escena {
-    public static final FabricaEscena FABRICA = (juego, gestor) -> 
-        new Batalla(
-            juego
-        );
+    public static final FabricaEscena FABRICA = (juego, gestor) ->
+        new Batalla(juego.getEntrada(), juego.getUi(), Recursos.getInstancia().getFuente(), gestor);
 
-    public Batalla(
-        Juego juego
-    ) {
+    private static final float PASTO_OPONENTE_X = 112.0f;
+    private static final float PASTO_OPONENTE_Y = 48.0f;
+    private static final float PASTO_JUGADOR_X  = 0.0f;
+    private static final float PASTO_JUGADOR_Y  = 101.0f;
+    private static final float VELOCIDAD_PARTICULAS = 200.0f;
+
+    private final Entrada entrada;
+    private final Ui ui;
+    private final Fuente fuente;
+    private final GestorEscenas gestor;
+
+    private final CortinaVertical cortina = new CortinaVertical();
+    private Cinematica intro;
+
+    private Entidad pastoOponente;
+    private Entidad pastoJugador;
+    private ParticulasViento particulas;
+    private SpriteAnimado jugadorBatalla;
+    private Entidad oponenteBatalla;
+    private CajaDialogo cajaDialogo;
+
+    public Batalla(Entrada entrada, Ui ui, Fuente fuente, GestorEscenas gestor) {
+        this.entrada = entrada;
+        this.ui = ui;
+        this.fuente = fuente;
+        this.gestor = gestor;
     }
 
     @Override
     public void mostrar() {
-        setFondo(Sprites.BATALLA_FONDO);
+        setFondo(Sprites.FONDO_BATALLA);
+        cortina.cerrar();
+
+        Recursos recursos = Recursos.getInstancia();
+        JugadorSkin skinJugador = recursos.getSkinElegida();
+        JugadorSkin skinOponente = recursos.getSkinOponente();
+
+        int anchoPasto = Sprites.PASTO.getAncho();
+        int altoPasto = Sprites.PASTO.getAlto();
+        Textura jugadorSprite = skinJugador.getAnimacionesBatalla().getFrames()[0];
+
+        int anchoJugador = jugadorSprite.getAncho();
+        int altoJugador = jugadorSprite.getAlto();
+        int anchoOponente = skinOponente.getSprite().getAncho();
+        int altoOponente = skinOponente.getSprite().getAlto();
+
+        // Instanciar entidades
+        pastoOponente = new EntidadBuilder().conPosicion(-anchoPasto, PASTO_OPONENTE_Y).construir(Sprites.PASTO);
+        pastoJugador = new EntidadBuilder().conPosicion(Consts.ANCHO, PASTO_JUGADOR_Y).construir(Sprites.PASTO);
+
+        float offsetJugadorX = (anchoPasto - anchoJugador) / 2.0f;
+        float offsetJugadorY = altoPasto / 2.0f - altoJugador;
+        float offsetOponenteX = (anchoPasto - anchoOponente) / 2.0f;
+        float offsetOponenteY = altoPasto / 2.0f - altoOponente;
+
+        jugadorBatalla = new SpriteAnimado(
+            new EntidadBuilder().conPosicion(pastoJugador.x + offsetJugadorX, pastoJugador.y + offsetJugadorY),
+            skinJugador.getAnimacionesBatalla()
+        );
+        jugadorBatalla.reproducir(JugadorSkin.ANIM_BATALLA, true);
+        jugadorBatalla.setBucle(false);
+        jugadorBatalla.pausar();
+
+        oponenteBatalla = new EntidadBuilder()
+            .conPosicion(pastoOponente.x + offsetOponenteX, pastoOponente.y + offsetOponenteY)
+            .construir(skinOponente.getSprite());
+
+        particulas = new ParticulasViento(new EntidadBuilder().conPosicion(0, 60), Sprites.PARTICULAS, VELOCIDAD_PARTICULAS);
+
+        cajaDialogo = new CajaDialogoBuilder()
+            .conSprite(Sprites.CAJA_DIALOGO_BATALLA)
+            .conFlechaSprite(Sprites.FLECHA_BATALLA)
+            .conTextoColor(new Color(0xfffbffff))
+            .conBordeColor(new Color(0x6b5973ff))
+            .conMarginX(0)
+            .conMarginY(0)
+            .conPersistente(true)
+            .construir(entrada);
+
+        entidades.add(pastoOponente);
+        entidades.add(pastoJugador);
+        entidades.add(particulas);
+        entidades.add(oponenteBatalla);
+        entidades.add(jugadorBatalla);
+        entidades.add(cajaDialogo);
+
+        // Intro builder
+        intro = new IntroBatallaBuilder()
+            .conCinematica(new Cinematica())
+            .conCortina(cortina)
+            .conPastoOponente(pastoOponente)
+            .conPastoJugador(pastoJugador)
+            .conJugadorBatalla(jugadorBatalla)
+            .conOponenteBatalla(oponenteBatalla)
+            .conParticulas(particulas)
+            .conCajaDialogo(cajaDialogo)
+            .conOponenteSkin(skinOponente)
+            .construir(offsetJugadorX, offsetJugadorY, offsetOponenteX, offsetOponenteY, PASTO_OPONENTE_X, PASTO_JUGADOR_X);
+            
+        intro.comenzar();
+    }
+
+    @Override
+    public void update(float dt) {
+        if (gestor.hayTransicionActiva()) return;
+
+        intro.actualizar(dt);
+        super.update(dt);
+    }
+
+    @Override
+    public void dibujar(SpriteBatch batch) {
+        super.dibujar(batch);
+        cortina.dibujar(batch);
+    }
+
+    public boolean introTerminada() {
+        return intro != null && intro.terminado();
     }
 }

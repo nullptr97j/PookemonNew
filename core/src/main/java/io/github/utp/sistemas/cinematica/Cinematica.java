@@ -1,6 +1,7 @@
 package io.github.utp.sistemas.cinematica;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 public class Cinematica {
     private ArrayList<CinemaPaso> pasos = new ArrayList<>();
@@ -11,6 +12,11 @@ public class Cinematica {
 
     public Cinematica add(CinemaPaso paso) {
         pasos.add(paso);
+        return this;
+    }
+
+    public Cinematica insertar(CinemaPaso... nuevos) {
+        pasos.addAll(index, Arrays.asList(nuevos));
         return this;
     }
 

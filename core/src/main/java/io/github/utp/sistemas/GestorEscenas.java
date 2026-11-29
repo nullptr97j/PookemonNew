@@ -10,7 +10,7 @@ public class GestorEscenas {
     private Main main;
     private Juego juego;
     
-    // Estado de transición
+    // Estado de transicion
     private Transicion transicionActiva = null;
     private FabricaEscena fabricaPendiente = null;
     private boolean puntoMedioEjecutado = false;
@@ -26,7 +26,7 @@ public class GestorEscenas {
         juego.getUi().activar();
     }
 
-    // Cambio con transición
+    // Cambio con transicion
     public void cambiarConTransicion(FabricaEscena fabrica, Transicion transicion) {
         juego.getUi().desactivar();
         this.fabricaPendiente = fabrica;

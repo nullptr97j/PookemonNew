@@ -26,6 +26,8 @@ public class Fuente {
     public static final Color COLOR = Color.WHITE;
     public static final Color COLOR_BORDE = Color.DARK_GRAY;
 
+    public static String PKM_SYMBOLO = "\u001F";
+
     public Fuente(
         Textura textura,
         String caracteres
@@ -56,6 +58,17 @@ public class Fuente {
                 )
             );
         }
+
+        Textura pkmTexto = Sprites.PKM_TEXTO;
+        int pkmTextoAncho = pkmTexto.getAncho();
+        int pkmTextoAltoMitad = pkmTexto.getAlto() / 2;
+        this.caracteres.put(
+            (char)31,
+            new CaracterSprite(
+                pkmTexto.cortar(0, 0, pkmTextoAncho, pkmTextoAltoMitad),
+                pkmTexto.cortar(0, pkmTextoAltoMitad, pkmTextoAncho, pkmTextoAltoMitad)
+            )
+        );
     }
 
     public int calcularAnchoTexto(String texto) {
@@ -63,9 +76,9 @@ public class Fuente {
         for (int i = 0; i < texto.length(); i++) {
             char c = texto.charAt(i);
 
-            Textura caracterTextura = this.caracteres.get(c).caracter;
-            if (caracterTextura != null) {
-                ancho += caracterTextura.getAncho() + espacioX;
+            CaracterSprite sprite = this.caracteres.get(c);
+            if (sprite != null) {
+                ancho += sprite.caracter.getAncho() + espacioX;
             }
         }
         return ancho;

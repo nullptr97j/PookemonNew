@@ -23,13 +23,15 @@ public class Recursos {
                         "Brendan",
                         Jugador.Genero.Hombre,
                         Sprites.JUGADOR_HOMBRE_SPRITE,
-                        Sprites.JUGADOR_HOMBRE_FRAMES
+                        Sprites.JUGADOR_HOMBRE_FRAMES,
+                        Sprites.JUGADOR_HOMBRE_BATALLA_FRAMES
                     ),
                 new JugadorSkin(
                         "May",
                         Jugador.Genero.Mujer,
                         Sprites.JUGADOR_MUJER_SPRITE,
-                        Sprites.JUGADOR_MUJER_FRAMES
+                        Sprites.JUGADOR_MUJER_FRAMES,
+                        Sprites.JUGADOR_MUJER_BATALLA_FRAMES
                     )
         };
     }

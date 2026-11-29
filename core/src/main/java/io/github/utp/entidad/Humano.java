@@ -5,7 +5,7 @@ import io.github.utp.juego.JugadorSkin;
 import io.github.utp.sistemas.Direccion;
 
 public class Humano extends SpriteAnimado {
-    // --- Constantes de configuración ---
+    // Constantes de configuracion
     public static final float VELOCIDAD = 40.0f;
     public static final float POSICION_INICIAL_X = 10.0f;
     public static final float POSICION_INICIAL_Y = 87.0f;
@@ -14,7 +14,7 @@ public class Humano extends SpriteAnimado {
         super(builder, animaciones);
     }
 
-    /** Actualiza la animación y orientación según la dirección elegida. */
+    // Actualiza la animacion y orientación según la direccion elegida.
     public void aplicarDireccion(Direccion dir, boolean caminando) {
         switch (dir) {
             case IZQUIERDA -> {

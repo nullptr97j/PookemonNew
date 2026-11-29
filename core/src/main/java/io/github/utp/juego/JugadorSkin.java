@@ -6,18 +6,21 @@ import io.github.utp.sistemas.Textura;
 public class JugadorSkin {
     private Jugador.Genero genero;
     private Animaciones animaciones;
+    private Animaciones animacionesBatalla;
     private Textura sprite;
     private String nombre;
 
     public static final String ANIM_FRENTE  = "frente";
     public static final String ANIM_DETRAS  = "detras";
     public static final String ANIM_COSTADO = "costado";
+    public static final String ANIM_BATALLA = "batalla";
 
     public JugadorSkin(
         String nombre,
         Jugador.Genero genero,
         Textura sprite,
-        Textura[] frames
+        Textura[] frames,
+        Textura[] framesBatalla
     ) {
         this.nombre = nombre;
         this.sprite = sprite;
@@ -28,6 +31,11 @@ public class JugadorSkin {
         animaciones.agregarAnimacion(ANIM_DETRAS,  4, 4).conDescanzo(true);
         animaciones.agregarAnimacion(ANIM_COSTADO, 8, 4).conDescanzo(true);
         animaciones.setTiempoFrame(8);
+
+        animacionesBatalla = new Animaciones(framesBatalla);
+        animacionesBatalla.agregarAnimacion(ANIM_BATALLA,  0, 4)
+            .conDescanzo(true);
+        animacionesBatalla.setTiempoFrame(12);
     }
 
     public String getNombre() {
@@ -44,5 +52,9 @@ public class JugadorSkin {
 
     public Animaciones getAnimaciones() {
         return animaciones;
+    }
+
+    public Animaciones getAnimacionesBatalla() {
+        return animacionesBatalla;
     }
 }

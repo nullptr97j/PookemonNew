@@ -4,16 +4,16 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Vector2;
 
+import io.github.utp.Consts;
 import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.EntidadBuilder;
 import io.github.utp.juego.Entrada;
 import io.github.utp.recursos.Audio;
 import io.github.utp.recursos.Fuente;
-import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.ObservadorDialogo;
+import io.github.utp.sistemas.Textura;
 
 public class CajaDialogo extends Entidad implements ObservadorDialogo {
-    
     private enum Estado { OCULTO, ESCRIBIENDO, ESPERANDO }
     private Estado estado = Estado.OCULTO;
 
@@ -21,9 +21,6 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
     private static final float TIEMPO_FLECHA = 0.1f;  // Tiempo entre cada "salto"
     private static final int OFFSET_FLECHA = 2; 
     
-    private static final int MARGIN_X = 1;
-    private static final int MARGIN_Y = 3;
-
     private static final int PADDING_X = 15;
     private static final int PADDING_Y = 7;
 
@@ -42,16 +39,28 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
     private int flechaFrame = 0;
     private float flechaTimer = TIEMPO_FLECHA;
 
+    private Textura flechaSprite;
     private Runnable onCerrar;
+    private Color textoColor, bordeColor;
+    private boolean persistente;
+    private boolean saltable = true;
 
-    public CajaDialogo(Fuente fuente, Entrada entrada) {
+    public CajaDialogo(CajaDialogoBuilder builder, Entrada entrada) {
         super(
-            new EntidadBuilder().conPosicion(MARGIN_X, MARGIN_Y),
-            Sprites.CAJA_DIALOGO
+            new EntidadBuilder().conPosicion(
+                builder.getMarginX(),
+                Consts.ALTO-builder.getMarginY()-builder.getSprite().getAlto()
+            ),
+            builder.getSprite()
         );
-        this.fuente = fuente;
+        this.fuente = builder.getFuente();
         this.entrada = entrada;
-        ancho = Sprites.CAJA_DIALOGO.getAncho()-(PADDING_X * 2);
+        this.textoColor = builder.getTextoColor();
+        this.bordeColor = builder.getBordeColor();
+        this.persistente = builder.getPersistente();
+
+        ancho = builder.getSprite().getAncho()-(PADDING_X * 2);
+        flechaSprite = builder.getFlechaSprite();
     }
 
     public void setOnCerrar(Runnable onCerrar) {
@@ -63,6 +72,11 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
         this.mensajeActualIdx = -1;
         this.mensajes = mensajes;
         siguienteMensaje();
+    }
+
+    @Override
+    public void setSaltable(boolean saltable) {
+        this.saltable = saltable;
     }
 
     String procesarMensaje(String msg) {
@@ -82,24 +96,26 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
             buffer.append(palabra);
             buffer.append(' ');
         }
-        return buffer.toString().trim();
+        buffer.setLength(buffer.length() - 1);
+        return buffer.toString();
     }
 
     public void siguienteMensaje() {
         this.mensajeActualIdx++;
+        this.textoVisible = "";
+        this.indiceCaracter = 0;
+        this.temporizador = 0;
+
         if (mensajeActualIdx >= this.mensajes.length) {
             estado = Estado.OCULTO;
+            saltable = true;
             if (onCerrar != null) {
                 onCerrar.run();
             }
             return;
         }
 
-        this.textoVisible = "";
-        this.indiceCaracter = 0;
-        this.temporizador = 0;
         this.estado = Estado.ESCRIBIENDO;
-        
         this.textoCompleto = procesarMensaje(this.mensajes[this.mensajeActualIdx]);
     }
 
@@ -116,6 +132,10 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
                 temporizador -= TIEMPO_CARACTER;
                 indiceCaracter++;
             }
+            if (entrada.botonPresionado(Entrada.Boton.B)) {
+                indiceCaracter = textoCompleto.length();
+            }
+            
             textoVisible = textoCompleto.substring(0, indiceCaracter);
 
             if (indiceCaracter >= textoCompleto.length()) {
@@ -132,7 +152,7 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
 
     @Override
     public void dibujar(SpriteBatch batch) {
-        if (estado == Estado.OCULTO) return;
+        if (estado == Estado.OCULTO && !persistente) return;
 
         super.dibujar(batch);
 
@@ -141,18 +161,18 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
             textoVisible, 
             (int)x + PADDING_X, 
             (int)y + PADDING_Y,
-            new Color(0x636163ff),
-            new Color(0xd6d2ceff)
+            textoColor,
+            bordeColor
         );
 
         if (estado == Estado.ESPERANDO) {
-            int offset = 2;
+            int offset = 3;
             switch (flechaFrame) {
                 case 1: offset += OFFSET_FLECHA; break;
                 case 3: offset -= OFFSET_FLECHA; break;
             }
             
-            Sprites.FLECHA.dibujar(
+            flechaSprite.dibujar(
                 batch,
                 (int)finalPos.x + 3,
                 (int)finalPos.y + offset

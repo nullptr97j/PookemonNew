@@ -75,29 +75,25 @@ public class Oponente extends Humano {
             )
         )
         .add(new AccionPaso(() -> {
-            setBucle(false);
-            int oponenteY = (int)this.y;
-            int jugadorY = (int)jugador.y;
-            if (jugadorY > oponenteY) {
-                aplicarDireccion(Direccion.ABAJO, true);
-            }
-            else if (jugadorY < oponenteY) {
-                aplicarDireccion(Direccion.ARRIBA, true);
+            float destinoY = jugador.y;
+            boolean hayQueAlinear = Math.abs(destinoY - y) > 0.5f;
+
+            if (!hayQueAlinear) {
+                aplicarDireccion(Direccion.IZQUIERDA, false);
+                return;
             }
 
-            if (jugadorY != y) {
-                cinematica.add(
-                    new MoverPaso(
-                        y, jugadorY,
-                        Humano.VELOCIDAD,
-                        (y) -> this.y = y
-                    )
-                )
-                .add(new EsperaPaso(0.1f))
-                .add(new AccionPaso(() -> {
-                    aplicarDireccion(Direccion.IZQUIERDA, false);
-                }));
-            }
+            aplicarDireccion(destinoY > y ? Direccion.ABAJO : Direccion.ARRIBA, true);
+
+            cinematica.insertar(
+                new MoverPaso(
+                    y, destinoY,
+                    Humano.VELOCIDAD,
+                    (nuevoY) -> this.y = nuevoY
+                ),
+                new EsperaPaso(0.1f),
+                new AccionPaso(() -> aplicarDireccion(Direccion.IZQUIERDA, false))
+            );
         }))
         .add(new AccionPaso(() -> {
             notificarDialogo(new String[] {

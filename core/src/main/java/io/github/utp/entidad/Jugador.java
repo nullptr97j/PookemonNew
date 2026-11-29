@@ -23,6 +23,17 @@ public class Jugador extends Humano {
             }
             return null;
         }
+
+        public String getTitulo() {
+            switch (this) {
+                case Hombre:
+                    return "Entrenador";
+
+                case Mujer:
+                    return "Entrenadora";
+            }
+            return null;
+        }
     }
 
     private static float HITBOX_ANCHO = 15.0f;

@@ -12,7 +12,7 @@ public class TransicionBatalla implements Transicion {
     
     private static final int NUM_FLASHES = 3;
     private static final int NIVELES_GRIS = 4;  // 4 tonos de gris por flash
-    private static final float TIEMPO_NIVEL = 0.075f;  // Tiempo en cada nivel de gris
+    private static final float TIEMPO_NIVEL = 0.025f;  // Tiempo en cada nivel de gris
     private static final float[] GRIS_NIVELES = { 0.25f, 0.5f, 0.75f, 1.0f };
     
     private int flashActual = 0;
@@ -24,7 +24,7 @@ public class TransicionBatalla implements Transicion {
     private static final int NUM_BARRAS = 5;
     private static final float ALTO_BARRA = 32.0f;
     private static final float VELOCIDAD_BARRA = 420.0f;
-    private static final float OFFSET_ENTRE_BARRAS = 0.12f;
+    private static final float OFFSET_ENTRE_BARRAS = 0.25f;
     
     private static final float TIEMPO_ROTACION = 0.05f;  // Tiempo entre cada "salto" de ángulo
     private static final float ANGULO_POR_SALTO = 45.0f;  // 8 saltos = rotación completa

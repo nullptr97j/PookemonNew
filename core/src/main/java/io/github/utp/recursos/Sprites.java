@@ -11,16 +11,23 @@ public final class Sprites {
     public static final Pixmap[] pixmaps = new Pixmap[PAGE_COUNT];
 
     public static Textura ALERTA;
-    public static Textura BATALLA_FONDO;
     public static Textura CAJA_DIALOGO;
+    public static Textura CAJA_DIALOGO_BATALLA;
     public static Textura ESTADIO;
     public static Textura FLECHA;
+    public static Textura FLECHA_BATALLA;
+    public static Textura FONDO_BATALLA;
     public static Textura FONDO_MENU;
     public static Textura FUENTE;
     public static Textura JUGADOR_HOMBRE_SPRITE;
     public static Textura JUGADOR_MUJER_SPRITE;
+    public static Textura PARTICULAS;
+    public static Textura PASTO;
     public static Textura PIXEL_BLANCO;
+    public static Textura PKM_TEXTO;
     public static Textura POKEBOLA;
+    public static Textura[] JUGADOR_HOMBRE_BATALLA_FRAMES;
+    public static Textura[] JUGADOR_MUJER_BATALLA_FRAMES;
     public static Textura[] JUGADOR_HOMBRE_FRAMES;
     public static Textura[] JUGADOR_MUJER_FRAMES;
     public static Textura[] CAJA_FRAMES;
@@ -34,56 +41,73 @@ public final class Sprites {
             pixmaps[i] = pages[i].getTextureData().consumePixmap();
         }
 
-        ALERTA = region(0, 86, 163, 14, 14);
-        BATALLA_FONDO = region(0, 1, 1, 240, 160);
-        CAJA_DIALOGO = region(0, 804, 1, 238, 42);
-        ESTADIO = region(0, 243, 1, 240, 160);
-        FLECHA = region(0, 192, 163, 7, 7);
+        ALERTA = region(0, 1479, 163, 14, 14);
+        CAJA_DIALOGO = region(0, 1, 163, 238, 42);
+        CAJA_DIALOGO_BATALLA = region(0, 1460, 1, 240, 48);
+        ESTADIO = region(0, 1, 1, 240, 160);
+        FLECHA = region(0, 1585, 163, 7, 7);
+        FLECHA_BATALLA = region(0, 1594, 163, 7, 7);
+        FONDO_BATALLA = region(0, 243, 1, 240, 160);
         FONDO_MENU = region(0, 485, 1, 240, 160);
-        FUENTE = region(0, 1078, 1, 645, 24);
-        JUGADOR_HOMBRE_SPRITE = region(0, 727, 1, 36, 55);
-        JUGADOR_MUJER_SPRITE = region(0, 765, 1, 37, 55);
-        PIXEL_BLANCO = region(0, 201, 163, 1, 1);
-        POKEBOLA = region(0, 1044, 1, 32, 30);
+        FUENTE = region(0, 424, 163, 645, 24);
+        JUGADOR_HOMBRE_SPRITE = region(0, 1383, 1, 36, 55);
+        JUGADOR_MUJER_SPRITE = region(0, 1421, 1, 37, 55);
+        PARTICULAS = region(0, 1702, 1, 257, 48);
+        PASTO = region(0, 241, 163, 129, 32);
+        PIXEL_BLANCO = region(0, 1603, 163, 1, 1);
+        PKM_TEXTO = region(0, 406, 163, 16, 28);
+        POKEBOLA = region(0, 372, 163, 32, 30);
 
+        JUGADOR_HOMBRE_BATALLA_FRAMES = new Textura[] {
+            region(0, 727, 1, 80, 64),
+            region(0, 809, 1, 80, 64),
+            region(0, 891, 1, 80, 64),
+            region(0, 973, 1, 80, 64),
+        };
+        JUGADOR_MUJER_BATALLA_FRAMES = new Textura[] {
+            region(0, 1055, 1, 80, 64),
+            region(0, 1137, 1, 80, 64),
+            region(0, 1219, 1, 80, 64),
+            region(0, 1301, 1, 80, 64),
+        };
         JUGADOR_HOMBRE_FRAMES = new Textura[] {
-            region(0, 1725, 1, 15, 24),
-            region(0, 1742, 1, 15, 24),
-            region(0, 1759, 1, 15, 24),
-            region(0, 1776, 1, 15, 24),
-            region(0, 1793, 1, 15, 24),
-            region(0, 1810, 1, 15, 24),
-            region(0, 1827, 1, 15, 24),
-            region(0, 1844, 1, 15, 24),
-            region(0, 1861, 1, 15, 24),
-            region(0, 1878, 1, 15, 24),
-            region(0, 1895, 1, 15, 24),
-            region(0, 1912, 1, 15, 24),
+            region(0, 1071, 163, 15, 24),
+            region(0, 1088, 163, 15, 24),
+            region(0, 1105, 163, 15, 24),
+            region(0, 1122, 163, 15, 24),
+            region(0, 1139, 163, 15, 24),
+            region(0, 1156, 163, 15, 24),
+            region(0, 1173, 163, 15, 24),
+            region(0, 1190, 163, 15, 24),
+            region(0, 1207, 163, 15, 24),
+            region(0, 1224, 163, 15, 24),
+            region(0, 1241, 163, 15, 24),
+            region(0, 1258, 163, 15, 24),
         };
         JUGADOR_MUJER_FRAMES = new Textura[] {
-            region(0, 1929, 1, 15, 24),
-            region(0, 1946, 1, 15, 24),
-            region(0, 1963, 1, 15, 24),
-            region(0, 1980, 1, 15, 24),
-            region(0, 1997, 1, 15, 24),
-            region(0, 2014, 1, 15, 24),
-            region(0, 2031, 1, 15, 24),
-            region(0, 1, 163, 15, 24),
-            region(0, 18, 163, 15, 24),
-            region(0, 35, 163, 15, 24),
-            region(0, 52, 163, 15, 24),
-            region(0, 69, 163, 15, 24),
+            region(0, 1275, 163, 15, 24),
+            region(0, 1292, 163, 15, 24),
+            region(0, 1309, 163, 15, 24),
+            region(0, 1326, 163, 15, 24),
+            region(0, 1343, 163, 15, 24),
+            region(0, 1360, 163, 15, 24),
+            region(0, 1377, 163, 15, 24),
+            region(0, 1394, 163, 15, 24),
+            region(0, 1411, 163, 15, 24),
+            region(0, 1428, 163, 15, 24),
+            region(0, 1445, 163, 15, 24),
+            region(0, 1462, 163, 15, 24),
         };
         CAJA_FRAMES = new Textura[] {
-            region(0, 102, 163, 8, 8),
-            region(0, 112, 163, 8, 8),
-            region(0, 122, 163, 8, 8),
-            region(0, 132, 163, 8, 8),
-            region(0, 142, 163, 8, 8),
-            region(0, 152, 163, 8, 8),
-            region(0, 162, 163, 8, 8),
-            region(0, 172, 163, 8, 8),
-            region(0, 182, 163, 8, 8),
+            region(0, 1495, 163, 8, 8),
+            region(0, 1505, 163, 8, 8),
+            region(0, 1515, 163, 8, 8),
+            region(0, 1525, 163, 8, 8),
+            region(0, 1535, 163, 8, 8),
+            region(0, 1545, 163, 8, 8),
+            region(0, 1555, 163, 8, 8),
+            region(0, 1565, 163, 8, 8),
+            region(0, 1575, 163, 8, 8),
         };
     }
 

@@ -13,6 +13,7 @@ import io.github.utp.sistemas.cinematica.Cinematica;
 import io.github.utp.sistemas.cinematica.DialogoPaso;
 import io.github.utp.sistemas.transiciones.TransicionBatalla;
 import io.github.utp.ui.CajaDialogo;
+import io.github.utp.ui.CajaDialogoBuilder;
 
 public class Estadio extends Escena {
 
@@ -52,10 +53,8 @@ public class Estadio extends Escena {
         );
         entidades.add(jugador);
 
-        CajaDialogo cajaDialogo = new CajaDialogo(
-            recursos.getFuente(),
-            entrada
-        );
+        CajaDialogo cajaDialogo = new CajaDialogoBuilder()
+            .construir(entrada);
 
         DialogoPaso pasoDialogo = new DialogoPaso();
     
