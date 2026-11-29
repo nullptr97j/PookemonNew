@@ -8,6 +8,7 @@ import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.SpriteAnimado;
 import io.github.utp.juego.JugadorSkin;
 import io.github.utp.recursos.Sprites;
+import io.github.utp.sistemas.Textura;
 import io.github.utp.sistemas.cinematica.AccionPaso;
 import io.github.utp.sistemas.cinematica.Cinematica;
 import io.github.utp.sistemas.cinematica.DialogoPaso;
@@ -104,7 +105,7 @@ public class IntroBatallaBuilder {
                 new MoverPaso(oponenteBatalla.x, pastoOponenteX + offsetOponenteX, VELOCIDAD_PASTO, x -> oponenteBatalla.x = x),
                 new MoverPaso(pastoJugador.x, pastoJugadorX, VELOCIDAD_PASTO, x -> pastoJugador.x = x),
                 new MoverPaso(jugadorBatalla.x, pastoJugadorX + offsetJugadorX, VELOCIDAD_PASTO, x -> jugadorBatalla.x = x),
-                new TweenPaso(0.5f, 0.0f, 0.5f, Interpolation.linear, particulas::setOpacidad)
+                new TweenPaso(0.5f, 0.0f, 2.0f, Interpolation.linear, particulas::setOpacidad)
             ))
             
             .add(new AccionPaso(() -> {
@@ -121,8 +122,9 @@ public class IntroBatallaBuilder {
             // animacion de lanzamiento
             .add(new AccionPaso(() -> {
                 // Aparece la mini pokebola a los pies del oponente
-                miniPokebola.x = oponenteBatalla.x + oponenteSkin.getSprite().getAncho() / 2;
-                miniPokebola.y = oponenteBatalla.y + oponenteSkin.getSprite().getAlto();
+                Textura sprite = oponenteSkin.getSprite();
+                miniPokebola.x = oponenteBatalla.x + sprite.getAncho() / 2 - miniPokebola.textura.getAncho() / 2;
+                miniPokebola.y = oponenteBatalla.y + sprite.getAlto() - miniPokebola.textura.getAlto();
                 entidades.add(miniPokebola);
             }))
             .add(new EsperaPaso(0.2f)) // Pausa dramática con la pokebola cerrada

@@ -99,8 +99,8 @@ public class Oponente extends Humano {
             notificarDialogo(new String[] {
                 "¡Hola, " + jugador.getSkin().getNombre() + "!",
                 "¡Que gusto verte en el estadio Pokémon!",
-                "¿Hm, Te gustaría tener una batalla Pokémon?",
-                "¡Claro! Preparate, ¡he estado entrenando!"
+                "Hm, ¿Te gustaría tener una batalla Pokémon?",
+                "¡Claro! Preparate, ¡He estado entrenando!"
             });
         }))
         .add(pasoDialogo);
@@ -109,7 +109,6 @@ public class Oponente extends Humano {
     public void setObservadorDialogo(ObservadorDialogo observadorDialogo) {
         this.observadorDialogo = observadorDialogo;
     }
-
     
     private void notificarDialogo(String mensajes[]) {
         if (this.observadorDialogo != null) {
@@ -120,6 +119,7 @@ public class Oponente extends Humano {
     public void actualizar(float dt) {
         super.actualizar(dt);
         if (!notadoJugador && jugador.x > POSICION_ENFRENTAMIENTO_X) {
+            Audio.OPONENTE_MUS.reproducir(true);
             cinematica.comenzar();
             notadoJugador = true;
         }

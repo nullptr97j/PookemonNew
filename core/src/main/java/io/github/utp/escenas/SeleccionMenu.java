@@ -49,7 +49,7 @@ public class SeleccionMenu extends Escena {
         ui.agregarMenu(menu);
 
         this.ui = ui;
-        Audio.MENU_MUS.reproducir();
+        Audio.MENU_MUS.reproducir(true);
     }
 
     @Override

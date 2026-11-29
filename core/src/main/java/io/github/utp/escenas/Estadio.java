@@ -59,7 +59,7 @@ public class Estadio extends Escena {
         DialogoPaso pasoDialogo = new DialogoPaso();
     
         cajaDialogo.setOnCerrar(() -> {
-            Audio.BATALLA_MUS.reproducir();
+            Audio.BATALLA_MUS.reproducir(true);
             gestorEscenas.cambiarConTransicion(Batalla.FABRICA, new TransicionBatalla());
             //pasoDialogo.marcarTerminado();
         });
