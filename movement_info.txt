@@ -1,0 +1,90 @@
+==================================================
+  Pikachu
+==================================================
+Cry ID: 25
+Sprite (front):   https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png
+Sprite (artwork): https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png
+  [log] level 1: learned growl, thunder-shock -> now knows 2 move(s)
+  [log] level 6: learned tail-whip -> now knows 3 move(s)
+  [log] level 8: learned thunder-wave -> now knows 4 move(s)
+
+Stopped at level 8 (reached 4 moves)
+
+Moveset:
+  Move                Type         Power
+  --------------------------------------
+  growl               normal           —
+  thunder-shock       electric        40
+  tail-whip           normal           —
+  thunder-wave        electric         —
+
+Stats at level 8 (simplified):
+  Stat             Base    Computed
+  ---------------------------------
+  hp                 35          23
+  attack             55          13
+  defense            40          11
+  special-attack     50          13
+  special-defense    50          13
+  speed              90          19
+
+==================================================
+  Bulbasaur
+==================================================
+Cry ID: 1
+Sprite (front):   https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png
+Sprite (artwork): https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png
+  [log] level 1: learned tackle -> now knows 1 move(s)
+  [log] level 4: learned growl -> now knows 2 move(s)
+  [log] level 7: learned leech-seed -> now knows 3 move(s)
+  [log] level 10: learned vine-whip -> now knows 4 move(s)
+
+Stopped at level 10 (reached 4 moves)
+
+Moveset:
+  Move                Type         Power
+  --------------------------------------
+  tackle              normal          40
+  growl               normal           —
+  leech-seed          grass            —
+  vine-whip           grass           45
+
+Stats at level 10 (simplified):
+  Stat             Base    Computed
+  ---------------------------------
+  hp                 45          29
+  attack             49          14
+  defense            49          14
+  special-attack     65          18
+  special-defense    65          18
+  speed              45          14
+
+==================================================
+  Charmander
+==================================================
+Cry ID: 4
+Sprite (front):   https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png
+Sprite (artwork): https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/4.png
+  [log] level 1: learned scratch, growl -> now knows 2 move(s)
+  [log] level 7: learned ember -> now knows 3 move(s)
+  [log] level 13: learned smokescreen -> now knows 4 move(s)
+
+Stopped at level 13 (reached 4 moves)
+
+Moveset:
+  Move                Type         Power
+  --------------------------------------
+  scratch             normal          40
+  growl               normal           —
+  ember               fire            40
+  smokescreen         normal           —
+
+Stats at level 13 (simplified):
+  Stat             Base    Computed
+  ---------------------------------
+  hp                 39          33
+  attack             52          18
+  defense            43          16
+  special-attack     60          20
+  special-defense    50          18
+  speed              65          21

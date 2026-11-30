@@ -23,6 +23,8 @@ public class Main extends Game {
         Sprites.cargar();
         Audio.cargar();
 
+        Audio.BULBASAUR_SFX.reproducir();
+
         Recursos recursos = new Recursos();
         recursos.cargar();
         Recursos.setInstancia(recursos);

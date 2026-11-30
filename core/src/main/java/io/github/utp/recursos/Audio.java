@@ -3,6 +3,10 @@ package io.github.utp.recursos;
 public class Audio {
     public static Sonido NOTIFICACION_SFX;
     public static Sonido CLICK_SFX;
+    public static Sonido PIKACHU_SFX;
+    public static Sonido BULBASAUR_SFX;
+    public static Sonido CHARMANDER_SFX;
+
     public static Musica MENU_MUS;
     public static Musica BATALLA_MUS;
     public static Musica OPONENTE_MUS;
@@ -10,6 +14,9 @@ public class Audio {
     public static void cargar() {
         NOTIFICACION_SFX = new Sonido("notificacion.wav");
         CLICK_SFX = new Sonido("click.wav");
+        PIKACHU_SFX = new Sonido("pikachu.ogg");
+        BULBASAUR_SFX = new Sonido("bulbasaur.ogg");
+        CHARMANDER_SFX = new Sonido("charmander.ogg");
 
         MENU_MUS = new Musica("menu_mus");
         BATALLA_MUS = new Musica("batalla_mus");

@@ -18,7 +18,15 @@ public abstract class Menu {
     public abstract void mover(Direccion direccion);
 
     public boolean confirmar() {
-        return elementos.get(seleccion).confirmar();
+        Elemento elemento = elementos.get(seleccion);
+        if (elemento != null) {
+            boolean confirmar = elemento.confirmar();
+            if (elemento.onConfirmar != null && confirmar) {
+                elemento.onConfirmar.run();
+            }
+            return confirmar;
+        }
+        return false;
     }
     public abstract void negar();
 

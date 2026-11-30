@@ -11,10 +11,10 @@ public final class Sprites {
     public static final Pixmap[] pixmaps = new Pixmap[PAGE_COUNT];
 
     public static Textura ALERTA;
-    public static Textura BULBASAUR_FRENTE;
+    public static Textura BULBASAUR_DETRAS;
     public static Textura CAJA_DIALOGO;
     public static Textura CAJA_DIALOGO_BATALLA;
-    public static Textura CHARMANDER_FRENTE;
+    public static Textura CHARMANDER_DETRAS;
     public static Textura ESTADIO;
     public static Textura FLECHA;
     public static Textura FLECHA_BATALLA;
@@ -27,7 +27,7 @@ public final class Sprites {
     public static Textura MINI_POKEBOLA_ABRIR;
     public static Textura PARTICULAS;
     public static Textura PASTO;
-    public static Textura PIKACHU_FRENTE;
+    public static Textura PIKACHU_DETRAS;
     public static Textura PIXEL_BLANCO;
     public static Textura PKM_TEXTO;
     public static Textura POKEBOLA;
@@ -50,10 +50,10 @@ public final class Sprites {
         }
 
         ALERTA = region(0, 1738, 295, 14, 14);
-        BULBASAUR_FRENTE = region(0, 727, 1, 64, 64);
+        BULBASAUR_DETRAS = region(0, 727, 1, 64, 64);
         CAJA_DIALOGO = region(0, 260, 295, 238, 42);
         CAJA_DIALOGO_BATALLA = region(0, 1774, 229, 240, 48);
-        CHARMANDER_FRENTE = region(0, 793, 1, 64, 64);
+        CHARMANDER_DETRAS = region(0, 793, 1, 64, 64);
         ESTADIO = region(0, 1, 1, 240, 160);
         FLECHA = region(0, 1872, 295, 7, 7);
         FLECHA_BATALLA = region(0, 1881, 295, 7, 7);
@@ -66,7 +66,7 @@ public final class Sprites {
         MINI_POKEBOLA_ABRIR = region(0, 1754, 295, 12, 13);
         PARTICULAS = region(0, 1, 295, 257, 48);
         PASTO = region(0, 500, 295, 129, 32);
-        PIKACHU_FRENTE = region(0, 859, 1, 64, 64);
+        PIKACHU_DETRAS = region(0, 859, 1, 64, 64);
         PIXEL_BLANCO = region(0, 1890, 295, 1, 1);
         PKM_TEXTO = region(0, 665, 295, 16, 28);
         POKEBOLA = region(0, 631, 295, 32, 30);

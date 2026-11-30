@@ -6,6 +6,7 @@ public abstract class Elemento {
     protected int ancho = 0, alto = 0;
     protected int x = 0, y = 0;
     protected boolean seleccionado;
+    public Runnable onConfirmar;
 
     public void setRect(int x, int y, int ancho, int alto) {
         this.x = x;
