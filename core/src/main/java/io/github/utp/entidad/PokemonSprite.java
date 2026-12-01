@@ -17,23 +17,24 @@ public class PokemonSprite extends SpriteAnimado {
         );
         this.tipo = tipo;
         this.esOponente = esOponente;
+        visible = false;
     }
 
     public void mostrar(float x, float y) {
         if (esOponente) {
             reproducir(Pokemon.ANIM_INTRO);
         }
-        else {
-            textura = tipo.getSpriteDetras();
-        }
-
-        this.x = x - textura.getAncho() / 2;
-        this.y = y - textura.getAlto() / 2;
+        this.x = x - textura.getAncho() / 4;
+        this.y = y + 4;
         tipo.getGrito().reproducir();
+        visible = true;
     }
 
     @Override
     public void dibujar(SpriteBatch batch) {
+        if (!esOponente) {
+            textura = tipo.getSpriteDetras();
+        }
         super.dibujar(batch);
     }
 }

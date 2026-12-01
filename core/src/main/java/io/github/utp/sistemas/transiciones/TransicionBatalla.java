@@ -216,17 +216,13 @@ public class TransicionBatalla implements Transicion {
                     x = Consts.ANCHO - (progresoBarras[i] * Consts.ANCHO);
                 }
                 
-                batch.draw(
-                    Sprites.POKEBOLA.getTextureRegion(),
-                    x - 16,
-                    centroY - 15,
-                    16,
-                    15,
-                    32,
-                    30,
-                    1,
-                    1,
-                    rotacionPokebolas[i]
+                Sprites.POKEBOLA.dibujar(
+                    batch,
+                    (int)(x - 16),
+                    (int)(centroY - 15),
+                    rotacionPokebolas[i],
+                    1, 1,
+                    false, false
                 );
             }
         }

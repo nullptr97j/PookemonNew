@@ -1,11 +1,9 @@
 package io.github.utp.ui;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
 import io.github.utp.sistemas.Direccion;
 
 public class MenuHorizontal extends Menu {
-
     public MenuHorizontal(int x, int y, int ancho, int alto) {
         this.x = x;
         this.y = y;
@@ -32,27 +30,29 @@ public class MenuHorizontal extends Menu {
         }
     }
 
-    public void mover(Direccion direccion) {
+    @Override
+    public boolean mover(Direccion direccion) {
+        for (Elemento elemento : elementos) {
+            if (elemento.estaOcupado()) return false;
+        }
+
         switch (direccion) {
             case DERECHA:
                 seleccion++;
                 seleccion %= elementos.size();
-            break;
-
+                return true;
             case IZQUIERDA:
                 seleccion--;
-
                 if (seleccion < 0) {
                     seleccion = elementos.size()-1;
                 }
-            break;
-        
+                return true;
             default:
                 break;
         }
+        return false;
     }
 
     public void negar() {
-
     }
 }

@@ -42,4 +42,8 @@ public abstract class Elemento {
     public boolean confirmar() {
         return false;
     }
+
+    public boolean estaOcupado() {
+        return false;
+    }
 }

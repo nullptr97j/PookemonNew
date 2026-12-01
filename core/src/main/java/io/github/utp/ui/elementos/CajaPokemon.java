@@ -13,6 +13,7 @@ import io.github.utp.sistemas.transiciones.TransicionFade;
 public class CajaPokemon extends Caja {
     private Pokemon pokemon;
     private Animando animando;
+    private boolean reproduciendo = false; 
 
     class CambiarEscena implements ObservadorAnimando {
         private GestorEscenas gestorEscenas;
@@ -46,9 +47,15 @@ public class CajaPokemon extends Caja {
 
     @Override
     public boolean confirmar() {
+        if (reproduciendo) return false;
+        reproduciendo = true;
         animando.reproducir(Pokemon.ANIM_INTRO);
         pokemon.getGrito().reproducir();
         return true;
+    }
+    @Override
+    public boolean estaOcupado() {
+        return reproduciendo;
     }
 
     @Override

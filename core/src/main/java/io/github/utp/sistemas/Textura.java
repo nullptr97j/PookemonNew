@@ -4,11 +4,14 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
-
 import io.github.utp.recursos.Sprites;
 
 public class Textura {
     private TextureRegion region;
+    
+    // 8 direcciones posibles (45° cada una)
+    private static final int DIRECCIONES = 8;
+    private static final float ANGULO_POR_DIRECCION = 360.0f / DIRECCIONES;
 
     public Textura(
         Texture atlas,
@@ -49,6 +52,18 @@ public class Textura {
         region.flip(region.isFlipX(), region.isFlipY());
     }
 
+    public static float cuantizarAngulo(float angulo) {
+        // Normalizar a 0-360
+        angulo = angulo % 360;
+        if (angulo < 0) angulo += 360;
+        
+        // Redondear a la dirección más cercana
+        int direccion = Math.round(angulo / ANGULO_POR_DIRECCION);
+        direccion = direccion % DIRECCIONES;
+        
+        return direccion * ANGULO_POR_DIRECCION;
+    }
+
     public void dibujar(
         SpriteBatch batch,
         int x, int y
@@ -75,7 +90,6 @@ public class Textura {
             false,
             false
         );
-
         batch.setColor(Color.WHITE);
     }
 
@@ -88,6 +102,37 @@ public class Textura {
         Color color = new Color();
         Color.rgba8888ToColor(color, colorPixel);
         return color;
+    }
+
+    public void dibujar(
+        SpriteBatch batch,
+        int x, int y,
+        float rotacion,
+        int escalaX, int escalaY,
+        boolean voltearX,
+        boolean voltearY
+    ) {
+        int texAncho = getAncho();
+        int texAlto = getAlto();
+        
+        // Cuantizar el ángulo a la direccion mas cercana
+        float anguloCuantizado = cuantizarAngulo(rotacion);
+
+        voltear(voltearX, !voltearY);
+
+        // Dibujar con rotación alrededor del centro del sprite
+        batch.draw(
+            region,
+            (float)x, (float)y,
+            (float)(texAncho * escalaX) / 2,
+            (float)(texAlto * escalaY) / 2,
+            (float)(texAncho * escalaX),
+            (float)(texAlto * escalaY),
+            1, 1,
+            anguloCuantizado
+        );
+        
+        desvoltear();
     }
 
     public void dibujar(

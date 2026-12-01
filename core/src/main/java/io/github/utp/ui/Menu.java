@@ -20,7 +20,7 @@ public abstract class Menu {
         }
     }
     public abstract void dibujar(SpriteBatch batch);
-    public abstract void mover(Direccion direccion);
+    public abstract boolean mover(Direccion direccion);
 
     public boolean confirmar() {
         Elemento elemento = elementos.get(seleccion);

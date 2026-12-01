@@ -1,6 +1,7 @@
 package io.github.utp.escenas;
 
 import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.utp.Consts;
 import io.github.utp.batalla.transicion.IntroBatallaBuilder;
@@ -52,6 +53,7 @@ public class Batalla extends Escena {
 
     private PokemonSprite pokemonJugador;
     private PokemonSprite pokemonOponente;
+    private Entidad flashBlanco;
 
     public Batalla(Entrada entrada, Ui ui, Fuente fuente, GestorEscenas gestor) {
         this.entrada = entrada;
@@ -127,12 +129,18 @@ public class Batalla extends Escena {
             true
         );
 
+        Entidad flashBlanco = new EntidadBuilder()
+            .conEscala(Consts.ANCHO, Consts.ALTO)
+            .conVisible(false)
+            .construir(Sprites.PIXEL_BLANCO);
+
         entidades.add(pastoOponente);
         entidades.add(pastoJugador);
         entidades.add(particulas);
         entidades.add(oponenteBatalla);
         entidades.add(jugadorBatalla);
         entidades.add(miniPokebola);
+        entidades.add(flashBlanco);
         entidades.add(pokemonJugador);
         entidades.add(pokemonOponente);
         entidades.add(cajaDialogo);
@@ -155,7 +163,12 @@ public class Batalla extends Escena {
             .conPokemonJugador(pokemonJugador)
             .conPokemonOponente(pokemonOponente)
 
-            .construir(offsetJugadorX, offsetJugadorY, offsetOponenteX, offsetOponenteY, PASTO_OPONENTE_X, PASTO_JUGADOR_X);
+            .conFlashBlanco(flashBlanco)
+            .construir(
+                offsetJugadorX, offsetJugadorY, 
+                offsetOponenteX, offsetOponenteY, 
+                PASTO_OPONENTE_X, PASTO_JUGADOR_X, PASTO_JUGADOR_Y
+            );
             
         intro.comenzar();
     }

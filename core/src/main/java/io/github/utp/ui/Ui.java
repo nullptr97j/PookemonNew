@@ -28,12 +28,11 @@ public class Ui {
     }
 
     private void mandarDireccion(Direccion direccion) {
-        if (!menus.isEmpty()) {
-            Audio.CLICK_SFX.reproducir();
-        }
-
         for (Menu menu : menus) {
-            menu.mover(direccion);
+            if (menu.mover(direccion)) {
+                Audio.CLICK_SFX.reproducir();
+                break;
+            }
         }
     }
 
