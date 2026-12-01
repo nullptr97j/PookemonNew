@@ -155,11 +155,14 @@ public class Batalla extends Escena {
             .conOponenteBatalla(oponenteBatalla)
             .conParticulas(particulas)
             .conCajaDialogo(cajaDialogo)
+
+            .conJugadorSkin(skinJugador)
             .conOponenteSkin(skinOponente)
 
             .conEntidades(entidades)
             .conMiniPokebola(miniPokebola)
             .conPasoDialogo(pasoDialogo)
+
             .conPokemonJugador(pokemonJugador)
             .conPokemonOponente(pokemonOponente)
 

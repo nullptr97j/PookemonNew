@@ -29,7 +29,7 @@ public class IntroBatallaBuilder {
     private Entidad oponenteBatalla;
     private ParticulasViento particulas;
     private CajaDialogo cajaDialogo;
-    private JugadorSkin oponenteSkin;
+    private JugadorSkin jugadorSkin, oponenteSkin;
     private List<Entidad> entidades;
     private Entidad miniPokebola;
     private DialogoPaso pasoDialogo;
@@ -48,6 +48,7 @@ public class IntroBatallaBuilder {
     public IntroBatallaBuilder conOponenteBatalla(Entidad oponenteBatalla) { this.oponenteBatalla = oponenteBatalla; return this; }
     public IntroBatallaBuilder conParticulas(ParticulasViento particulas) { this.particulas = particulas; return this; }
     public IntroBatallaBuilder conCajaDialogo(CajaDialogo cajaDialogo) { this.cajaDialogo = cajaDialogo; return this; }
+    public IntroBatallaBuilder conJugadorSkin(JugadorSkin jugadorSkin) { this.jugadorSkin = jugadorSkin; return this; }
     public IntroBatallaBuilder conOponenteSkin(JugadorSkin oponenteSkin) { this.oponenteSkin = oponenteSkin; return this; }
     public IntroBatallaBuilder conEntidades(List<Entidad> entidades) { this.entidades = entidades; return this; }
     public IntroBatallaBuilder conMiniPokebola(Entidad miniPokebola) { this.miniPokebola = miniPokebola; return this; }
@@ -66,7 +67,7 @@ public class IntroBatallaBuilder {
         animarDialogoInicial();
         animarLanzamientoPokemonOponente(offsetOponenteX, pastoOponenteX);
         animarDialogoFinal();
-        animarLanzamientoPokemonJugador(offsetJugadorX, pastoJugadorX, pastoJugadorY);  // <-- NUEVO
+        animarLanzamientoPokemonJugador(offsetJugadorX, pastoJugadorX, pastoJugadorY);
 
         return cinematica;
     }
@@ -106,7 +107,7 @@ public class IntroBatallaBuilder {
             cajaDialogo.setOnCerrar(() -> pasoDialogo.marcarTerminado());
             cajaDialogo.onMensajes(new String[] {
                 "¡" + titulo + " te ha retado a una batalla!",
-                "¡" + titulo + " sacó a [Pokemon]!"
+                "¡" + titulo + " sacó a " + oponenteSkin.getPokemonElegido().getNombre() + "!"
             });
             cajaDialogo.setSaltable(false);
         }));
@@ -163,31 +164,40 @@ public class IntroBatallaBuilder {
             cajaDialogo.setOnCerrar(() -> pasoDialogo.marcarTerminado());
             cajaDialogo.setSaltable(false);
             cajaDialogo.onMensajes(new String[] {
-                "¡Vamos, [Pokemon]!"
+                "¡Vamos, " + jugadorSkin.getPokemonElegido().getNombre() + "!"
             });
         }));
         cinematica.add(pasoDialogo);
     }
 
-    private void animarLanzamientoPokemonJugador(float offsetJugadorX, float pastoJugadorX, float pastoJugadorY) {
+    private void animarLanzamientoPokemonJugador(float offsetJugadorX, float offsetJugadorY, float pastoJugadorX, float pastoJugadorY) {
         float jugadorFinalX = pastoJugadorX + offsetJugadorX;
-        Vector2 miniPokebolaPosicion = new Vector2();
+        float jugadorFinalY = pastoJugadorY + offsetJugadorY;
+        Vector2 miniPokebolaPosicion = new Vector2(
+            -35.0f,
+            jugadorFinalY
+        );
 
         // Preparar el lanzamiento
         cinematica.add(new AccionPaso(() -> {
-            miniPokebola.x = -20;
-            miniPokebola.y = jugadorBatalla.y + 32;
+            miniPokebola.x = miniPokebolaPosicion.x;
+            miniPokebola.y = miniPokebolaPosicion.y;
 
-            miniPokebolaPosicion.x = miniPokebola.x;
-            miniPokebolaPosicion.y = miniPokebola.y;
             miniPokebola.textura = Sprites.MINI_POKEBOLA;
-            miniPokebola.visible = true;
+            miniPokebola.visible = false;
 
             jugadorBatalla.reproducir(JugadorSkin.ANIM_BATALLA);
         }));
 
         // El jugador sale a la izquierda y la pokebola viaja al pasto
         cinematica.add(new ParaleloPaso(
+            new ParaleloPaso(
+                new EsperaPaso(0.5f),
+                new AccionPaso((() -> {
+                    miniPokebola.visible = true;
+                }))
+            ),
+
             new MoverPaso(jugadorFinalX, -75f, 105f, x -> jugadorBatalla.x = x),
             new MoverPaso(miniPokebolaPosicion.x, pastoJugadorX + 60f, 150f, x -> miniPokebola.x = x),
             new MoverPaso(miniPokebolaPosicion.y, miniPokebolaPosicion.y + 100f, 150f, y -> miniPokebola.y = y)
