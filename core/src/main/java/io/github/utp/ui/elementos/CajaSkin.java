@@ -11,11 +11,9 @@ public class CajaSkin extends Caja {
     private JugadorSkin skin;
 
     public CajaSkin(
-        Jugador.Genero genero,
-        Runnable onConfirmar
+        Jugador.Genero genero
     ) {
         this.skin = Recursos.getInstancia().getSkin(genero);
-        this.onConfirmar = onConfirmar;
     }
 
     @Override

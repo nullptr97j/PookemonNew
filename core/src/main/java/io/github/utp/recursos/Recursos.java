@@ -1,7 +1,15 @@
 package io.github.utp.recursos;
 
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+
+import com.badlogic.gdx.math.MathUtils;
+
 import io.github.utp.entidad.Jugador;
 import io.github.utp.juego.JugadorSkin;
+import io.github.utp.juego.pokemon.Pokemon;
+import io.github.utp.juego.registros.Registro;
 
 public class Recursos {
     private static Recursos instancia = null;
@@ -56,6 +64,25 @@ public class Recursos {
 
     public void elegirJugador(Jugador.Genero genero) {
         skinElegida = getSkin(genero);
+    }
+
+    public void elegirPokemon(
+        Pokemon pokemon,
+        Registro<Pokemon> registroPokemon
+    ) {
+        getSkinElegida().setPokemonElegido(pokemon);
+
+        List<Pokemon> otrosPokemon = new ArrayList<>();
+        Iterator<Pokemon> pokemones = registroPokemon.iterator();
+
+        while (pokemones.hasNext()) {
+            Pokemon pokemonActual = pokemones.next();
+            if (pokemonActual != pokemon) {
+                otrosPokemon.add(pokemonActual);
+            }
+        }
+        
+        getSkinOponente().setPokemonElegido(otrosPokemon.get(MathUtils.random(otrosPokemon.size()-1)));
     }
 
     public JugadorSkin[] getSkins() {

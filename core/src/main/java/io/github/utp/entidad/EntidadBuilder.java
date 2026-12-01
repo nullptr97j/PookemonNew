@@ -5,6 +5,7 @@ public class EntidadBuilder {
     public float x = 0.0f, y = 0.0f;
     public int escalaX = 1, escalaY = 1;
     public boolean voltearX = false, voltearY = false;
+    public boolean visible = true;
 
     public EntidadBuilder() {}
 
@@ -27,6 +28,11 @@ public class EntidadBuilder {
     public EntidadBuilder conVoltear(boolean voltearX, boolean voltearY) {
         this.voltearX = voltearX;
         this.voltearY = voltearY;
+        return this;
+    }
+
+    public EntidadBuilder conVisible(boolean visible) {
+        this.visible = visible;
         return this;
     }
 

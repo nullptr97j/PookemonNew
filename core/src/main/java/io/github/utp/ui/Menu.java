@@ -14,6 +14,11 @@ public abstract class Menu {
     protected int x, y;
     protected int ancho, alto;
 
+    public void actualizar(float dt) {
+        for (Elemento elemento: elementos) {
+            elemento.actualizar(dt);
+        }
+    }
     public abstract void dibujar(SpriteBatch batch);
     public abstract void mover(Direccion direccion);
 
@@ -21,8 +26,8 @@ public abstract class Menu {
         Elemento elemento = elementos.get(seleccion);
         if (elemento != null) {
             boolean confirmar = elemento.confirmar();
-            if (elemento.onConfirmar != null && confirmar) {
-                elemento.onConfirmar.run();
+            if (confirmar) {
+                elemento.getObservadores().forEach((observador) -> observador.onConfirmar(elemento) );
             }
             return confirmar;
         }

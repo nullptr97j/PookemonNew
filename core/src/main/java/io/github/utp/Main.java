@@ -23,8 +23,6 @@ public class Main extends Game {
         Sprites.cargar();
         Audio.cargar();
 
-        Audio.BULBASAUR_SFX.reproducir();
-
         Recursos recursos = new Recursos();
         recursos.cargar();
         Recursos.setInstancia(recursos);
@@ -50,7 +48,7 @@ public class Main extends Game {
         gestorEscenas.actualizar(dt);
 
         if (escena != null)
-            escena.update(dt);
+            escena.actualizar(dt);
 
         ScreenUtils.clear(Color.BLACK);
         SpriteBatch batch = juego.getBatch();

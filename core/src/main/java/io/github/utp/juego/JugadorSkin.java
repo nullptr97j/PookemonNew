@@ -1,6 +1,7 @@
 package io.github.utp.juego;
 
 import io.github.utp.entidad.Jugador;
+import io.github.utp.juego.pokemon.Pokemon;
 import io.github.utp.recursos.Fuente;
 import io.github.utp.sistemas.Textura;
 
@@ -10,6 +11,7 @@ public class JugadorSkin {
     private Animaciones animacionesBatalla;
     private Textura sprite;
     private String nombre;
+    private Pokemon pokemonElegido = null;
 
     public static final String ANIM_FRENTE  = "frente";
     public static final String ANIM_DETRAS  = "detras";
@@ -63,5 +65,13 @@ public class JugadorSkin {
 
     public Animaciones getAnimacionesBatalla() {
         return animacionesBatalla;
+    }
+
+    public Pokemon getPokemonElegido() {
+        return pokemonElegido;
+    }
+
+    public void setPokemonElegido(Pokemon pokemonElegido) {
+        this.pokemonElegido = pokemonElegido;
     }
 }

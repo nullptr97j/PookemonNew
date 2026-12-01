@@ -1,84 +1,46 @@
 package io.github.utp.entidad;
 
 import io.github.utp.juego.Animaciones;
-import io.github.utp.juego.Animaciones.Animacion;
+import io.github.utp.juego.Animando;
 
 public class SpriteAnimado extends Entidad {
-    private Animacion animacionActual = null;
-    private int frameActual = 0;
-
-    private Animaciones animaciones;
-
-    private float contadorTiempo = 1.0f;
-    private boolean reproduciendo = false;
-    private boolean bucle = false;
+    private Animando animando;
 
     public SpriteAnimado(EntidadBuilder builder, Animaciones animaciones) {
         super(builder, null);
-        this.animaciones = animaciones;
+        this.animando = new Animando(
+            animaciones,
+            null
+        );
     }
 
     public boolean reproducir(String nombreAnimacion) {
-        Animacion animacion = animaciones.getAnimacion(nombreAnimacion);
-        if (animacion == null) return false;
-
-        this.animacionActual = animacion;
-        frameActual = animacion.primerFrame;
-
-        reproduciendo = true;
-        textura = animaciones.getFrames()[animacion.primerFrame];
-        return true;
+        boolean resultado = animando.reproducir(nombreAnimacion);
+        textura = animando.getTextura();
+        return resultado;
     }
 
     public boolean reproducir(String nombreAnimacion, boolean bucle) {
-        boolean ok = reproducir(nombreAnimacion);
-        if (!ok) return false;
-        this.bucle = bucle;
-        return true;
+        boolean resultado = animando.reproducir(nombreAnimacion, bucle);
+        textura = animando.getTextura();
+        return resultado;
     }
 
     public void pausar() {
-        reproduciendo = false;
+        animando.pausar();
     }
 
     public boolean getBucle() {
-        return bucle;
+        return animando.getBucle();
     }
 
     public void setBucle(boolean bucle) {
-        this.bucle = bucle;
+        animando.setBucle(bucle);
     }
 
     @Override 
     public void actualizar(float dt) {
-        if (!reproduciendo) return;
-        if (animacionActual == null) return;
-
-        if (contadorTiempo > 0) {
-            if (contadorTiempo > animaciones.getTiempoFrame()) {
-                contadorTiempo = animaciones.getTiempoFrame();
-            }
-            contadorTiempo -= dt;
-        }
-        else {
-            contadorTiempo = animaciones.getTiempoFrame();
-            frameActual++;
-
-            if (bucle) {
-                if (frameActual >= animacionActual.ultimoFrame) {
-                    frameActual = animacionActual.primerFrame;
-                }
-            }
-            else {
-                reproduciendo = false;
-
-                if (animacionActual.descanzo) {
-                    textura = animaciones.getFrames()[animacionActual.primerFrame];
-                }
-                return;
-            }
-
-            textura = animaciones.getFrames()[frameActual];
-        }
+        animando.actualizar(dt);
+        textura = animando.getTextura();
     }
 }

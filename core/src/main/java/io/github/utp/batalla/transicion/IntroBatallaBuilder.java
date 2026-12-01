@@ -5,6 +5,7 @@ import java.util.List;
 import com.badlogic.gdx.math.Interpolation;
 import io.github.utp.Consts;
 import io.github.utp.entidad.Entidad;
+import io.github.utp.entidad.PokemonSprite;
 import io.github.utp.entidad.SpriteAnimado;
 import io.github.utp.juego.JugadorSkin;
 import io.github.utp.recursos.Sprites;
@@ -34,6 +35,9 @@ public class IntroBatallaBuilder {
     private List<Entidad> entidades;
     private Entidad miniPokebola;
     private DialogoPaso pasoDialogo;
+
+    private PokemonSprite pokemonJugador;
+    private PokemonSprite pokemonOponente;
 
     private static final float VELOCIDAD_CORTINA = 100.0f; 
     private static final float VELOCIDAD_PASTO = 120.0f;
@@ -89,6 +93,16 @@ public class IntroBatallaBuilder {
         return this;
     }
 
+    public IntroBatallaBuilder conPokemonJugador(PokemonSprite pokemonJugador) {
+        this.pokemonJugador = pokemonJugador;
+        return this;
+    }
+
+    public IntroBatallaBuilder conPokemonOponente(PokemonSprite pokemonOponente) {
+        this.pokemonOponente = pokemonOponente;
+        return this;
+    }
+
     public Cinematica construir(
         float offsetJugadorX, float offsetJugadorY,
         float offsetOponenteX, float offsetOponenteY,
@@ -125,15 +139,19 @@ public class IntroBatallaBuilder {
                 Textura sprite = oponenteSkin.getSprite();
                 miniPokebola.x = oponenteBatalla.x + sprite.getAncho() / 2 - miniPokebola.textura.getAncho() / 2;
                 miniPokebola.y = oponenteBatalla.y + sprite.getAlto() - miniPokebola.textura.getAlto();
-                entidades.add(miniPokebola);
+                miniPokebola.visible = true;
             }))
-            .add(new EsperaPaso(0.2f)) // Pausa dramática con la pokebola cerrada
-            
+            .add(new EsperaPaso(0.2f))
             .add(new ParaleloPaso(
                 // La pokebola se abre (cambio de textura)
                 new AccionPaso(() -> {
                     miniPokebola.textura = Sprites.MINI_POKEBOLA_ABRIR;
-                }),
+                })
+            ))
+            .add(new AccionPaso(() -> {
+                pokemonOponente.mostrar(miniPokebola.x, miniPokebola.y);
+            }))
+            .add(
                 // El entrenador sale corriendo a la DERECHA
                 new MoverPaso(
                     oponenteFinalX,
@@ -141,13 +159,8 @@ public class IntroBatallaBuilder {
                     100f, 
                     x -> oponenteBatalla.x = x
                 )
-            ))
+            )
             .add(new EsperaPaso(0.3f))
-            .add(new AccionPaso(() -> {
-                // Limpiamos al entrenador de la escena (ya se fue)
-                entidades.remove(oponenteBatalla);
-            }))
-            
             .add(new AccionPaso(() -> {
                 pasoDialogo.comenzar();
                 cajaDialogo.setOnCerrar(() -> pasoDialogo.marcarTerminado());

@@ -86,13 +86,17 @@ public class Ui {
         return activado;
     }
 
-    public void actualizar(Entrada entrada) {
+    public void actualizar(float dt, Entrada entrada) {
         if (!activado) return;
 
         for (Boton boton: Boton.values()) {
             if (entrada.botonPresionado(boton)) {
                 mandarIngreso(boton);
             }
+        }
+
+        for (Menu menu : menus) {
+            menu.actualizar(dt);
         }
     }
 

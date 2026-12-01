@@ -14,7 +14,7 @@ public class Humano extends SpriteAnimado {
         super(builder, animaciones);
     }
 
-    // Actualiza la animacion y orientación según la direccion elegida.
+    // Actualiza la animacion y orientación segun la direccion elegida.
     public void aplicarDireccion(Direccion dir, boolean caminando) {
         switch (dir) {
             case IZQUIERDA -> {

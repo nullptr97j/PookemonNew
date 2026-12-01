@@ -7,6 +7,7 @@ public class Entidad {
     public float x = 0.0f, y = 0.0f;
     public int escalaX = 1, escalaY = 1;
     public boolean voltearX = false, voltearY = false;
+    public boolean visible = true;
     public Textura textura;
 
     public Entidad(Entidad entidad) {
@@ -16,6 +17,7 @@ public class Entidad {
         voltearX = entidad.voltearX;
         voltearY = entidad.voltearY;
         textura = entidad.textura;
+        visible = entidad.visible;
     }
 
     public Entidad(EntidadBuilder builder, Textura textura) {
@@ -24,7 +26,7 @@ public class Entidad {
         this.escalaY = builder.escalaY;
         this.voltearX = builder.voltearX;
         this.voltearY = builder.voltearY;
-
+        this.visible = builder.visible;
         this.textura = textura;
     }
 
@@ -44,7 +46,7 @@ public class Entidad {
         )
     */
     public void dibujar(SpriteBatch batch) {
-        if (textura == null) return;
+        if (!visible || textura == null) return;
 
         textura.dibujar(
             batch,

@@ -36,7 +36,7 @@ public class Escena implements Screen {
     @Override    
     public void render(float dt) {    }
 
-    public void update(float dt) {
+    public void actualizar(float dt) {
         for (Entidad entidad : entidades) {
             entidad.actualizar(dt);
         }

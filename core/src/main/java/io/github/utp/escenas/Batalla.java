@@ -8,6 +8,7 @@ import io.github.utp.batalla.transicion.ParticulasViento;
 import io.github.utp.batalla.transicion.CortinaVertical;
 import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.EntidadBuilder;
+import io.github.utp.entidad.PokemonSprite;
 import io.github.utp.entidad.SpriteAnimado;
 import io.github.utp.juego.Entrada;
 import io.github.utp.juego.Escena;
@@ -48,6 +49,9 @@ public class Batalla extends Escena {
     private SpriteAnimado jugadorBatalla;
     private Entidad oponenteBatalla;
     private CajaDialogo cajaDialogo;
+
+    private PokemonSprite pokemonJugador;
+    private PokemonSprite pokemonOponente;
 
     public Batalla(Entrada entrada, Ui ui, Fuente fuente, GestorEscenas gestor) {
         this.entrada = entrada;
@@ -110,13 +114,27 @@ public class Batalla extends Escena {
         DialogoPaso pasoDialogo = new DialogoPaso();
 
         Entidad miniPokebola = new EntidadBuilder()
+            .conVisible(false)
             .construir(Sprites.MINI_POKEBOLA);
+
+        pokemonJugador = new PokemonSprite(
+            skinJugador.getPokemonElegido(),
+            false
+        );
+
+        pokemonOponente = new PokemonSprite(
+            skinOponente.getPokemonElegido(),
+            true
+        );
 
         entidades.add(pastoOponente);
         entidades.add(pastoJugador);
         entidades.add(particulas);
         entidades.add(oponenteBatalla);
         entidades.add(jugadorBatalla);
+        entidades.add(miniPokebola);
+        entidades.add(pokemonJugador);
+        entidades.add(pokemonOponente);
         entidades.add(cajaDialogo);
 
         // Intro builder
@@ -134,17 +152,20 @@ public class Batalla extends Escena {
             .conEntidades(entidades)
             .conMiniPokebola(miniPokebola)
             .conPasoDialogo(pasoDialogo)
+            .conPokemonJugador(pokemonJugador)
+            .conPokemonOponente(pokemonOponente)
+
             .construir(offsetJugadorX, offsetJugadorY, offsetOponenteX, offsetOponenteY, PASTO_OPONENTE_X, PASTO_JUGADOR_X);
             
         intro.comenzar();
     }
 
     @Override
-    public void update(float dt) {
+    public void actualizar(float dt) {
         if (gestor.hayTransicionActiva()) return;
 
         intro.actualizar(dt);
-        super.update(dt);
+        super.actualizar(dt);
     }
 
     @Override
