@@ -25,16 +25,17 @@ public class ElementoTexto extends Elemento {
         if (seleccionado) {
             Sprites.FLECHA_SELECCION.dibujar(
                 batch,
-                x + 8,
+                x + 7,
                 y + 10
             );
         }
 
         fuente.dibujarTexto(
             batch, texto,
-            x + 16, y + 8,
+            x + 15, y + 8,
             new Color(0x4a494aff),
-            new Color(0xd6d2ceff)
+            new Color(0xd6d2ceff),
+            0
         );
     }
 }

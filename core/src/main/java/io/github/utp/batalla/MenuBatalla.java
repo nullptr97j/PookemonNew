@@ -95,7 +95,7 @@ public class MenuBatalla {
             2
         );
 
-        String[] movimientos = {"Placaje", "Gruñido", "Impactrueno", "Ataque Rápido"};
+        String[] movimientos = {"Placaje", "Gruñido", "Impactrueno", "Atq. Rápido"};
 
         for (String movimiento : movimientos) {
             ObservadorElemento obsAtaque = new ObservadorConfirmar((el) -> {

@@ -94,7 +94,8 @@ public class Fuente {
             texto,
             x, y,
             COLOR,
-            COLOR_BORDE
+            COLOR_BORDE,
+            this.espacioX
         );
     }
 
@@ -103,7 +104,8 @@ public class Fuente {
         String texto,
         int x, int y,
         Color color,
-        Color colorBorde
+        Color colorBorde,
+        int espacioX
     ) {
         int xOriginal = x;
         for (int i = 0; i < texto.length(); i++) {

@@ -169,7 +169,8 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
             (int)x + PADDING_X, 
             (int)y + PADDING_Y,
             textoColor,
-            bordeColor
+            bordeColor,
+            1
         );
 
         if (estado == Estado.ESPERANDO) {
