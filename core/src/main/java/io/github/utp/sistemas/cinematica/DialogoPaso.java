@@ -11,6 +11,10 @@ public class DialogoPaso implements CinemaPaso {
         // No hace nada, solo espera
     }
 
+    public boolean necesitaIngreso() {
+        return true;
+    }
+
     public boolean terminado() { 
         return terminado; 
     }

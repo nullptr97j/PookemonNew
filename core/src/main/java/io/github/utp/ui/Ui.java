@@ -1,73 +1,85 @@
 package io.github.utp.ui;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-
 import io.github.utp.juego.Entrada;
 import io.github.utp.juego.Entrada.Boton;
 import io.github.utp.recursos.Audio;
 import io.github.utp.sistemas.Direccion;
+import io.github.utp.sistemas.ObservadorMenu;
 
 public class Ui {
     protected ArrayList<Menu> menus = new ArrayList<>();
-    protected int menuSeleccionadoId = -1;
     protected boolean activado = true;
+
+    private List<ObservadorMenu> observadores = new ArrayList<>();
 
     public void limpiarMenus() {
         menus.clear();
-        menuSeleccionadoId = -1;
     }
 
     public void agregarMenu(Menu menu) {
         menus.add(menu);
-
-        if (menuSeleccionadoId == -1){
-            menuSeleccionadoId = menus.size()-1;
-        }
     }
 
-    private void mandarDireccion(Direccion direccion) {
-        for (Menu menu : menus) {
-            if (menu.mover(direccion)) {
-                Audio.CLICK_SFX.reproducir();
-                break;
+    public void agregarObservador(ObservadorMenu observador) {
+        observadores.add(observador);
+    }
+
+    public void removerObservador(ObservadorMenu observador) {
+        observadores.remove(observador);
+    }
+
+    public void regresar() {
+        if (menus.size() > 1) {
+            menus.remove(menus.size() - 1);
+            Audio.CLICK_SFX.reproducir();
+
+            for (ObservadorMenu observador : observadores) {
+                observador.onMenuCerrado();
             }
         }
     }
 
+    private Menu getMenuActivo() {
+        if (menus.isEmpty()) return null;
+        return menus.get(menus.size() - 1); // El ultimo es el activo
+    }
+
+    private void mandarDireccion(Menu menu, Direccion direccion) {
+        Audio.CLICK_SFX.reproducir();
+        menu.mover(direccion);
+    }
+
     private void mandarIngreso(Boton boton) {
+        Menu menuActivo = getMenuActivo();
+        if (menuActivo == null) return;
+        if (menuActivo.estaOcupado())
+            return;
+        
         switch (boton) {
             case Up:
-                mandarDireccion(Direccion.ARRIBA);
-            break;
-
+                mandarDireccion(menuActivo, Direccion.ARRIBA);
+                break;
             case Down:
-                mandarDireccion(Direccion.ABAJO);
-            break;
-
+                mandarDireccion(menuActivo, Direccion.ABAJO);
+                break;
             case Left:
-                mandarDireccion(Direccion.IZQUIERDA);
-            break;
-
+                mandarDireccion(menuActivo, Direccion.IZQUIERDA);
+                break;
             case Right:
-                mandarDireccion(Direccion.DERECHA);
-            break;
-
+                mandarDireccion(menuActivo, Direccion.DERECHA);
+                break;
             case A:
-                if (menuSeleccionadoId != -1) {
-                    if (menus.get(menuSeleccionadoId).confirmar()) {
-                        Audio.CLICK_SFX.reproducir();
-                    }
+                if (menuActivo.confirmar()) {
+                    Audio.CLICK_SFX.reproducir();
                 }
-            break;
-
+                break;
             case B:
-                if (menuSeleccionadoId != -1) {
-                    menus.get(menuSeleccionadoId).negar();
-                }
-            break;
-
+                regresar();
+                break;
             default:
                 break;
         }
@@ -87,21 +99,20 @@ public class Ui {
 
     public void actualizar(float dt, Entrada entrada) {
         if (!activado) return;
-
-        for (Boton boton: Boton.values()) {
+        for (Boton boton : Boton.values()) {
             if (entrada.botonPresionado(boton)) {
                 mandarIngreso(boton);
             }
         }
-
+        // Actualizar todos los menus (por si tienen animaciones)
         for (Menu menu : menus) {
             menu.actualizar(dt);
         }
     }
 
     public void dibujar(SpriteBatch batch) {
-        for (Menu menu : menus) {
-            menu.dibujar(batch);
-        }
+        Menu menuActivo = getMenuActivo();
+
+        if (menuActivo != null) menuActivo.dibujar(batch);
     }
 }

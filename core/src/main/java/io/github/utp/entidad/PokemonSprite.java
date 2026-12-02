@@ -20,6 +20,14 @@ public class PokemonSprite extends SpriteAnimado {
         visible = false;
     }
 
+    public Pokemon getPokemon() {
+        return tipo;
+    }
+
+    public String getNombre() {
+        return tipo.getNombre();
+    }
+
     public void mostrar(float x, float y) {
         if (esOponente) {
             reproducir(Pokemon.ANIM_INTRO);

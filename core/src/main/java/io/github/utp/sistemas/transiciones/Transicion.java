@@ -7,5 +7,6 @@ public interface Transicion {
     void actualizar(float dt);
     void dibujar(SpriteBatch batch);
     boolean terminada();
-    boolean puntoMedioAlcanzado(); // Para saber cuándo cambiar la pantalla
+    boolean puntoMedioAlcanzado();
+    void terminar();
 }

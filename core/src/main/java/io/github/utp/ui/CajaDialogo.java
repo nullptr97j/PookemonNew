@@ -153,6 +153,11 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
     }
 
     @Override
+    public void setTexto(String texto) {
+        textoVisible = texto;
+    }
+
+    @Override
     public void dibujar(SpriteBatch batch) {
         if (estado == Estado.OCULTO && !persistente) return;
 

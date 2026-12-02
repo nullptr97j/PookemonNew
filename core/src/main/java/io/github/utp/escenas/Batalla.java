@@ -6,6 +6,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.utp.Consts;
 import io.github.utp.batalla.transicion.IntroBatallaBuilder;
 import io.github.utp.batalla.transicion.ParticulasViento;
+import io.github.utp.batalla.MenuBatalla;
 import io.github.utp.batalla.transicion.CortinaVertical;
 import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.EntidadBuilder;
@@ -51,6 +52,7 @@ public class Batalla extends Escena {
     private Entidad oponenteBatalla;
     private CajaDialogo cajaDialogo;
 
+    private MenuBatalla menuBatalla;
     private PokemonSprite pokemonJugador;
     private PokemonSprite pokemonOponente;
     private Entidad flashBlanco;
@@ -129,7 +131,7 @@ public class Batalla extends Escena {
             true
         );
 
-        Entidad flashBlanco = new EntidadBuilder()
+        flashBlanco = new EntidadBuilder()
             .conEscala(Consts.ANCHO, Consts.ALTO)
             .conVisible(false)
             .construir(Sprites.PIXEL_BLANCO);
@@ -145,6 +147,8 @@ public class Batalla extends Escena {
         entidades.add(pokemonOponente);
         entidades.add(cajaDialogo);
 
+        this.menuBatalla = new MenuBatalla(ui, entrada, cajaDialogo, fuente, pokemonJugador);
+
         // Intro builder
         intro = new IntroBatallaBuilder()
             .conCinematica(new Cinematica())
@@ -159,12 +163,12 @@ public class Batalla extends Escena {
             .conJugadorSkin(skinJugador)
             .conOponenteSkin(skinOponente)
 
-            .conEntidades(entidades)
             .conMiniPokebola(miniPokebola)
             .conPasoDialogo(pasoDialogo)
 
             .conPokemonJugador(pokemonJugador)
             .conPokemonOponente(pokemonOponente)
+            .conMenuBatalla(menuBatalla)
 
             .conFlashBlanco(flashBlanco)
             .construir(
@@ -182,12 +186,14 @@ public class Batalla extends Escena {
 
         intro.actualizar(dt);
         super.actualizar(dt);
+        menuBatalla.actualizar(dt);
     }
 
     @Override
     public void dibujar(SpriteBatch batch) {
         super.dibujar(batch);
         cortina.dibujar(batch);
+        menuBatalla.dibujar(batch);
     }
 
     public boolean introTerminada() {

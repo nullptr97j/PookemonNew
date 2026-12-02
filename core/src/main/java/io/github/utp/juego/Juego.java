@@ -2,6 +2,7 @@ package io.github.utp.juego;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import io.github.utp.Consts;
 import io.github.utp.Main;
 import io.github.utp.juego.pokemon.Bulbasaur;
 import io.github.utp.juego.pokemon.Charmander;
@@ -36,6 +37,11 @@ public class Juego {
     }
 
     public void actualizar(float dt) {
+        if (Consts.DEBUG_MODE && getEntrada().botonPresionado(Entrada.Boton.Start)) {
+            cinematica.forzarTerminar();
+            return;
+        }
+
         cinematica.actualizar(dt);
     }
 

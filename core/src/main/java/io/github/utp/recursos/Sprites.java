@@ -18,6 +18,7 @@ public final class Sprites {
     public static Textura ESTADIO;
     public static Textura FLECHA;
     public static Textura FLECHA_BATALLA;
+    public static Textura FLECHA_SELECCION;
     public static Textura FONDO_BATALLA;
     public static Textura FONDO_MENU;
     public static Textura FUENTE;
@@ -55,8 +56,9 @@ public final class Sprites {
         CAJA_DIALOGO_BATALLA = region(0, 1774, 229, 240, 48);
         CHARMANDER_DETRAS = region(0, 793, 1, 64, 64);
         ESTADIO = region(0, 1, 1, 240, 160);
-        FLECHA = region(0, 1872, 295, 7, 7);
-        FLECHA_BATALLA = region(0, 1881, 295, 7, 7);
+        FLECHA = region(0, 1880, 295, 7, 7);
+        FLECHA_BATALLA = region(0, 1889, 295, 7, 7);
+        FLECHA_SELECCION = region(0, 1782, 295, 6, 10);
         FONDO_BATALLA = region(0, 243, 1, 240, 160);
         FONDO_MENU = region(0, 485, 1, 240, 160);
         FUENTE = region(0, 683, 295, 645, 24);
@@ -67,7 +69,7 @@ public final class Sprites {
         PARTICULAS = region(0, 1, 295, 257, 48);
         PASTO = region(0, 500, 295, 129, 32);
         PIKACHU_DETRAS = region(0, 859, 1, 64, 64);
-        PIXEL_BLANCO = region(0, 1890, 295, 1, 1);
+        PIXEL_BLANCO = region(0, 1898, 295, 1, 1);
         PKM_TEXTO = region(0, 665, 295, 16, 28);
         POKEBOLA = region(0, 631, 295, 32, 30);
 
@@ -181,15 +183,15 @@ public final class Sprites {
             region(0, 1721, 295, 15, 24),
         };
         CAJA_FRAMES = new Textura[] {
-            region(0, 1782, 295, 8, 8),
-            region(0, 1792, 295, 8, 8),
-            region(0, 1802, 295, 8, 8),
-            region(0, 1812, 295, 8, 8),
-            region(0, 1822, 295, 8, 8),
-            region(0, 1832, 295, 8, 8),
-            region(0, 1842, 295, 8, 8),
-            region(0, 1852, 295, 8, 8),
-            region(0, 1862, 295, 8, 8),
+            region(0, 1790, 295, 8, 8),
+            region(0, 1800, 295, 8, 8),
+            region(0, 1810, 295, 8, 8),
+            region(0, 1820, 295, 8, 8),
+            region(0, 1830, 295, 8, 8),
+            region(0, 1840, 295, 8, 8),
+            region(0, 1850, 295, 8, 8),
+            region(0, 1860, 295, 8, 8),
+            region(0, 1870, 295, 8, 8),
         };
     }
 

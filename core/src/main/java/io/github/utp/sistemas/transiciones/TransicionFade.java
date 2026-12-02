@@ -92,4 +92,10 @@ public class TransicionFade implements Transicion {
     public boolean puntoMedioAlcanzado() {
         return puntoMedio;
     }
+
+    @Override
+    public void terminar() {
+        estado = Estado.TERMINADA;
+        puntoMedio = true;
+    }
 }

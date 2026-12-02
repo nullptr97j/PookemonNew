@@ -27,9 +27,19 @@ public class Cinematica {
         advanzar();
     }
 
+    public void forzarTerminar() {
+        while (corriendo && !terminado && actual != null) {
+            actualizar(1.0f / 60.0f);
+            if (actual.necesitaIngreso()) {
+                break;
+            }
+        }
+    }
+
     public void actualizar(float dt) {
         if (terminado || actual == null) return;
         actual.actualizar(dt);
+        
         if (actual.terminado()) {
             actual.terminar();
             advanzar();

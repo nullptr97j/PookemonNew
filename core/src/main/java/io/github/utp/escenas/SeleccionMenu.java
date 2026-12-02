@@ -7,7 +7,6 @@ import io.github.utp.Consts;
 import io.github.utp.entidad.Jugador;
 import io.github.utp.juego.Entrada;
 import io.github.utp.juego.Escena;
-import io.github.utp.juego.Registros;
 import io.github.utp.juego.pokemon.Pokemon;
 import io.github.utp.juego.registros.Registro;
 import io.github.utp.recursos.Audio;
@@ -109,7 +108,6 @@ public class SeleccionMenu extends Escena {
             );
         }
 
-        ui.limpiarMenus();
         ui.agregarMenu(menu);
     }
 

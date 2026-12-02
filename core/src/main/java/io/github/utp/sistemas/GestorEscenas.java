@@ -2,7 +2,9 @@ package io.github.utp.sistemas;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
+import io.github.utp.Consts;
 import io.github.utp.Main;
+import io.github.utp.juego.Entrada;
 import io.github.utp.juego.Juego;
 import io.github.utp.sistemas.transiciones.Transicion;
 
@@ -37,6 +39,13 @@ public class GestorEscenas {
 
     public void actualizar(float dt) {
         if (transicionActiva == null) return;
+
+        if (Consts.DEBUG_MODE && juego.getEntrada().botonPresionado(Entrada.Boton.Start)) {
+            if (transicionActiva != null) {
+                transicionActiva.terminar();
+            }
+            juego.getCinematica().forzarTerminar();
+        }
 
         transicionActiva.actualizar(dt);
 

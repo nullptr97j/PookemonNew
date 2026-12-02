@@ -1,5 +1,6 @@
 package io.github.utp.juego.pokemon;
 
+import io.github.utp.Consts;
 import io.github.utp.juego.Animaciones;
 import io.github.utp.recursos.Sonido;
 import io.github.utp.sistemas.Textura;
@@ -17,7 +18,7 @@ public class PokemonBuilder {
         this.grito = grito;
         this.estadisticas = new Estadisticas();
 
-        animacionesFrente.setTiempoFrame(4);
+        animacionesFrente.setTiempoFrame(Consts.DEBUG_MODE ? 1 : 4);
         animacionesFrente.agregarAnimacion(Pokemon.ANIM_INTRO, 0, framesFrente.length);
     }
 

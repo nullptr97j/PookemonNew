@@ -4,6 +4,8 @@ import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.TextureRegion;
+
+import io.github.utp.Consts;
 import io.github.utp.recursos.Sprites;
 
 public class Textura {
@@ -91,6 +93,69 @@ public class Textura {
             false
         );
         batch.setColor(Color.WHITE);
+    }
+
+    private static void dibujarFranja(
+        SpriteBatch batch,
+        Textura[] tiles,
+        int index,
+        int posX,
+        int posY,
+        int anchoTiles
+    ) {
+        tiles[index].dibujar(
+            batch,
+            posX, posY
+        );
+        posX += Consts.TILE_TAMANO;
+
+        for (int x = 0; x < anchoTiles-2; x++) {
+            tiles[index+1].dibujar(
+                batch,
+                posX, posY
+            );
+            posX += Consts.TILE_TAMANO;
+        }
+
+        tiles[index+2].dibujar(
+            batch,
+            posX, posY
+        );       
+    }
+
+    public static void dibujarCaja(
+        SpriteBatch batch,
+        Textura[] tiles,
+        int x, int y,
+        int ancho, int alto
+    ) {
+        int anchoTiles = ancho / Consts.TILE_TAMANO;
+        int altoTiles  = alto / Consts.TILE_TAMANO;
+
+        if (anchoTiles < 2 || altoTiles < 2) return;
+
+        int posY = y;
+        dibujarFranja(
+            batch,
+            tiles,
+            0,
+            x, posY,
+            anchoTiles
+        );
+        posY += Consts.TILE_TAMANO;
+
+        for (int i = 0; i < altoTiles-2; i++) {
+            dibujarFranja(batch, tiles, 3, x, posY, anchoTiles);
+            posY += Consts.TILE_TAMANO;
+        }
+
+        dibujarFranja(
+            batch,
+            tiles,
+            6,
+            x, posY,
+            anchoTiles
+        );
     }
 
     public Color getColorPixel(int x, int y) {

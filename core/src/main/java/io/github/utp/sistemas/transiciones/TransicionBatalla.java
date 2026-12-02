@@ -80,6 +80,7 @@ public class TransicionBatalla implements Transicion {
             case BARRAS: actualizarBarras(dt); break;
             case PAUSA: actualizarPausa(dt); break;
             case SALIENDO: actualizarSalida(dt); break;
+            case TERMINADA: break;
         }
     }
 
@@ -178,6 +179,7 @@ public class TransicionBatalla implements Transicion {
             case BARRAS: dibujarBarras(batch); break;
             case PAUSA: dibujarPausa(batch); break;
             case SALIENDO: dibujarSalida(batch); break;
+            case TERMINADA: break;
         }
     }
 
@@ -246,5 +248,11 @@ public class TransicionBatalla implements Transicion {
     @Override
     public boolean puntoMedioAlcanzado() {
         return puntoMedio;
+    }
+
+    @Override
+    public void terminar() {
+        estado = Estado.TERMINADA;
+        puntoMedio = true;
     }
 }
