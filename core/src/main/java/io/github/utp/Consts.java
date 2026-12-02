@@ -5,5 +5,5 @@ public class Consts {
     public static int ALTO = 160;
 
     public static int TILE_TAMANO = 8;
-    public static boolean DEBUG_MODE = true;
+    public static boolean DEBUG_MODE = false;
 }
