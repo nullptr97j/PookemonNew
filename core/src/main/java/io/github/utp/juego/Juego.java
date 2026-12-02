@@ -37,7 +37,7 @@ public class Juego {
     }
 
     public void actualizar(float dt) {
-        if (Consts.DEBUG_MODE && getEntrada().botonPresionado(Entrada.Boton.Start)) {
+        if (Consts.DEBUG_MODE) {
             cinematica.forzarTerminar();
             return;
         }

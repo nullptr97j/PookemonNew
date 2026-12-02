@@ -24,6 +24,10 @@ public class Ui {
         menus.add(menu);
     }
 
+    public void limpiarObservadores() {
+        observadores.clear();
+    }
+
     public void agregarObservador(ObservadorMenu observador) {
         observadores.add(observador);
     }
@@ -34,11 +38,18 @@ public class Ui {
 
     public void regresar() {
         if (menus.size() > 1) {
-            menus.remove(menus.size() - 1);
+            int menuCerradoId = menus.remove(menus.size() - 1).getId();
+            int menuAbiertoId = Menu.NO_ID;
+
+            Menu menuActivo = getMenuActivo();
+            if (menuActivo != null) menuAbiertoId = menuActivo.getId();
             Audio.CLICK_SFX.reproducir();
 
             for (ObservadorMenu observador : observadores) {
-                observador.onMenuCerrado();
+                observador.onMenuCerrado(
+                    menuAbiertoId,
+                    menuCerradoId
+                );
             }
         }
     }

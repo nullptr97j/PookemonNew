@@ -1,6 +1,7 @@
 package io.github.utp.recursos;
 
 import java.util.HashMap;
+import java.util.PrimitiveIterator.OfInt;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -19,14 +20,39 @@ public class Fuente {
         }
     }
 
-    private HashMap<Character, CaracterSprite> caracteres = new HashMap<>();
-    private int espacioX = 1;
+    public static class Estilo {
+        public Color textoColor;
+        public Color textoBordeColor;
+        public int espacioX;
+
+        public Estilo(Color textoColor, Color textoBordeColor) {
+            this.textoColor = textoColor;
+            this.textoBordeColor = textoBordeColor;
+            this.espacioX = 1;
+        }
+
+        public Estilo(Color textoColor, Color textoBordeColor, int espacioX) {
+            this.textoColor = textoColor;
+            this.textoBordeColor = textoBordeColor;
+            this.espacioX = espacioX;
+        }
+    }
+
+    private HashMap<Integer, CaracterSprite> caracteres = new HashMap<>();
     private int lineaEspacio;
 
-    public static final Color COLOR = Color.WHITE;
-    public static final Color COLOR_BORDE = Color.DARK_GRAY;
+    public static final Estilo ESTILO_DEFECTO = new Estilo(Color.WHITE, Color.DARK_GRAY, 1);
 
     public static String PKM_SYMBOLO = "\u001F";
+    public static String NIVEL_SYMBOLO = getEmoji("🆙");
+    public static String PODER_SYMBOLO = getEmoji("⚡");
+
+    public static String MACHO_SYMBOLO = getEmoji("♂️");
+    public static String HEMBRA_SYMBOLO = getEmoji("♀️");
+
+    private static String getEmoji(String emoji) {
+        return new String(Character.toChars(emoji.codePointAt(0)));
+    }
 
     public Fuente(
         Textura textura,
@@ -36,9 +62,9 @@ public class Fuente {
         int alto = textura.getAlto() / 2;
         lineaEspacio = alto + 1;
 
-        for (int i = 0; i < caracteres.length(); i++) {
-            char c = caracteres.charAt(i);
-
+        OfInt iterator = caracteres.codePoints().iterator();
+        while (iterator.hasNext()) {
+            int code = iterator.nextInt();
             int antesX = x;
 
             do {
@@ -51,7 +77,7 @@ public class Fuente {
             x++;
             int ancho = x - antesX - 1;
             this.caracteres.put(
-                c,
+                code,
                 new CaracterSprite(
                     textura.cortar(antesX, 0, ancho, alto),
                     textura.cortar(antesX, alto, ancho, alto)
@@ -63,7 +89,7 @@ public class Fuente {
         int pkmTextoAncho = pkmTexto.getAncho();
         int pkmTextoAltoMitad = pkmTexto.getAlto() / 2;
         this.caracteres.put(
-            (char)31,
+            (int)31,
             new CaracterSprite(
                 pkmTexto.cortar(0, 0, pkmTextoAncho, pkmTextoAltoMitad),
                 pkmTexto.cortar(0, pkmTextoAltoMitad, pkmTextoAncho, pkmTextoAltoMitad)
@@ -73,12 +99,13 @@ public class Fuente {
 
     public int calcularAnchoTexto(String texto) {
         int ancho = 0;
-        for (int i = 0; i < texto.length(); i++) {
-            char c = texto.charAt(i);
 
-            CaracterSprite sprite = this.caracteres.get(c);
+        OfInt iterator = texto.codePoints().iterator();
+        while (iterator.hasNext()) {
+            int code = iterator.nextInt();
+            CaracterSprite sprite = this.caracteres.get(code);
             if (sprite != null) {
-                ancho += sprite.caracter.getAncho() + espacioX;
+                ancho += sprite.caracter.getAncho() + ESTILO_DEFECTO.espacioX;
             }
         }
         return ancho;
@@ -93,9 +120,7 @@ public class Fuente {
             batch,
             texto,
             x, y,
-            COLOR,
-            COLOR_BORDE,
-            this.espacioX
+            ESTILO_DEFECTO
         );
     }
 
@@ -103,27 +128,26 @@ public class Fuente {
         SpriteBatch batch,
         String texto,
         int x, int y,
-        Color color,
-        Color colorBorde,
-        int espacioX
+        Estilo estilo
     ) {
         int xOriginal = x;
-        for (int i = 0; i < texto.length(); i++) {
-            char c = texto.charAt(i);
-            if (c == '\n') {
+        OfInt iterator = texto.codePoints().iterator();
+        while (iterator.hasNext()) {
+            int code = iterator.nextInt();
+            if (code == '\n') {
                 x = xOriginal;
                 y += lineaEspacio;
                 continue;
             }
             
-            CaracterSprite sprite = this.caracteres.get(c);
+            CaracterSprite sprite = this.caracteres.get(code);
             if (sprite != null) {
-                batch.setColor(colorBorde);
+                batch.setColor(estilo.textoBordeColor);
                 sprite.borde.dibujar(batch, x, y);
 
-                batch.setColor(color);
+                batch.setColor(estilo.textoColor);
                 sprite.caracter.dibujar(batch, x, y);
-                x += sprite.caracter.getAncho() + espacioX;
+                x += sprite.caracter.getAncho() + estilo.espacioX;
             }
         }
 

@@ -1,7 +1,7 @@
 package io.github.utp.ui.elementos;
-
-import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+
+import io.github.utp.Consts;
 import io.github.utp.recursos.Fuente;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.ui.Elemento;
@@ -33,9 +33,7 @@ public class ElementoTexto extends Elemento {
         fuente.dibujarTexto(
             batch, texto,
             x + 15, y + 8,
-            new Color(0x4a494aff),
-            new Color(0xd6d2ceff),
-            0
+            Consts.ELEMENTO_TEXTO_ESTILO
         );
     }
 }

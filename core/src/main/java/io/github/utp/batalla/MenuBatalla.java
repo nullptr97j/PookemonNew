@@ -5,11 +5,9 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import io.github.utp.Consts;
 import io.github.utp.entidad.PokemonSprite;
-import io.github.utp.escenas.Estadio;
 import io.github.utp.juego.Entrada;
 import io.github.utp.recursos.Fuente;
 import io.github.utp.recursos.Sprites;
-import io.github.utp.sistemas.GestorEscenas;
 import io.github.utp.sistemas.ObservadorConfirmar;
 import io.github.utp.sistemas.ObservadorDialogo;
 import io.github.utp.sistemas.ObservadorElemento;
@@ -27,6 +25,7 @@ public class MenuBatalla {
     private PokemonSprite pokemonJugador;
     private Textura tiles[] = Sprites.CAJA_FRAMES;
     private Entrada entrada;
+    private HpCaja hpOponente, hpJugador;
 
     private final int MENU_PRINCIPAL_X = 120;
     private final int MENU_PRINCIPAL_Y = 112;
@@ -52,7 +51,9 @@ public class MenuBatalla {
     public MenuBatalla(
         Ui ui, Entrada entrada,
         ObservadorDialogo observadorDialogo,
-        Fuente fuente, PokemonSprite pokemon
+        Fuente fuente,
+        HpCaja hpJygador, HpCaja hpOponente,
+        PokemonSprite pokemon
     ) {
         this.ui = ui;
         this.fuente = fuente;
@@ -60,8 +61,8 @@ public class MenuBatalla {
         this.entrada = entrada;
         this.observadorDialogo = observadorDialogo;
         ui.activar();
-        ObservadorMenu observadorMenu = () -> {
-            submenu = SubMenu.Principal;
+        ObservadorMenu observadorMenu = (menuAbiertoId, _menuCerradoId) -> {
+            submenu = SubMenu.values()[menuAbiertoId];
         };
         ui.agregarObservador(observadorMenu);
     }
@@ -75,6 +76,7 @@ public class MenuBatalla {
             MENU_PRINCIPAL_X, MENU_PRINCIPAL_Y,
             MENU_PRINCIPAL_ANCHO, MENU_PRINCIPAL_ALTO
         );
+        menuPrincipal.setId(submenu.ordinal());
 
         ObservadorElemento obsLuchar = new ObservadorConfirmar((el) -> mostrarMenuAtaques());
         ObservadorElemento obsHuir = new ObservadorConfirmar((el) -> {
@@ -94,6 +96,7 @@ public class MenuBatalla {
             MENU_ATAQUE_ANCHO, MENU_ATAQUE_ALTO-8,
             2
         );
+        menuAtaques.setId(submenu.ordinal());
 
         String[] movimientos = {"Placaje", "Gruñido", "Impactrueno", "Atq. Rápido"};
 

@@ -4,9 +4,9 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import io.github.utp.Consts;
 import io.github.utp.Main;
-import io.github.utp.juego.Entrada;
 import io.github.utp.juego.Juego;
 import io.github.utp.sistemas.transiciones.Transicion;
+import io.github.utp.ui.Ui;
 
 public class GestorEscenas {
     private Main main;
@@ -23,9 +23,11 @@ public class GestorEscenas {
     }
 
     public void cambiarA(FabricaEscena fabrica) {
-        juego.getUi().limpiarMenus();
+        Ui ui = juego.getUi();
+        ui.limpiarMenus();
+        ui.limpiarObservadores();
         main.setScreen(fabrica.construir(juego, this));
-        juego.getUi().activar();
+        ui.activar();
     }
 
     // Cambio con transicion
@@ -40,7 +42,7 @@ public class GestorEscenas {
     public void actualizar(float dt) {
         if (transicionActiva == null) return;
 
-        if (Consts.DEBUG_MODE && juego.getEntrada().botonPresionado(Entrada.Boton.Start)) {
+        if (Consts.DEBUG_MODE) {
             if (transicionActiva != null) {
                 transicionActiva.terminar();
             }

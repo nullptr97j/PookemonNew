@@ -10,6 +10,9 @@ public abstract class Menu {
     protected int x, y;
     protected int ancho, alto;
     protected Runnable onCerrar;
+    protected int id;
+
+    public static final int NO_ID = -1;
 
     public void actualizar(float dt) {
         for (Elemento elemento : elementos) {
@@ -41,5 +44,13 @@ public abstract class Menu {
 
     public void agregarElemento(Elemento elemento) {
         elementos.add(elemento);
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
     }
 }

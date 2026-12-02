@@ -1,5 +1,5 @@
 package io.github.utp.sistemas;
 
 public interface ObservadorMenu {
-    void onMenuCerrado();
+    void onMenuCerrado(int menuAbiertoId, int menuCerradoId);
 }

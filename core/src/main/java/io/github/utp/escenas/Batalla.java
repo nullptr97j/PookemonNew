@@ -1,11 +1,13 @@
 package io.github.utp.escenas;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.utp.Consts;
 import io.github.utp.batalla.transicion.IntroBatallaBuilder;
 import io.github.utp.batalla.transicion.ParticulasViento;
+import io.github.utp.batalla.HpCaja;
+import io.github.utp.batalla.HpCajaJugador;
+import io.github.utp.batalla.HpCajaOponente;
 import io.github.utp.batalla.MenuBatalla;
 import io.github.utp.batalla.transicion.CortinaVertical;
 import io.github.utp.entidad.Entidad;
@@ -56,6 +58,8 @@ public class Batalla extends Escena {
     private PokemonSprite pokemonJugador;
     private PokemonSprite pokemonOponente;
     private Entidad flashBlanco;
+
+    private HpCaja hpJugador, hpOponente;
 
     public Batalla(Entrada entrada, Ui ui, Fuente fuente, GestorEscenas gestor) {
         this.entrada = entrada;
@@ -136,6 +140,17 @@ public class Batalla extends Escena {
             .conVisible(false)
             .construir(Sprites.PIXEL_BLANCO);
 
+        Fuente fuenteMini = recursos.getFuenteMini();
+        hpOponente = new HpCajaOponente(
+            skinOponente,
+            fuenteMini
+        );
+
+        hpJugador = new HpCajaJugador(
+            skinJugador,
+            fuenteMini
+        );
+
         entidades.add(pastoOponente);
         entidades.add(pastoJugador);
         entidades.add(particulas);
@@ -145,9 +160,17 @@ public class Batalla extends Escena {
         entidades.add(flashBlanco);
         entidades.add(pokemonJugador);
         entidades.add(pokemonOponente);
+        entidades.add(hpOponente);
+        entidades.add(hpJugador);
         entidades.add(cajaDialogo);
 
-        this.menuBatalla = new MenuBatalla(ui, entrada, cajaDialogo, fuente, pokemonJugador);
+        this.menuBatalla = new MenuBatalla(
+            ui, entrada,
+            cajaDialogo, fuente,
+            hpJugador,
+            hpOponente,
+            pokemonJugador
+        );
 
         // Intro builder
         intro = new IntroBatallaBuilder()

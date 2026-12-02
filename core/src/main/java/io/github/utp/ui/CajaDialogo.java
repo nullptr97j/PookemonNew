@@ -41,7 +41,7 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
 
     private Textura flechaSprite;
     private Runnable onCerrar;
-    private Color textoColor, bordeColor;
+    private Fuente.Estilo estiloFuente;
     private boolean persistente;
     private boolean saltable = true;
 
@@ -55,8 +55,10 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
         );
         this.fuente = builder.getFuente();
         this.entrada = entrada;
-        this.textoColor = builder.getTextoColor();
-        this.bordeColor = builder.getBordeColor();
+        this.estiloFuente = new Fuente.Estilo(
+            builder.getTextoColor(),
+            builder.getBordeColor()
+        );
         this.persistente = builder.getPersistente();
 
         ancho = builder.getSprite().getAncho()-(PADDING_X * 2);
@@ -168,9 +170,7 @@ public class CajaDialogo extends Entidad implements ObservadorDialogo {
             textoVisible, 
             (int)x + PADDING_X, 
             (int)y + PADDING_Y,
-            textoColor,
-            bordeColor,
-            1
+            estiloFuente
         );
 
         if (estado == Estado.ESPERANDO) {

@@ -13,7 +13,7 @@ import io.github.utp.juego.registros.Registro;
 
 public class Recursos {
     private static Recursos instancia = null;
-    private Fuente fuente;
+    private Fuente fuente, fuenteMini;
     private JugadorSkin[] skins;
     private JugadorSkin skinElegida;
 
@@ -24,6 +24,15 @@ public class Recursos {
             "abcdefghijklmnopqrstuvwxyz" +
             ">:ÁÉÍÓÚÜÑáéíóúüñ./()¡!¿?=;<>+-" +
             "0123456789, "
+        );
+
+        fuenteMini = new Fuente(
+            Sprites.FUENTE_PEQUENA,
+            "0123456789!?.-*°/" +
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ" +
+            "abcdefghijklmnopqrstuvwxyz" +
+            " " + Fuente.MACHO_SYMBOLO + Fuente.HEMBRA_SYMBOLO
+            + Fuente.NIVEL_SYMBOLO + Fuente.PODER_SYMBOLO
         );
         
         skins = new JugadorSkin[] {
@@ -53,10 +62,7 @@ public class Recursos {
     }
     
     public Fuente getFuente() { return fuente; }
-
-    public void setFuente(Fuente fuente) {
-        this.fuente = fuente;
-    }
+    public Fuente getFuenteMini() { return fuenteMini; }
 
     public JugadorSkin getSkin(Jugador.Genero genero) {
         return skins[genero.ordinal()];

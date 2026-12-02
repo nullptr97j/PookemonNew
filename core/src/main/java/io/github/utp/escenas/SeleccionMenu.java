@@ -17,13 +17,14 @@ import io.github.utp.sistemas.FabricaEscena;
 import io.github.utp.sistemas.GestorEscenas;
 import io.github.utp.sistemas.ObservadorConfirmar;
 import io.github.utp.sistemas.ObservadorElemento;
+import io.github.utp.sistemas.ObservadorMenu;
 import io.github.utp.ui.MenuHorizontal;
 import io.github.utp.ui.Ui;
 import io.github.utp.ui.elementos.CajaPokemon;
 import io.github.utp.ui.elementos.CajaSkin;
 
 public class SeleccionMenu extends Escena {
-    public enum Menu {
+    public enum SubMenu {
         Personaje,
         Pokemon
     }
@@ -39,7 +40,7 @@ public class SeleccionMenu extends Escena {
 
     private Ui ui;
     private Fuente fuente;
-    private Menu menu = Menu.Personaje;
+    private SubMenu submenu = SubMenu.Personaje;
     private Entrada entrada;
     private GestorEscenas gestorEscenas;
     private Registro<Pokemon> registroPokemon;
@@ -62,6 +63,7 @@ public class SeleccionMenu extends Escena {
 
         ObservadorElemento observador = new ObservadorConfirmar((elemento) -> abrirMenuPokemon());
 
+        menu.setId(submenu.ordinal());
         menu.agregarElemento(
             new CajaSkin(
                 Jugador.Genero.Hombre
@@ -81,15 +83,21 @@ public class SeleccionMenu extends Escena {
         this.ui = ui;
         this.entrada = entrada;
         Audio.MENU_MUS.reproducir(true);
+
+        ObservadorMenu observadorMenu = (menuAbiertoId, _menuCerradoId) -> {
+            submenu = SubMenu.values()[menuAbiertoId];
+        };
+        ui.agregarObservador(observadorMenu);
     }
 
     public void abrirMenuPokemon() {
-        menu = Menu.Pokemon;
+        submenu = SubMenu.Pokemon;
 
         MenuHorizontal menu = new MenuHorizontal(
             8, 32,
             Consts.ANCHO-16, 96
         );
+        menu.setId(submenu.ordinal());
 
         ObservadorElemento observador = new ObservadorConfirmar((elemento) -> {
             CajaPokemon cajaPokemon = (CajaPokemon)elemento;
@@ -122,10 +130,10 @@ public class SeleccionMenu extends Escena {
         ui.dibujar(batch);
 
         String texto = "PlaceHolder";
-        if (menu == Menu.Personaje) {
+        if (submenu == SubMenu.Personaje) {
             texto = "Elige tu personaje";
         }
-        else if (menu == Menu.Pokemon) {
+        else if (submenu == SubMenu.Pokemon) {
             texto = "Elige tu Pokémon";
         }
 
