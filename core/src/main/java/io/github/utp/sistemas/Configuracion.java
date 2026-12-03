@@ -1,7 +1,7 @@
 package io.github.utp.sistemas;
 
 public class Configuracion {
-    private float volumen = 0.5f;
+    private float volumen = 0.75f;
 
     public final static Configuracion singleton = new Configuracion();
 

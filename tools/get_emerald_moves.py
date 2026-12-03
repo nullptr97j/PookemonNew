@@ -53,15 +53,26 @@ def get_emerald_learnset(pokemon_name):
     return sorted(((lvl, name) for name, lvl in learnset.items()), key=lambda x: x[0]), data
 
 def get_move_details(move_name):
-    """Fetch type and power for a move."""
+    """Fetch type, power, accuracy, and PP for a move."""
     try:
         data = fetch_json(f"{BASE_URL}/move/{move_name}")
+        power = data["power"]
+        accuracy = data["accuracy"]
+        
+        # En Pokémon, accuracy null significa que el movimiento nunca falla (ej. Swift, Danza Espada)
+        # Lo mapeamos a 100 para que la lógica de Java funcione correctamente.
+        if accuracy is None:
+            accuracy = 100
+            
         return {
             "type": data["type"]["name"],
-            "power": data["power"] if data["power"] is not None else "—",
+            "power": power if power is not None else 0, # 0 para movimientos de estado
+            "accuracy": accuracy,
+            "pp": data["pp"]
         }
-    except Exception:
-        return {"type": "?", "power": "?"}
+    except Exception as e:
+        print(f"  [warn] No se pudo obtener datos para {move_name}: {e}")
+        return {"type": "normal", "power": 0, "accuracy": 100, "pp": 10}
 
 def simulate_until_four_moves(learnset, pokemon_name, target_moves=TARGET_MOVES):
     moves_known = []
@@ -104,57 +115,48 @@ def get_stats(pokemon_name, level):
             computed[stat] = (2 * b) * level // 100 + 5
     return base, computed
 
-def get_cry(pokemon_data):
-    cries = pokemon_data.get("cries") or {}
-    latest = cries.get("latest") or cries.get("legacy")
-    if not latest:
-        return None
-    try:
-        return latest.rstrip("/").split("/")[-1].split(".")[0]
-    except IndexError:
-        return None
-
-def get_sprites(pokemon_data):
-    """Extract sprite URLs from the /pokemon response."""
-    s = pokemon_data.get("sprites", {})
-    other = s.get("other", {})
-    artwork = other.get("official-artwork", {})
-    return {
-        "front_default": s.get("front_default"),
-        "official_artwork": artwork.get("front_default"),
-    }
-
 def describe(pokemon):
-    print(f"\n{'=' * 50}")
+    print(f"\n{'=' * 60}")
     print(f"  {pokemon.capitalize()}")
-    print(f"{'=' * 50}")
+    print(f"{'=' * 60}")
 
     learnset, raw_data = get_emerald_learnset(pokemon)
-    cry_id = get_cry(raw_data)
-    sprites = get_sprites(raw_data)
-
-    print(f"Cry ID: {cry_id if cry_id is not None else 'n/a'}")
-    print(f"Sprite (front):   {sprites['front_default'] or 'n/a'}")
-    print(f"Sprite (artwork): {sprites['official_artwork'] or 'n/a'}")
-
     level, moves, stopped = simulate_until_four_moves(learnset, pokemon)
     status = "reached 4 moves" if stopped else "ran out of moves"
     print(f"\nStopped at level {level} ({status})")
 
     print(f"\nMoveset:")
-    print(f"  {'Move':<20}{'Type':<12}{'Power':>6}")
-    print(f"  {'-' * 38}")
+    print(f"  {'Move':<15}{'Type':<10}{'Power':>5}{'Acc':>5}{'PP':>4}")
+    print(f"  {'-' * 45}")
+    
+    move_data_list = []
     for move in moves:
         details = get_move_details(move)
-        print(f"  {move:<20}{details['type']:<12}{str(details['power']):>6}")
+        move_data_list.append((move, details))
+        acc_str = "—" if details['accuracy'] == 100 else str(details['accuracy'])
+        print(f"  {move:<15}{details['type']:<10}{str(details['power']):>5}{acc_str:>5}{details['pp']:>4}")
 
+    # --- GENERADOR DE CÓDIGO JAVA AUTOMÁTICO ---
+    print(f"\n  // --- Copia y pega esto en {pokemon.capitalize()}.java ---")
+    print(f"  .conNombre(\"{pokemon.capitalize()}\")")
+    
     base, computed = get_stats(pokemon, level)
-    print(f"\nStats at level {level} (simplified):")
-    print(f"  {'Stat':<15}{'Base':>6}{'Computed':>12}")
-    print(f"  {'-' * 33}")
-    for stat in ["hp", "attack", "defense", "special-attack", "special-defense", "speed"]:
-        if stat in base:
-            print(f"  {stat:<15}{base[stat]:>6}{computed[stat]:>12}")
+    print(f"  .conHp({computed['hp']})")
+    print(f"  .conNivel({level})")
+    print(f"  .conAtaque({computed['attack']})")
+    print(f"  .conDefensa({computed['defense']})")
+    print(f"  .conAtaqueEspecial({computed['special-attack']})")
+    print(f"  .conDefensaEspecial({computed['special-defense']})")
+    print(f"  .conVelocidad({computed['speed']})")
+    print("  .conMovimientos(")
+    
+    for i, (move, details) in enumerate(move_data_list):
+        comma = "," if i < len(move_data_list) - 1 else ""
+        # Formateamos el nombre del movimiento para que se vea bien en Java (ej. thunder-shock -> Thunder Shock)
+        formatted_name = move.replace("-", " ").title()
+        print(f"      new Movimiento(\"{formatted_name}\", {details['power']}, {details['accuracy']}, {details['pp']}){comma}")
+    
+    print("  )")
 
 if __name__ == "__main__":
     for mon in ["pikachu", "bulbasaur", "charmander"]:

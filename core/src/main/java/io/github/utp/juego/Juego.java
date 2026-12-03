@@ -4,6 +4,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import io.github.utp.Consts;
 import io.github.utp.Main;
+import io.github.utp.juego.Entrada.Boton;
 import io.github.utp.juego.pokemon.Bulbasaur;
 import io.github.utp.juego.pokemon.Charmander;
 import io.github.utp.juego.pokemon.Pikachu;
@@ -37,7 +38,7 @@ public class Juego {
     }
 
     public void actualizar(float dt) {
-        if (Consts.DEBUG_MODE) {
+        if (Consts.DEBUG_MODE && entrada.botonPresionado(Boton.Start)) {
             cinematica.forzarTerminar();
             return;
         }

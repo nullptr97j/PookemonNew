@@ -41,7 +41,7 @@ public class Fuente {
     private HashMap<Integer, CaracterSprite> caracteres = new HashMap<>();
     private int lineaEspacio;
 
-    public static final Estilo ESTILO_DEFECTO = new Estilo(Color.WHITE, Color.DARK_GRAY, 1);
+    public static final Estilo ESTILO_DEFECTO = new Estilo(Color.WHITE.cpy(), Color.DARK_GRAY.cpy(), 1);
 
     public static String PKM_SYMBOLO = "\u001F";
     public static String NIVEL_SYMBOLO = getEmoji("🆙");

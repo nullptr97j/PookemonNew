@@ -27,9 +27,8 @@ public class HpCajaJugador extends HpCaja {
 
         fuente.dibujarTexto(
             batch,
-            pokemon.getHpActual() + "/ " + pokemon.getHpMaximo(),
-            (int)(x + 64),
-            (int)(y + 21),
+            (int)hpAnimado + "/" + pokemon.getHpMaximo(),
+            (int)(x + 64), (int)(y + 21),
             Consts.HP_ESTILO
         );
     }

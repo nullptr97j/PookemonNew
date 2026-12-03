@@ -6,6 +6,7 @@ public class Audio {
     public static Sonido PIKACHU_SFX;
     public static Sonido BULBASAUR_SFX;
     public static Sonido CHARMANDER_SFX;
+    public static Sonido GOLPE_SFX, GOLPE_DEBIL, GOLPE_CRITICO;
 
     public static Musica MENU_MUS;
     public static Musica BATALLA_MUS;
@@ -14,9 +15,14 @@ public class Audio {
     public static void cargar() {
         NOTIFICACION_SFX = new Sonido("notificacion.wav");
         CLICK_SFX = new Sonido("click.wav");
+
         PIKACHU_SFX = new Sonido("pikachu.ogg");
         BULBASAUR_SFX = new Sonido("bulbasaur.ogg");
         CHARMANDER_SFX = new Sonido("charmander.ogg");
+
+        GOLPE_SFX = new Sonido("golpe.ogg");
+        GOLPE_DEBIL = new Sonido("golpe_debil.ogg");
+        GOLPE_CRITICO = new Sonido("golpe_critico.ogg");
 
         MENU_MUS = new Musica("menu_mus");
         BATALLA_MUS = new Musica("batalla_mus");

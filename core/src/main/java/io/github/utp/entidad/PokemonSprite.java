@@ -1,11 +1,13 @@
 package io.github.utp.entidad;
 
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.utp.juego.pokemon.Pokemon;
 
 public class PokemonSprite extends SpriteAnimado {
     private Pokemon tipo;
     private boolean esOponente;
+    private Color color = new Color();
 
     public PokemonSprite(
         Pokemon tipo,
@@ -18,6 +20,7 @@ public class PokemonSprite extends SpriteAnimado {
         this.tipo = tipo;
         this.esOponente = esOponente;
         visible = false;
+        color.set(Color.WHITE);
     }
 
     public Pokemon getPokemon() {
@@ -38,11 +41,30 @@ public class PokemonSprite extends SpriteAnimado {
         visible = true;
     }
 
+    public void setOpacidad(float opacidad) {
+        color.a = opacidad;
+    }
+
+    public void setAura(float opacidad) {
+        color.set(Color.PURPLE);
+        color.a = opacidad;
+    }
+
+    public void setColor(Color color) {
+        this.color.set(color);
+    }
+
+    public Color getColor() {
+        return color;
+    }
+
     @Override
     public void dibujar(SpriteBatch batch) {
+        batch.setColor(color);
         if (!esOponente) {
             textura = tipo.getSpriteDetras();
         }
         super.dibujar(batch);
+        batch.setColor(Color.WHITE);
     }
 }

@@ -1,16 +1,18 @@
 package io.github.utp.batalla;
 
+import java.util.function.Consumer;
+
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import io.github.utp.Consts;
 import io.github.utp.entidad.PokemonSprite;
 import io.github.utp.juego.Entrada;
+import io.github.utp.juego.pokemon.movimientos.Movimiento;
 import io.github.utp.recursos.Fuente;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.ObservadorConfirmar;
 import io.github.utp.sistemas.ObservadorDialogo;
-import io.github.utp.sistemas.ObservadorElemento;
 import io.github.utp.sistemas.ObservadorMenu;
 import io.github.utp.sistemas.Textura;
 import io.github.utp.ui.Menu;
@@ -52,7 +54,7 @@ public class MenuBatalla {
         Ui ui, Entrada entrada,
         ObservadorDialogo observadorDialogo,
         Fuente fuente,
-        HpCaja hpJygador, HpCaja hpOponente,
+        HpCaja hpJugador, HpCaja hpOponente,
         PokemonSprite pokemon
     ) {
         this.ui = ui;
@@ -60,17 +62,21 @@ public class MenuBatalla {
         this.pokemonJugador = pokemon;
         this.entrada = entrada;
         this.observadorDialogo = observadorDialogo;
-        ui.activar();
+        this.hpJugador = hpJugador;
+        this.hpOponente = hpOponente;
+
+        ui.limpiarObservadores();
         ObservadorMenu observadorMenu = (menuAbiertoId, _menuCerradoId) -> {
             submenu = SubMenu.values()[menuAbiertoId];
         };
         ui.agregarObservador(observadorMenu);
     }
 
-    public void mostrarMenuPrincipal() {
+    public void mostrarMenuPrincipal(Runnable onLuchar, Runnable onHuir) {
+        ui.activar();
         ui.limpiarMenus();
         submenu = SubMenu.Principal;
-        observadorDialogo.setTexto("¿Qué hará \n" +  pokemonJugador.getNombre() + "?");
+        observadorDialogo.setTexto("¿Qué hará\n" + pokemonJugador.getNombre() + "?");
 
         Menu menuPrincipal = new MenuHorizontal(
             MENU_PRINCIPAL_X, MENU_PRINCIPAL_Y,
@@ -78,49 +84,48 @@ public class MenuBatalla {
         );
         menuPrincipal.setId(submenu.ordinal());
 
-        ObservadorElemento obsLuchar = new ObservadorConfirmar((el) -> mostrarMenuAtaques());
-        ObservadorElemento obsHuir = new ObservadorConfirmar((el) -> {
-            ui.limpiarMenus();
-        });
-
-        menuPrincipal.agregarElemento(new ElementoTexto("Luchar", fuente).agregarObservador(obsLuchar));
-        menuPrincipal.agregarElemento(new ElementoTexto("Huir", fuente).agregarObservador(obsHuir));
+        menuPrincipal.agregarElemento(
+            new ElementoTexto("Luchar", fuente)
+                .agregarObservador(new ObservadorConfirmar((el) -> onLuchar.run()))
+        );
+        menuPrincipal.agregarElemento(
+            new ElementoTexto("Huir", fuente)
+                .agregarObservador(new ObservadorConfirmar((el) -> onHuir.run()))
+        );
 
         ui.agregarMenu(menuPrincipal);
     }
 
-    public void mostrarMenuAtaques() {
+    public void mostrarMenuAtaques(Consumer<Movimiento> onAtaqueSeleccionado) {
         submenu = SubMenu.Ataque;
         Menu menuAtaques = new MenuGrid(
             MENU_ATAQUE_X, MENU_ATAQUE_Y,
-            MENU_ATAQUE_ANCHO, MENU_ATAQUE_ALTO-8,
+            MENU_ATAQUE_ANCHO-16, MENU_ATAQUE_ALTO - 8,
             2
         );
         menuAtaques.setId(submenu.ordinal());
 
-        String[] movimientos = {"Placaje", "Gruñido", "Impactrueno", "Atq. Rápido"};
-
-        for (String movimiento : movimientos) {
-            ObservadorElemento obsAtaque = new ObservadorConfirmar((el) -> {
-                ejecutarAtaque(movimiento);
-            });
-            menuAtaques.agregarElemento(new ElementoTexto(movimiento, fuente).agregarObservador(obsAtaque));
+        Movimiento[] movimientos = pokemonJugador.getPokemon().getMovimientos();
+        for (Movimiento movimiento : movimientos) {
+            menuAtaques.agregarElemento(
+                new ElementoTexto(movimiento.getNombre(), fuente)
+                    .agregarObservador(new ObservadorConfirmar((el) -> onAtaqueSeleccionado.accept(movimiento)))
+            );
         }
 
         ui.agregarMenu(menuAtaques);
     }
 
-    private void ejecutarAtaque(String nombreMovimiento) {
-        System.out.println(pokemonJugador.getNombre() + " usó " + nombreMovimiento + "!");
-        
-        // TODO: Logica real de daño, turnos y diologos
-        // Por ahora, volvemos al menu principal
-        mostrarMenuPrincipal();
-    }
-
     public void actualizar(float dt) {
         ui.actualizar(dt, entrada);
     }
+
+    public void ocultar() {
+        ui.limpiarMenus();
+        submenu = SubMenu.Ninguno;
+    }
+
+    public SubMenu getSubmenu() { return submenu; }
 
     public void dibujar(SpriteBatch batch) {
         if (submenu == SubMenu.Ninguno) return;

@@ -20,6 +20,10 @@ public class Cinematica {
         return this;
     }
 
+    public void resetear() {
+        pasos.clear();
+    }
+
     public void comenzar() {
         index = 0;
         terminado = false;

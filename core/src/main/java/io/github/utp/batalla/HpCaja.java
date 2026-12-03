@@ -2,6 +2,7 @@ package io.github.utp.batalla;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.Vector2;
 
 import io.github.utp.Consts;
@@ -13,6 +14,8 @@ import io.github.utp.juego.pokemon.Pokemon;
 import io.github.utp.recursos.Fuente;
 import io.github.utp.recursos.Fuente.Estilo;
 import io.github.utp.sistemas.Textura;
+import io.github.utp.sistemas.cinematica.Cinematica;
+import io.github.utp.sistemas.cinematica.TweenPaso;
 
 public class HpCaja extends Entidad {
     private int nombreX, nombreY;
@@ -32,9 +35,15 @@ public class HpCaja extends Entidad {
         }
     }
 
+    protected float hpAnimado;
+    private Cinematica cinematicaHp;
+
     private static final BarraColores[] COLORES_HP_BARRA = {
-        new BarraColores(new Color(0xad414a), new Color(0xff593a)),
+        // Rojo
+        new BarraColores(new Color(0xad414aff), new Color(0xff593aff)),
+         // Amarillo
         new BarraColores(new Color(0xceaa08ff), new Color(0xffe33aff)),
+          // Verde
         new BarraColores(new Color(0x5ad284ff), new Color(0x73fbadff))
     };
 
@@ -63,27 +72,46 @@ public class HpCaja extends Entidad {
 
         this.estiloGenero = skin.getGenero() == Genero.Mujer ? Consts.HEMBRA_ESTILO : Consts.MACHO_ESTILO;
         this.generoIcono = skin.getGenero() == Genero.Mujer ? Fuente.HEMBRA_SYMBOLO : Fuente.MACHO_SYMBOLO;
+
+        this.hpAnimado = pokemon.getHpMaximo();
+        this.cinematicaHp = new Cinematica();
     }
 
     public void dibujarBarra(
         SpriteBatch batch,
-        BarraColores colores
+        BarraColores colores,
+        float porcentaje
     ) {
-        int x = (int)this.x + barraHpX; int y = (int)this.y + barraHpY;
-
-        Textura.dibujarRect(
-            batch,
-            x, y,
-            48, 1,
-            colores.superior
-        );
+        int anchoBarra = (int)(48 * porcentaje);
+        int x = (int)this.x + barraHpX;
+        int y = (int)this.y + barraHpY;
+        Textura.dibujarRect(batch, x, y, anchoBarra, 1, colores.superior);
         y++;
-        Textura.dibujarRect(
-            batch,
-            x, y,
-            48, 1,
-            colores.inferior
-        );
+        Textura.dibujarRect(batch, x, y, anchoBarra, 1, colores.inferior);
+    }
+
+    private BarraColores obtenerColorBarra() {
+        float porcentaje = hpAnimado / pokemon.getHpMaximo();
+        if (porcentaje > 0.5f) return COLORES_HP_BARRA[2];      // Verde
+        if (porcentaje > 0.2f) return COLORES_HP_BARRA[1];      // Amarillo
+        return COLORES_HP_BARRA[0];                              // Rojo
+    }
+
+    public void animarHp(int nuevoHp) {
+        cinematicaHp.resetear();
+        cinematicaHp.add(new TweenPaso(
+            hpAnimado, nuevoHp,
+            0.5f,
+            Interpolation.fade,
+            (hp) -> this.hpAnimado = hp
+        ));
+        cinematicaHp.comenzar();
+    }
+
+    public void actualizar(float dt) {
+        if (cinematicaHp != null) {
+            cinematicaHp.actualizar(dt);
+        }
     }
 
     @Override
@@ -113,6 +141,10 @@ public class HpCaja extends Entidad {
             Consts.HP_ESTILO
         );
 
-        dibujarBarra(batch, COLORES_HP_BARRA[2]);
+        dibujarBarra(
+            batch,
+            obtenerColorBarra(),
+            hpAnimado / pokemon.getHpMaximo()
+        );
     }
 }

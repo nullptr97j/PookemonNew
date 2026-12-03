@@ -3,9 +3,11 @@ package io.github.utp.sistemas.cinematica;
 public class DialogoPaso implements CinemaPaso {
     private boolean terminado = false;
 
-    public void comenzar() { 
-        terminado = false; 
+    public void marcarComenzado() {
+        terminado = false;
     }
+
+    public void comenzar() {}
 
     public void actualizar(float dt) {
         // No hace nada, solo espera
@@ -19,7 +21,7 @@ public class DialogoPaso implements CinemaPaso {
         return terminado; 
     }
 
-    // Lo llama la CajaDialogo cuando el jugador cierra el último mensaje
+    // Lo llama la CajaDialogo cuando el jugador cierra el ultimo mensaje
     public void marcarTerminado() { 
         terminado = true; 
     }

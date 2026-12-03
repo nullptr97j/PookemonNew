@@ -5,10 +5,13 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.utp.Consts;
 import io.github.utp.batalla.transicion.IntroBatallaBuilder;
 import io.github.utp.batalla.transicion.ParticulasViento;
+import io.github.utp.batalla.ContextoBatalla;
+import io.github.utp.batalla.ControladorBatalla;
 import io.github.utp.batalla.HpCaja;
 import io.github.utp.batalla.HpCajaJugador;
 import io.github.utp.batalla.HpCajaOponente;
 import io.github.utp.batalla.MenuBatalla;
+import io.github.utp.batalla.estados.EstadoSeleccionAccion;
 import io.github.utp.batalla.transicion.CortinaVertical;
 import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.EntidadBuilder;
@@ -58,8 +61,10 @@ public class Batalla extends Escena {
     private PokemonSprite pokemonJugador;
     private PokemonSprite pokemonOponente;
     private Entidad flashBlanco;
+    private ControladorBatalla controlador;
 
     private HpCaja hpJugador, hpOponente;
+    private DialogoPaso pasoDialogo;
 
     public Batalla(Entrada entrada, Ui ui, Fuente fuente, GestorEscenas gestor) {
         this.entrada = entrada;
@@ -119,7 +124,8 @@ public class Batalla extends Escena {
             .conPersistente(true)
             .construir(entrada);
 
-        DialogoPaso pasoDialogo = new DialogoPaso();
+        pasoDialogo = new DialogoPaso();
+        cajaDialogo.setOnCerrar(() -> pasoDialogo.marcarTerminado());
 
         Entidad miniPokebola = new EntidadBuilder()
             .conVisible(false)
@@ -167,8 +173,7 @@ public class Batalla extends Escena {
         this.menuBatalla = new MenuBatalla(
             ui, entrada,
             cajaDialogo, fuente,
-            hpJugador,
-            hpOponente,
+            hpJugador, hpOponente,
             pokemonJugador
         );
 
@@ -205,9 +210,36 @@ public class Batalla extends Escena {
 
     @Override
     public void actualizar(float dt) {
-        if (gestor.hayTransicionActiva()) return;
+        if (gestor.hayTransicionActiva())
+            return;
 
         intro.actualizar(dt);
+
+        if (intro.terminado() && controlador == null) {
+            controlador = new ControladorBatalla(
+                    new ContextoBatalla(
+                            pokemonJugador.getPokemon(),
+                            pokemonOponente.getPokemon(),
+                            pokemonJugador,
+                            pokemonOponente,
+                            hpJugador,
+                            hpOponente,
+                            cajaDialogo,
+                            menuBatalla,
+                            intro,
+                            pasoDialogo,
+                            gestor
+                        )
+                    );
+            controlador.cambiarEstado(
+                new EstadoSeleccionAccion(controlador)
+            );
+        }
+
+        if (controlador != null) {
+            controlador.actualizar(dt);
+        }
+
         super.actualizar(dt);
         menuBatalla.actualizar(dt);
     }

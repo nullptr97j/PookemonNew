@@ -104,8 +104,7 @@ public class IntroBatallaBuilder {
         String titulo = oponenteSkin.getTitulo();
 
         cinematica.add(new AccionPaso(() -> {
-            pasoDialogo.comenzar();
-            cajaDialogo.setOnCerrar(() -> pasoDialogo.marcarTerminado());
+            pasoDialogo.marcarComenzado();
             cajaDialogo.onMensajes(new String[] {
                 "¡" + titulo + " te ha retado a una batalla!",
                 "¡" + titulo + " sacó a " + oponenteSkin.getPokemonElegido().getNombre() + "!"
@@ -161,8 +160,7 @@ public class IntroBatallaBuilder {
 
     private void animarDialogoFinal() {
         cinematica.add(new AccionPaso(() -> {
-            pasoDialogo.comenzar();
-            cajaDialogo.setOnCerrar(() -> pasoDialogo.marcarTerminado());
+            pasoDialogo.marcarComenzado();
             cajaDialogo.setSaltable(false);
             cajaDialogo.onMensajes(new String[] {
                 "¡Vamos, " + jugadorSkin.getPokemonElegido().getNombre() + "!"
@@ -223,9 +221,5 @@ public class IntroBatallaBuilder {
             pokemonJugador.mostrar(36, 48);
         }));
         cinematica.add(new EsperaPaso(0.25f));
-
-        cinematica.add(new AccionPaso(() -> {
-            menuBatalla.mostrarMenuPrincipal();
-        }));
     }
 }
