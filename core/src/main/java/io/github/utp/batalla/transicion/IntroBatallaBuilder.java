@@ -6,6 +6,8 @@ import com.badlogic.gdx.math.Vector2;
 import io.github.utp.Consts;
 import io.github.utp.batalla.MenuBatalla;
 import io.github.utp.entidad.Entidad;
+import io.github.utp.entidad.Entrenador;
+import io.github.utp.entidad.EntrenadorJugador;
 import io.github.utp.entidad.PokemonSprite;
 import io.github.utp.entidad.SpriteAnimado;
 import io.github.utp.juego.JugadorSkin;
@@ -18,6 +20,7 @@ import io.github.utp.sistemas.cinematica.EsperaPaso;
 import io.github.utp.sistemas.cinematica.MoverPaso;
 import io.github.utp.sistemas.cinematica.ParaleloPaso;
 import io.github.utp.sistemas.cinematica.SecuenciaPaso;
+import io.github.utp.sistemas.cinematica.TardePaso;
 import io.github.utp.sistemas.cinematica.TweenPaso;
 import io.github.utp.ui.CajaDialogo;
 
@@ -26,8 +29,8 @@ public class IntroBatallaBuilder {
     private CortinaVertical cortina;
     private Entidad pastoOponente;
     private Entidad pastoJugador;
-    private SpriteAnimado jugadorBatalla;
-    private Entidad oponenteBatalla;
+    private EntrenadorJugador jugadorBatalla;
+    private Entrenador oponenteBatalla;
     private ParticulasViento particulas;
     private CajaDialogo cajaDialogo;
     private JugadorSkin jugadorSkin, oponenteSkin;
@@ -39,14 +42,14 @@ public class IntroBatallaBuilder {
     private MenuBatalla menuBatalla;
 
     private static final float VELOCIDAD_CORTINA = 100.0f;
-    private static final float VELOCIDAD_PASTO = 120.0f;
+    public static final float VELOCIDAD_PASTO = Entrenador.VELOCIDAD;
 
     public IntroBatallaBuilder conCinematica(Cinematica cinematica) { this.cinematica = cinematica; return this; }
     public IntroBatallaBuilder conCortina(CortinaVertical cortina) { this.cortina = cortina; return this; }
     public IntroBatallaBuilder conPastoOponente(Entidad pastoOponente) { this.pastoOponente = pastoOponente; return this; }
     public IntroBatallaBuilder conPastoJugador(Entidad pastoJugador) { this.pastoJugador = pastoJugador; return this; }
-    public IntroBatallaBuilder conJugadorBatalla(SpriteAnimado jugadorBatalla) { this.jugadorBatalla = jugadorBatalla; return this; }
-    public IntroBatallaBuilder conOponenteBatalla(Entidad oponenteBatalla) { this.oponenteBatalla = oponenteBatalla; return this; }
+    public IntroBatallaBuilder conJugadorBatalla(EntrenadorJugador jugadorBatalla) { this.jugadorBatalla = jugadorBatalla; return this; }
+    public IntroBatallaBuilder conOponenteBatalla(Entrenador oponenteBatalla) { this.oponenteBatalla = oponenteBatalla; return this; }
     public IntroBatallaBuilder conParticulas(ParticulasViento particulas) { this.particulas = particulas; return this; }
     public IntroBatallaBuilder conCajaDialogo(CajaDialogo cajaDialogo) { this.cajaDialogo = cajaDialogo; return this; }
     public IntroBatallaBuilder conJugadorSkin(JugadorSkin jugadorSkin) { this.jugadorSkin = jugadorSkin; return this; }
@@ -59,16 +62,14 @@ public class IntroBatallaBuilder {
     public IntroBatallaBuilder conMenuBatalla(MenuBatalla menuBatalla) { this.menuBatalla = menuBatalla; return this; }
 
     public Cinematica construir(
-        float offsetJugadorX, float offsetJugadorY,
-        float offsetOponenteX, float offsetOponenteY,
         float pastoOponenteX, float pastoJugadorX, float pastoJugadorY
     ) {
         animarAperturaCortina();
-        animarEntradaPastosYEntrenadores(offsetJugadorX, offsetOponenteX, pastoOponenteX, pastoJugadorX);
+        animarEntradaPastosYEntrenadores(pastoOponenteX, pastoJugadorX);
         animarDialogoInicial();
-        animarLanzamientoPokemonOponente(offsetOponenteX, pastoOponenteX);
+        animarLanzamientoPokemonOponente(pastoOponenteX);
         animarDialogoFinal();
-        animarLanzamientoPokemonJugador(offsetJugadorX, offsetJugadorY, pastoJugadorX, pastoJugadorY);
+        animarLanzamientoPokemonJugador(pastoJugadorX);
 
         return cinematica;
     }
@@ -83,17 +84,18 @@ public class IntroBatallaBuilder {
     }
 
     private void animarEntradaPastosYEntrenadores(
-        float offsetJugadorX, float offsetOponenteX,
         float pastoOponenteX, float pastoJugadorX
     ) {
+        float offsetJugadorX = jugadorBatalla.getOffset().x;
+        float offsetOponenteX = oponenteBatalla.getOffset().x;
         cinematica.add(new ParaleloPaso(
             // Pasto y entrenador oponente (usando coordenadas absolutas de destino)
             new MoverPaso(pastoOponente.x, pastoOponenteX, VELOCIDAD_PASTO, x -> pastoOponente.x = x),
-            new MoverPaso(oponenteBatalla.x, pastoOponenteX + offsetOponenteX, VELOCIDAD_PASTO, x -> oponenteBatalla.x = x),
+            oponenteBatalla.moverX(pastoOponenteX + offsetOponenteX),
             
             // Pasto y entrenador jugador
             new MoverPaso(pastoJugador.x, pastoJugadorX, VELOCIDAD_PASTO, x -> pastoJugador.x = x),
-            new MoverPaso(jugadorBatalla.x, pastoJugadorX + offsetJugadorX, VELOCIDAD_PASTO, x -> jugadorBatalla.x = x),
+            jugadorBatalla.moverX(pastoJugadorX + offsetJugadorX),
             
             // Partículas de viento
             new TweenPaso(0.5f, 0.0f, 2.0f, Interpolation.linear, particulas::setOpacidad)
@@ -114,8 +116,10 @@ public class IntroBatallaBuilder {
         cinematica.add(pasoDialogo);
     }
 
-    private void animarLanzamientoPokemonOponente(float offsetOponenteX, float pastoOponenteX) {
-        float oponenteFinalX = pastoOponenteX + offsetOponenteX;
+    private void animarLanzamientoPokemonOponente(
+        float pastoOponenteX
+    ) {
+        float oponenteFinalX = pastoOponenteX + oponenteBatalla.getOffset().x;
 
         // Aparece la mini pokebola
         cinematica.add(new AccionPaso(() -> {
@@ -169,9 +173,11 @@ public class IntroBatallaBuilder {
         cinematica.add(pasoDialogo);
     }
 
-    private void animarLanzamientoPokemonJugador(float offsetJugadorX, float offsetJugadorY, float pastoJugadorX, float pastoJugadorY) {
-        float jugadorFinalX = pastoJugadorX + offsetJugadorX;
-        float jugadorFinalY = pastoJugadorY + offsetJugadorY;
+    private void animarLanzamientoPokemonJugador(
+        float pastoJugadorX
+    ) {
+        float jugadorFinalY = jugadorBatalla.getPosicionBase().y;
+
         Vector2 miniPokebolaPosicion = new Vector2(
             -35.0f,
             jugadorFinalY - 20.0f
@@ -185,12 +191,12 @@ public class IntroBatallaBuilder {
             miniPokebola.textura = Sprites.MINI_POKEBOLA;
             miniPokebola.visible = false;
 
-            jugadorBatalla.reproducir(JugadorSkin.ANIM_BATALLA);
+            jugadorBatalla.reproducirAnimacion();
         }));
 
         // El jugador sale a la izquierda y la pokebola viaja al pasto
         cinematica.add(new ParaleloPaso(
-            new MoverPaso(jugadorFinalX, -75f, 105f, x -> jugadorBatalla.x = x),
+            new TardePaso(() -> jugadorBatalla.moverX(-75.0f)),
             new MoverPaso(miniPokebolaPosicion.x, pastoJugadorX + 60f, 100f, x -> miniPokebola.x = x),
             new MoverPaso(miniPokebolaPosicion.y, miniPokebolaPosicion.y + 75f, 70f, y -> miniPokebola.y = y),
 

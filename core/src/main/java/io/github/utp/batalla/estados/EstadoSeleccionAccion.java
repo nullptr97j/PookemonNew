@@ -14,7 +14,7 @@ public class EstadoSeleccionAccion implements EstadoBatalla {
     @Override
     public void entrar() {
         ContextoBatalla ctx = controlador.getContexto();
-        ctx.spriteJugador.getAnimacionFlotar().activar();
+        ctx.spritePkmJugador.getAnimacionFlotar().activar();
         ctx.hpJugador.getAnimacionFlotar().activar();
 
         ctx.menuBatalla.mostrarMenuPrincipal(

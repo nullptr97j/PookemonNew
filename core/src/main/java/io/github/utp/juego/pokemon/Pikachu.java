@@ -20,7 +20,7 @@ public class Pikachu extends Pokemon {
             .conNombre("Pikachu")
             .conHp(34)
             .conNivel(12)
-            .conAtaque(21)
+            .conAtaque(200)
             .conDefensa(18)
             .conAtaqueEspecial(20)
             .conDefensaEspecial(20)

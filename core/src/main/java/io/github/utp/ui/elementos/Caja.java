@@ -12,7 +12,7 @@ public class Caja extends Elemento {
 
     @Override 
     public void dibujar(SpriteBatch batch) {
-        if (seleccionado) {
+        if (!seleccionado) {
             batch.setColor(new Color(0x7371adFF));
         }
 

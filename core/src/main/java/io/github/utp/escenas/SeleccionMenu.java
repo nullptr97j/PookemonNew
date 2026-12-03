@@ -77,7 +77,6 @@ public class SeleccionMenu extends Escena {
             .agregarObservador(observador)
         );
 
-        ui.limpiarMenus();
         ui.agregarMenu(menu);
 
         this.ui = ui;

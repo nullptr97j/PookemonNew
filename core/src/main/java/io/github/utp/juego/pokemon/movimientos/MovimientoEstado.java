@@ -20,6 +20,7 @@ public class MovimientoEstado implements Movimiento {
     private final int precision;
     private int pp;
     private final List<CambioStat> cambios;
+    private final int ppMaximo;
 
     public static class CambioStat {
         public final boolean esUsuario;
@@ -42,6 +43,7 @@ public class MovimientoEstado implements Movimiento {
         this.tipo = tipo;
         this.precision = precision;
         this.pp = pp;
+        this.ppMaximo = pp;
         this.cambios = cambios;
     }
 
@@ -49,8 +51,13 @@ public class MovimientoEstado implements Movimiento {
     @Override public Tipo getTipo() { return tipo; }
     @Override public int getPrecision() { return precision; }
     @Override public int getPp() { return pp; }
+    @Override public int getPpMaximo() { return ppMaximo; }
     @Override public void gastarPp() { if (pp > 0) pp--; }
     @Override public boolean tienePp() { return pp > 0; }
+
+    @Override public void reiniciar() {
+        pp = ppMaximo;
+    }
 
     @Override
     public void ejecutar(ContextoBatalla ctx, Cinematica cinematica, boolean esJugador) {

@@ -5,6 +5,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import io.github.utp.batalla.AnimacionFlotar;
 import io.github.utp.juego.pokemon.Pokemon;
+import io.github.utp.sistemas.cinematica.Cinematica;
+import io.github.utp.sistemas.cinematica.MoverPaso;
 
 public class PokemonSprite extends SpriteAnimado {
     private Pokemon tipo;
@@ -68,6 +70,17 @@ public class PokemonSprite extends SpriteAnimado {
 
     public Color getColor() {
         return color;
+    }
+
+    public void agregarAnimacionMorir(
+        Cinematica cinematica
+    ) {
+        float destinoY = y + textura.getAlto();
+        cinematica.add(new MoverPaso(
+            y, destinoY,
+            110.0f,
+            (y) -> this.y = y
+        ));
     }
 
     @Override 

@@ -27,8 +27,10 @@ public class GestorEscenas {
         Ui ui = juego.getUi();
         ui.limpiarMenus();
         ui.limpiarObservadores();
-        main.setScreen(fabrica.construir(juego, this));
         ui.activar();
+
+        juego.getCinematica().resetear();
+        main.setScreen(fabrica.construir(juego, this));
     }
 
     // Cambio con transicion
@@ -53,7 +55,7 @@ public class GestorEscenas {
         // En el punto medio, cambiar la pantalla
         if (transicionActiva.puntoMedioAlcanzado() && !puntoMedioEjecutado) {
             puntoMedioEjecutado = true;
-            main.setScreen(fabricaPendiente.construir(juego, this));
+            cambiarA(fabricaPendiente);
         }
 
         // Cuando termine, limpiar

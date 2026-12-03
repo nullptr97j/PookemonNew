@@ -20,7 +20,7 @@ public class Bulbasaur extends Pokemon {
             .conNombre("Bulbasaur")
             .conHp(40)
             .conNivel(14)
-            .conAtaque(23)
+            .conAtaque(200)
             .conDefensa(23)
             .conAtaqueEspecial(27)
             .conDefensaEspecial(27)

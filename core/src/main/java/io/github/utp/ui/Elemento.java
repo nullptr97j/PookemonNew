@@ -11,6 +11,7 @@ public abstract class Elemento {
     protected int ancho = 0, alto = 0;
     protected int x = 0, y = 0;
     protected boolean seleccionado;
+    protected int id = -1;
     private List<ObservadorElemento> observadores = new ArrayList<>();
 
     public void setRect(int x, int y, int ancho, int alto) {
@@ -20,8 +21,24 @@ public abstract class Elemento {
         this.alto = alto;
     }
 
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
+    }
+
     public void setSeleccionado(boolean seleccionado) {
         this.seleccionado = seleccionado;
+
+        if (seleccionado) {
+            onSeleccionado();
+        }
+    }
+
+    public void onSeleccionado() {
+        observadores.forEach((observador) -> observador.onSeleccionado(this));
     }
 
     public boolean getSeleccionado() {

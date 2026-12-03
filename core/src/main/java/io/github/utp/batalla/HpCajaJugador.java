@@ -18,7 +18,7 @@ public class HpCajaJugador extends HpCaja {
             Sprites.JUGADOR_HP,
             fuenteMini,
             jugadorSkin,
-            126,  75,
+            126,  76,
             14, 3,
             47, 17
         );

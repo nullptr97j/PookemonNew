@@ -16,6 +16,9 @@ import io.github.utp.batalla.estados.EstadoSeleccionAccion;
 import io.github.utp.batalla.transicion.CortinaVertical;
 import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.EntidadBuilder;
+import io.github.utp.entidad.Entrenador;
+import io.github.utp.entidad.EntrenadorJugador;
+import io.github.utp.entidad.EntrenadorOponente;
 import io.github.utp.entidad.PokemonSprite;
 import io.github.utp.entidad.SpriteAnimado;
 import io.github.utp.juego.Entrada;
@@ -37,8 +40,8 @@ public class Batalla extends Escena {
     public static final FabricaEscena FABRICA = (juego, gestor) ->
         new Batalla(juego.getEntrada(), juego.getUi(), Recursos.getInstancia().getFuente(), gestor);
 
-    private static final float PASTO_OPONENTE_X = 112.0f;
-    private static final float PASTO_OPONENTE_Y = 48.0f;
+    public static final float PASTO_OPONENTE_X = 112.0f;
+    public static final float PASTO_OPONENTE_Y = 48.0f;
     private static final float PASTO_JUGADOR_X  = 0.0f;
     private static final float PASTO_JUGADOR_Y  = 101.0f;
     private static final float VELOCIDAD_PARTICULAS = 200.0f;
@@ -54,8 +57,8 @@ public class Batalla extends Escena {
     private Entidad pastoOponente;
     private Entidad pastoJugador;
     private ParticulasViento particulas;
-    private SpriteAnimado jugadorBatalla;
-    private Entidad oponenteBatalla;
+    private EntrenadorJugador jugadorBatalla;
+    private EntrenadorOponente oponenteBatalla;
     private CajaDialogo cajaDialogo;
 
     private MenuBatalla menuBatalla;
@@ -85,34 +88,22 @@ public class Batalla extends Escena {
         JugadorSkin skinOponente = recursos.getSkinOponente();
 
         int anchoPasto = Sprites.PASTO.getAncho();
-        int altoPasto = Sprites.PASTO.getAlto();
-        Textura jugadorSprite = skinJugador.getAnimacionesBatalla().getFrames()[0];
-
-        int anchoJugador = jugadorSprite.getAncho();
-        int altoJugador = jugadorSprite.getAlto();
-        int anchoOponente = skinOponente.getSprite().getAncho();
-        int altoOponente = skinOponente.getSprite().getAlto();
 
         // Instanciar entidades
         pastoOponente = new EntidadBuilder().conPosicion(-anchoPasto, PASTO_OPONENTE_Y).construir(Sprites.PASTO);
         pastoJugador = new EntidadBuilder().conPosicion(Consts.ANCHO, PASTO_JUGADOR_Y).construir(Sprites.PASTO);
 
-        float offsetJugadorX = (anchoPasto - anchoJugador) / 2.0f;
-        float offsetJugadorY = altoPasto / 2.0f - altoJugador;
-        float offsetOponenteX = (anchoPasto - anchoOponente) / 2.0f;
-        float offsetOponenteY = altoPasto / 2.0f - altoOponente;
-
-        jugadorBatalla = new SpriteAnimado(
-            new EntidadBuilder().conPosicion(pastoJugador.x + offsetJugadorX, pastoJugador.y + offsetJugadorY),
-            skinJugador.getAnimacionesBatalla()
+        jugadorBatalla = new EntrenadorJugador(
+            pastoJugador,
+            PASTO_JUGADOR_X, PASTO_JUGADOR_Y,
+            skinJugador
         );
-        jugadorBatalla.reproducir(JugadorSkin.ANIM_BATALLA, true);
-        jugadorBatalla.setBucle(false);
-        jugadorBatalla.pausar();
 
-        oponenteBatalla = new EntidadBuilder()
-            .conPosicion(pastoOponente.x + offsetOponenteX, pastoOponente.y + offsetOponenteY)
-            .construir(skinOponente.getSprite());
+        oponenteBatalla = new EntrenadorOponente(
+            pastoOponente,
+            PASTO_OPONENTE_X, PASTO_OPONENTE_Y,
+            skinOponente
+        );
 
         particulas = new ParticulasViento(new EntidadBuilder().conPosicion(0, 60), Sprites.PARTICULAS, VELOCIDAD_PARTICULAS);
 
@@ -175,6 +166,7 @@ public class Batalla extends Escena {
         this.menuBatalla = new MenuBatalla(
             ui, entrada,
             cajaDialogo, fuente,
+            fuenteMini,
             hpJugador, hpOponente,
             pokemonJugador
         );
@@ -201,11 +193,7 @@ public class Batalla extends Escena {
             .conMenuBatalla(menuBatalla)
 
             .conFlashBlanco(flashBlanco)
-            .construir(
-                offsetJugadorX, offsetJugadorY, 
-                offsetOponenteX, offsetOponenteY, 
-                PASTO_OPONENTE_X, PASTO_JUGADOR_X, PASTO_JUGADOR_Y
-            );
+            .construir(PASTO_OPONENTE_X, PASTO_JUGADOR_X, PASTO_JUGADOR_Y);
             
         intro.comenzar();
     }
@@ -222,6 +210,8 @@ public class Batalla extends Escena {
                     new ContextoBatalla(
                             pokemonJugador.getPokemon(),
                             pokemonOponente.getPokemon(),
+                            jugadorBatalla,
+                            oponenteBatalla,
                             pokemonJugador,
                             pokemonOponente,
                             hpJugador,

@@ -15,6 +15,10 @@ public class Cinematica {
         return this;
     }
 
+    public int getConteoPasos() {
+        return pasos.size();
+    }
+
     public Cinematica insertar(CinemaPaso... nuevos) {
         pasos.addAll(index, Arrays.asList(nuevos));
         return this;
@@ -22,13 +26,16 @@ public class Cinematica {
 
     public void resetear() {
         pasos.clear();
+        terminado = true;
+        corriendo = false;
+        actual = null;
     }
 
     public void comenzar() {
         index = 0;
         terminado = false;
         corriendo = true;
-        advanzar();
+        avanzar();
     }
 
     public void forzarTerminar() {
@@ -46,15 +53,13 @@ public class Cinematica {
         
         if (actual.terminado()) {
             actual.terminar();
-            advanzar();
+            avanzar();
         }
     }
 
-    private void advanzar() {
+    private void avanzar() {
         if (index >= pasos.size()) {
-            terminado = true;
-            corriendo = false;
-            actual = null;
+            resetear();
             return;
         }
         actual = pasos.get(index++);

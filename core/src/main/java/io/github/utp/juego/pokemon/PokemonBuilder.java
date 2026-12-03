@@ -20,7 +20,7 @@ public class PokemonBuilder {
         this.spriteDetras = spriteDetras;
         this.grito = grito;
         this.estadisticas = new Estadisticas();
-        animacionesFrente.setTiempoFrame(Consts.DEBUG_MODE ? 1 : 4);
+        animacionesFrente.setTiempoFrame(2);
         animacionesFrente.agregarAnimacion(Pokemon.ANIM_INTRO, 0, framesFrente.length);
     }
 

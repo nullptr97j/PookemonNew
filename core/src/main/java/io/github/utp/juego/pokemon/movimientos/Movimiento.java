@@ -9,8 +9,11 @@ public interface Movimiento {
     Tipo getTipo();
     int getPrecision();
     int getPp();
+    int getPpMaximo();
     void gastarPp();
     boolean tienePp();
+
+    void reiniciar();
 
     /* Ejecuta el movimiento: agrega los pasos cinemáticos necesarios */
     void ejecutar(ContextoBatalla ctx, Cinematica cinematica, boolean esJugador);

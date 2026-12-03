@@ -20,7 +20,7 @@ public class Charmander extends Pokemon {
             .conNombre("Charmander")
             .conHp(41)
             .conNivel(15)
-            .conAtaque(25)
+            .conAtaque(200)
             .conDefensa(22)
             .conAtaqueEspecial(27)
             .conDefensaEspecial(24)

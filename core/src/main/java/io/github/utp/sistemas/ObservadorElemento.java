@@ -4,5 +4,5 @@ import io.github.utp.ui.Elemento;
 
 public interface ObservadorElemento {
     void onConfirmar(Elemento elemento); 
-    void onSelect(Elemento elemento);
+    void onSeleccionado(Elemento elemento);
 }

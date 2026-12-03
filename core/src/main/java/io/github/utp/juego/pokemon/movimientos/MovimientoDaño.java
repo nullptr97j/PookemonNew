@@ -23,6 +23,7 @@ public class MovimientoDaño implements Movimiento {
     private final Tipo tipo;
     private final int potencia;
     private final int precision;
+    private final int ppMaximo;
     private int pp;
 
     public MovimientoDaño(String nombre, Tipo tipo, int potencia, int precision, int pp) {
@@ -31,6 +32,11 @@ public class MovimientoDaño implements Movimiento {
         this.potencia = potencia;
         this.precision = precision;
         this.pp = pp;
+        this.ppMaximo = pp;
+    }
+
+    @Override public void reiniciar() {
+        pp = ppMaximo;
     }
 
     @Override public String getNombre() {
@@ -47,6 +53,10 @@ public class MovimientoDaño implements Movimiento {
 
     @Override public int getPp() {
         return pp;
+    }
+
+    @Override public int getPpMaximo() {
+        return ppMaximo;
     }
 
     @Override 

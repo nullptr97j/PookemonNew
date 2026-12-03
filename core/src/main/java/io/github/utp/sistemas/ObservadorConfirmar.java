@@ -17,5 +17,5 @@ public class ObservadorConfirmar implements ObservadorElemento {
     }
 
     @Override 
-    public void onSelect(Elemento elemento) {}
+    public void onSeleccionado(Elemento elemento) {}
 }

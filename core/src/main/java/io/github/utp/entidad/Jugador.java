@@ -104,7 +104,9 @@ public class Jugador extends Humano {
 
     /** Lee la intención de movimiento del jugador a partir de la entrada actual. */
     private Direccion leerDireccion() {
-        if (cinematica.corriendo()) return Direccion.NINGUNA;
+        if (cinematica.corriendo()) {
+            return Direccion.NINGUNA;
+        }
 
         if (entrada.botonSostenido(Boton.Left))  return Direccion.IZQUIERDA;
         if (entrada.botonSostenido(Boton.Right)) return Direccion.DERECHA;

@@ -48,6 +48,10 @@ public class Pokemon {
         // Resetear vida y estados al inicio de cada batalla
         this.hpActual = estadisticas.hp;
         this.efectosActivos.clear();
+
+        for (int i = 0; i < movimientos.length; i++) {
+            movimientos[i].reiniciar();
+        }
     }
     
     public void recibirDaño(int daño) {

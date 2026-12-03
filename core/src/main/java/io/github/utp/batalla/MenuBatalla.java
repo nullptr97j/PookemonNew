@@ -1,6 +1,7 @@
 package io.github.utp.batalla;
 
 import java.util.function.Consumer;
+import java.util.function.IntConsumer;
 
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
@@ -13,8 +14,10 @@ import io.github.utp.recursos.Fuente;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.ObservadorConfirmar;
 import io.github.utp.sistemas.ObservadorDialogo;
+import io.github.utp.sistemas.ObservadorElemento;
 import io.github.utp.sistemas.ObservadorMenu;
 import io.github.utp.sistemas.Textura;
+import io.github.utp.ui.Elemento;
 import io.github.utp.ui.Menu;
 import io.github.utp.ui.MenuGrid;
 import io.github.utp.ui.MenuHorizontal;
@@ -24,6 +27,7 @@ import io.github.utp.ui.elementos.ElementoTexto;
 public class MenuBatalla {
     private Ui ui;
     private Fuente fuente;
+    private Fuente fuenteMini;
     private PokemonSprite pokemonJugador;
     private Textura tiles[] = Sprites.CAJA_FRAMES;
     private Entrada entrada;
@@ -49,16 +53,37 @@ public class MenuBatalla {
 
     private SubMenu submenu = SubMenu.Ninguno;
     private ObservadorDialogo observadorDialogo;
+    private Movimiento movimientoActual;
+
+    class ObservadorMovimiento implements ObservadorElemento {
+        private Runnable onConfirmar;
+        private IntConsumer onSeleccionado;
+
+        public ObservadorMovimiento(Runnable onConfirmar, IntConsumer onSeleccionado) {
+            this.onConfirmar = onConfirmar;
+            this.onSeleccionado = onSeleccionado;
+        }
+
+        public void onConfirmar(Elemento elemento) {
+            onConfirmar.run();;
+        }
+
+        public void onSeleccionado(Elemento elemento) {
+            onSeleccionado.accept(elemento.getId());
+        }
+    }
 
     public MenuBatalla(
         Ui ui, Entrada entrada,
         ObservadorDialogo observadorDialogo,
         Fuente fuente,
+        Fuente fuenteMini,
         HpCaja hpJugador, HpCaja hpOponente,
         PokemonSprite pokemon
     ) {
         this.ui = ui;
         this.fuente = fuente;
+        this.fuenteMini = fuenteMini;
         this.pokemonJugador = pokemon;
         this.entrada = entrada;
         this.observadorDialogo = observadorDialogo;
@@ -106,11 +131,20 @@ public class MenuBatalla {
         menuAtaques.setId(submenu.ordinal());
 
         Movimiento[] movimientos = pokemonJugador.getPokemon().getMovimientos();
+        int id = 0;
+
         for (Movimiento movimiento : movimientos) {
-            menuAtaques.agregarElemento(
-                new ElementoTexto(movimiento.getNombre(), fuente)
-                    .agregarObservador(new ObservadorConfirmar((el) -> onAtaqueSeleccionado.accept(movimiento)))
-            );
+            Elemento texto = new ElementoTexto(movimiento.getNombre(), fuente)
+                    .agregarObservador(
+                        new ObservadorMovimiento(
+                            () -> onAtaqueSeleccionado.accept(movimiento),
+                            (movimiento_id) -> movimientoActual = movimientos[movimiento_id]
+                        )
+                    );
+            texto.setId(id);
+
+            menuAtaques.agregarElemento(texto);
+            id++;
         }
 
         ui.agregarMenu(menuAtaques);
@@ -130,7 +164,8 @@ public class MenuBatalla {
     public void dibujar(SpriteBatch batch) {
         if (submenu == SubMenu.Ninguno) return;
 
-        int offset = 0;
+        int menu_principal_x = MENU_PRINCIPAL_X;
+        int menu_principal_ancho = MENU_PRINCIPAL_ANCHO;
         if (submenu == SubMenu.Ataque) {
             Textura.dibujarRect(
                 batch,
@@ -145,14 +180,45 @@ public class MenuBatalla {
                 MENU_ATAQUE_X, MENU_ATAQUE_Y,
                 MENU_ATAQUE_ANCHO, MENU_ATAQUE_ALTO
             );
-            offset = MENU_STATS_OFFSET;
+            int offset = MENU_STATS_OFFSET;
+            menu_principal_x += offset;
+            menu_principal_ancho -= offset;
         }
 
         Textura.dibujarCaja(
             batch, tiles,
-            MENU_PRINCIPAL_X+offset, MENU_PRINCIPAL_Y,
-            MENU_PRINCIPAL_ANCHO-offset, MENU_PRINCIPAL_ALTO
+            menu_principal_x, MENU_PRINCIPAL_Y,
+            menu_principal_ancho, MENU_PRINCIPAL_ALTO
         );
+
+        if (submenu == SubMenu.Ataque && movimientoActual != null) {
+            int pp_x = menu_principal_x + 7;
+            int pp_y = MENU_PRINCIPAL_Y + 10;
+
+            fuenteMini.dibujarTexto(
+                batch,
+                "PP",
+                pp_x,
+                pp_y,
+                Consts.ELEMENTO_TEXTO_ESTILO
+            );
+
+            fuenteMini.dibujarTexto(
+                batch,
+                movimientoActual.getPp() + "/ " + movimientoActual.getPpMaximo(),
+                pp_x+34,
+                pp_y,
+                Consts.ELEMENTO_TEXTO_ESTILO
+            );
+
+            fuenteMini.dibujarTexto(
+                batch,
+                "TIPO/" + movimientoActual.getTipo(),
+                pp_x,
+                pp_y + 18,
+                Consts.ELEMENTO_TEXTO_ESTILO
+            );
+        }
         ui.dibujar(batch);
     }
 }

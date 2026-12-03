@@ -23,7 +23,7 @@ public class EstadoEjecutandoTurno implements EstadoBatalla {
     public void entrar() {
         ContextoBatalla ctx = controlador.getContexto();
 
-        ctx.spriteJugador.getAnimacionFlotar().desactivar();
+        ctx.spritePkmJugador.getAnimacionFlotar().desactivar();
         ctx.hpJugador.getAnimacionFlotar().desactivar();
 
         // El oponente elige un movimiento (IA)
@@ -64,9 +64,7 @@ public class EstadoEjecutandoTurno implements EstadoBatalla {
         turnoCinematica.comenzar();
     }
 
-    /**
-     * Agrega pasos cinematicos para procesar todos los efectos activos del objetivo.
-     */
+    // Agrega pasos cinematicos para procesar todos los efectos activos del objetivo.
     private void agregarPasosDeEfectos(ContextoBatalla ctx, Pokemon objetivo, Pokemon beneficiario) {
         for (Efecto efecto : objetivo.getEfectosActivos()) {
             // Aplicar el efecto
@@ -79,13 +77,12 @@ public class EstadoEjecutandoTurno implements EstadoBatalla {
             // Mostrar mensaje si aplica
             turnoCinematica.add(new AccionPaso(() -> {
                 if (!objetivo.estaDebilitado() && !beneficiario.estaDebilitado()) {
-                    ctx.pasoDialogo.comenzar();
-                    ctx.cajaDialogo.setOnCerrar(() -> ctx.pasoDialogo.marcarTerminado());
+                    ctx.pasoDialogo.marcarComenzado();
                     ctx.cajaDialogo.onMensajes(new String[] { 
                         efecto.getMensajeFinalDeTurno(objetivo) 
                     });
                 } else {
-                    ctx.pasoDialogo.comenzar();
+                    ctx.pasoDialogo.marcarComenzado();
                     ctx.pasoDialogo.marcarTerminado();
                 }
             }));

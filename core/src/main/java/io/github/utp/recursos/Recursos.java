@@ -77,6 +77,7 @@ public class Recursos {
         Registro<Pokemon> registroPokemon
     ) {
         getSkinElegida().setPokemonElegido(pokemon);
+        pokemon.iniciarBatalla();
 
         List<Pokemon> otrosPokemon = new ArrayList<>();
         Iterator<Pokemon> pokemones = registroPokemon.iterator();
@@ -88,7 +89,9 @@ public class Recursos {
             }
         }
         
-        getSkinOponente().setPokemonElegido(otrosPokemon.get(MathUtils.random(otrosPokemon.size()-1)));
+        Pokemon pokemonOponente = otrosPokemon.get(MathUtils.random(otrosPokemon.size()-1));
+        pokemonOponente.iniciarBatalla();
+        getSkinOponente().setPokemonElegido(pokemonOponente);
     }
 
     public JugadorSkin[] getSkins() {

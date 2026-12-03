@@ -12,6 +12,7 @@ public class MovimientoDrenadoras implements Movimiento {
     private final String nombre;
     private final Tipo tipo;
     private final int precision;
+    private final int ppMaximo;
     private int pp;
     
     public MovimientoDrenadoras(String nombre, Tipo tipo, int precision, int pp) {
@@ -19,14 +20,20 @@ public class MovimientoDrenadoras implements Movimiento {
         this.tipo = tipo;
         this.precision = precision;
         this.pp = pp;
+        this.ppMaximo = pp;
     }
     
     @Override public String getNombre() { return nombre; }
     @Override public Tipo getTipo() { return tipo; }
     @Override public int getPrecision() { return precision; }
     @Override public int getPp() { return pp; }
+    @Override public int getPpMaximo() { return ppMaximo; }
     @Override public void gastarPp() { if (pp > 0) pp--; }
     @Override public boolean tienePp() { return pp > 0; }
+
+    @Override public void reiniciar() {
+        pp = ppMaximo;
+    }
     
     @Override
     public void ejecutar(ContextoBatalla ctx, Cinematica cinematica, boolean esJugador) {

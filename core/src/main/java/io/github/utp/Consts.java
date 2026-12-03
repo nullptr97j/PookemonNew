@@ -9,7 +9,7 @@ public class Consts {
     public static int ALTO = 160;
 
     public static int TILE_TAMANO = 8;
-    public static boolean DEBUG_MODE = false;
+    public static boolean DEBUG_MODE = true;
 
     public static final Estilo HP_ESTILO = new Estilo(
         new Color(0x424142ff),

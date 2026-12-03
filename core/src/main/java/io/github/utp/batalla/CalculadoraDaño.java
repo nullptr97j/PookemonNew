@@ -1,5 +1,7 @@
 package io.github.utp.batalla;
 
+import com.badlogic.gdx.math.MathUtils;
+
 import io.github.utp.juego.pokemon.Pokemon;
 import io.github.utp.juego.pokemon.movimientos.MovimientoDaño;
 import io.github.utp.recursos.Audio;
@@ -43,7 +45,7 @@ public class CalculadoraDaño {
         int potencia = movimiento.getPotencia();
 
         float daño = (((2.0f * nivel / 5.0f + 2.0f) * potencia * ataque / defensa) / 50.0f + 2.0f);
-        float random = 0.85f + (float)(Math.random() * 0.15);
+        float random = 0.85f + (float)(MathUtils.random() * 0.15);
         daño *= random * efectividad.valor();
 
         return Math.max(1, (int) daño);
