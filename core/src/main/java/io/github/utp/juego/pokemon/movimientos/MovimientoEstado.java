@@ -78,7 +78,6 @@ public class MovimientoEstado implements Movimiento {
         cinematica.add(new AccionPaso(() -> {
             spriteUsuario.setColor(Color.WHITE);
             ctx.pasoDialogo.marcarComenzado();
-            ctx.cajaDialogo.setOnCerrar(() -> ctx.pasoDialogo.marcarTerminado());
             ctx.cajaDialogo.onMensajes(new String[] { generarMensajeEfecto(usuario, objetivo) });
         }));
         cinematica.add(ctx.pasoDialogo);

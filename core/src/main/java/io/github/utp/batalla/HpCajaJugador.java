@@ -8,6 +8,8 @@ import io.github.utp.recursos.Fuente;
 import io.github.utp.recursos.Sprites;
 
 public class HpCajaJugador extends HpCaja {
+    private AnimacionFlotar animacionFlotar;
+
     public HpCajaJugador(
         JugadorSkin jugadorSkin,
         Fuente fuenteMini
@@ -20,16 +22,44 @@ public class HpCajaJugador extends HpCaja {
             14, 3,
             47, 17
         );
+        animacionFlotar = new AnimacionFlotar(0.75f, 2);
     }
 
-    public void dibujar(SpriteBatch batch) {
-        super.dibujar(batch);
+    public void setAnimacionFlotar(AnimacionFlotar animacion) {
+        this.animacionFlotar = animacion;
+    }
 
+    public AnimacionFlotar getAnimacionFlotar() {
+        return animacionFlotar;
+    }
+
+    @Override 
+    public void actualizar(float dt) {
+        super.actualizar(dt);
+        if (animacionFlotar != null) animacionFlotar.actualizar(dt);
+    }
+
+    @Override
+    public void dibujar(SpriteBatch batch) {
+        // Guardar posicion original
+        float yOriginal = y;
+        
+        // Aplicar offset cuantizado solo si la animación está activa
+        if (animacionFlotar != null && animacionFlotar.estaActiva()) {
+            y -= animacionFlotar.getOffsetY();
+        }
+        
+        super.dibujar(batch);
+        
         fuente.dibujarTexto(
             batch,
-            (int)hpAnimado + "/" + pokemon.getHpMaximo(),
-            (int)(x + 64), (int)(y + 21),
+            pokemon.getHpActual() + "/" + pokemon.getHpMaximo(),
+            (int)(x + 64),
+            (int)(y + 21),
             Consts.HP_ESTILO
         );
+        
+        // Restaurar posición
+        y = yOriginal;
     }
 }

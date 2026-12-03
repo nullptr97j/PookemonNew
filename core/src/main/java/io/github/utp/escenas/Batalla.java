@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.utp.Consts;
 import io.github.utp.batalla.transicion.IntroBatallaBuilder;
 import io.github.utp.batalla.transicion.ParticulasViento;
+import io.github.utp.batalla.AnimacionFlotar;
 import io.github.utp.batalla.ContextoBatalla;
 import io.github.utp.batalla.ControladorBatalla;
 import io.github.utp.batalla.HpCaja;
@@ -63,7 +64,8 @@ public class Batalla extends Escena {
     private Entidad flashBlanco;
     private ControladorBatalla controlador;
 
-    private HpCaja hpJugador, hpOponente;
+    private HpCajaJugador hpJugador;
+    private HpCaja hpOponente;
     private DialogoPaso pasoDialogo;
 
     public Batalla(Entrada entrada, Ui ui, Fuente fuente, GestorEscenas gestor) {

@@ -13,7 +13,7 @@ public class ContextoBatalla {
     public final Pokemon pokemonOponente;
     public final PokemonSprite spriteJugador;
     public final PokemonSprite spriteOponente;
-    public final HpCaja hpJugador;
+    public final HpCajaJugador hpJugador;
     public final HpCaja hpOponente;
     public final CajaDialogo cajaDialogo;
     public final MenuBatalla menuBatalla;
@@ -27,7 +27,7 @@ public class ContextoBatalla {
     public ContextoBatalla(
         Pokemon pokemonJugador, Pokemon pokemonOponente,
         PokemonSprite spriteJugador, PokemonSprite spriteOponente,
-        HpCaja hpJugador, HpCaja hpOponente,
+        HpCajaJugador hpJugador, HpCaja hpOponente,
         CajaDialogo cajaDialogo, MenuBatalla menuBatalla,
         Cinematica cinematica, DialogoPaso pasoDialogo,
         GestorEscenas gestorEscenas

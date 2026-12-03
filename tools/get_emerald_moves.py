@@ -59,20 +59,40 @@ def get_move_details(move_name):
         power = data["power"]
         accuracy = data["accuracy"]
         
-        # En Pokémon, accuracy null significa que el movimiento nunca falla (ej. Swift, Danza Espada)
-        # Lo mapeamos a 100 para que la lógica de Java funcione correctamente.
         if accuracy is None:
             accuracy = 100
             
+        # Mapeo de tipos de la API a tu enum Tipo de Java
+        type_map = {
+            "normal": "Tipo.NORMAL",
+            "fire": "Tipo.FUEGO",
+            "water": "Tipo.AGUA",
+            "grass": "Tipo.PLANTA",
+            "electric": "Tipo.ELECTRICO",
+            "poison": "Tipo.NORMAL",
+            "bug": "Tipo.NORMAL",
+            "flying": "Tipo.NORMAL",
+            "ground": "Tipo.NORMAL",
+            "rock": "Tipo.NORMAL",
+            "ghost": "Tipo.NORMAL",
+            "dragon": "Tipo.NORMAL",
+            "psychic": "Tipo.NORMAL",
+            "ice": "Tipo.NORMAL",
+            "fighting": "Tipo.NORMAL",
+            "steel": "Tipo.NORMAL",
+            "fairy": "Tipo.NORMAL"
+        }
+        java_type = type_map.get(data["type"]["name"], "Tipo.NORMAL")
+            
         return {
-            "type": data["type"]["name"],
-            "power": power if power is not None else 0, # 0 para movimientos de estado
+            "type": java_type,
+            "power": power if power is not None else 0,
             "accuracy": accuracy,
             "pp": data["pp"]
         }
     except Exception as e:
         print(f"  [warn] No se pudo obtener datos para {move_name}: {e}")
-        return {"type": "normal", "power": 0, "accuracy": 100, "pp": 10}
+        return {"type": "Tipo.NORMAL", "power": 0, "accuracy": 100, "pp": 10}
 
 def simulate_until_four_moves(learnset, pokemon_name, target_moves=TARGET_MOVES):
     moves_known = []
@@ -104,16 +124,42 @@ def simulate_until_four_moves(learnset, pokemon_name, target_moves=TARGET_MOVES)
 
     return level, moves_known, False
 
+def get_balanced_level(current_level):
+    """
+    Ajusta el nivel para que esté en un rango razonable (12-15).
+    Evita que los Pokémon que aprenden movimientos tarde (como Charmander) 
+    queden demasiado altos, manteniendo la batalla equilibrada.
+    """
+    if current_level <= 8:
+        return 12  # Pikachu sube de 8 a 12
+    elif current_level <= 10:
+        return 14  # Bulbasaur sube de 10 a 14
+    else:
+        return min(current_level + 2, 15)  # Charmander sube de 13 a 15 (tope 15)
+
 def get_stats(pokemon_name, level):
     data = fetch_json(f"{BASE_URL}/pokemon/{pokemon_name}")
     base = {s["stat"]["name"]: s["base_stat"] for s in data["stats"]}
     computed = {}
     for stat, b in base.items():
         if stat == "hp":
-            computed[stat] = (2 * b + 100) * level // 100 + 10
+            computed[stat] = ((2 * b + 31) * level) // 100 + level + 10
         else:
-            computed[stat] = (2 * b) * level // 100 + 5
+            computed[stat] = ((2 * b + 31) * level) // 100 + 5
     return base, computed
+
+# Mapeo manual de movimientos de estado conocidos para generar el CambioStat correcto
+STATUS_EFFECTS = {
+    "growl": "new CambioStat(false, Stat.ATAQUE, -1)",
+    "tail-whip": "new CambioStat(false, Stat.DEFENSA, -1)",
+    "thunder-wave": "new CambioStat(false, Stat.VELOCIDAD, -2)",
+    "smokescreen": "new CambioStat(false, Stat.VELOCIDAD, -1)",
+    "leech-seed": "", # Movimiento complejo, se deja para manual
+    "harden": "new CambioStat(true, Stat.DEFENSA, 1)",
+    "withdraw": "new CambioStat(true, Stat.DEFENSA, 1)",
+    "defense-curl": "new CambioStat(true, Stat.DEFENSA, 1)",
+    "screech": "new CambioStat(false, Stat.DEFENSA, -2)",
+}
 
 def describe(pokemon):
     print(f"\n{'=' * 60}")
@@ -122,19 +168,27 @@ def describe(pokemon):
 
     learnset, raw_data = get_emerald_learnset(pokemon)
     level, moves, stopped = simulate_until_four_moves(learnset, pokemon)
+    
+    # NUEVO: Lógica de nivelación equilibrada (rango 12-15)
+    balanced_level = get_balanced_level(level)
+    
+    if balanced_level > level:
+        print(f"\n  [info] Subiendo de nivel {level} a {balanced_level} para equilibrar...")
+        level = balanced_level
+        
     status = "reached 4 moves" if stopped else "ran out of moves"
     print(f"\nStopped at level {level} ({status})")
 
     print(f"\nMoveset:")
-    print(f"  {'Move':<15}{'Type':<10}{'Power':>5}{'Acc':>5}{'PP':>4}")
-    print(f"  {'-' * 45}")
+    print(f"  {'Move':<15}{'Type':<15}{'Power':>5}{'Acc':>5}{'PP':>4}")
+    print(f"  {'-' * 50}")
     
     move_data_list = []
     for move in moves:
         details = get_move_details(move)
         move_data_list.append((move, details))
         acc_str = "—" if details['accuracy'] == 100 else str(details['accuracy'])
-        print(f"  {move:<15}{details['type']:<10}{str(details['power']):>5}{acc_str:>5}{details['pp']:>4}")
+        print(f"  {move:<15}{details['type']:<15}{str(details['power']):>5}{acc_str:>5}{details['pp']:>4}")
 
     # --- GENERADOR DE CÓDIGO JAVA AUTOMÁTICO ---
     print(f"\n  // --- Copia y pega esto en {pokemon.capitalize()}.java ---")
@@ -152,9 +206,18 @@ def describe(pokemon):
     
     for i, (move, details) in enumerate(move_data_list):
         comma = "," if i < len(move_data_list) - 1 else ""
-        # Formateamos el nombre del movimiento para que se vea bien en Java (ej. thunder-shock -> Thunder Shock)
         formatted_name = move.replace("-", " ").title()
-        print(f"      new Movimiento(\"{formatted_name}\", {details['power']}, {details['accuracy']}, {details['pp']}){comma}")
+        
+        if details['power'] > 0:
+            # Movimiento de daño
+            print(f"      new MovimientoDaño(\"{formatted_name}\", {details['type']}, {details['power']}, {details['accuracy']}, {details['pp']}){comma}")
+        else:
+            # Movimiento de estado
+            effect_code = STATUS_EFFECTS.get(move, "")
+            if effect_code:
+                print(f"      new MovimientoEstado(\"{formatted_name}\", {details['type']}, {details['accuracy']}, {details['pp']}, List.of({effect_code})){comma}")
+            else:
+                print(f"      new MovimientoEstado(\"{formatted_name}\", {details['type']}, {details['accuracy']}, {details['pp']}, List.of()) // TODO: Añadir CambioStat manualmente{comma}")
     
     print("  )")
 

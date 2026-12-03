@@ -94,7 +94,6 @@ public class MovimientoDaño implements Movimiento {
                     String mensaje = efectividad.obtenerMensajeEfectividad();
                     if (!mensaje.isEmpty()) {
                         ctx.pasoDialogo.marcarComenzado();
-                        ctx.cajaDialogo.setOnCerrar(() -> ctx.pasoDialogo.marcarTerminado());
                         ctx.cajaDialogo.onMensajes(new String[] { mensaje });
                     }
                 }),
