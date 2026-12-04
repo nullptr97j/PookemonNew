@@ -7,7 +7,7 @@ public class Configuracion {
     //SINGLETON
 
     // Atributo privado
-    private final static Configuracion singleton = getInstancia();
+    private static Configuracion singleton;
 
     // Constructor privado
     private Configuracion (){
@@ -15,7 +15,9 @@ public class Configuracion {
 
     // Metodo estático para obtener la instancia
     public static Configuracion getInstancia(){
-        if (singleton == null) return new Configuracion();
+        if (singleton == null) {
+            singleton = new Configuracion();
+        }
         return singleton;
     }
 

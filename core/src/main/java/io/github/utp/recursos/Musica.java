@@ -32,8 +32,8 @@ public class Musica {
     }
 
     public void reproducir(boolean bucle) {
-        // Detener la música anterior si hay una reproduciéndose y no es esta misma
-        if (musicaReproduciendose != null && musicaReproduciendose != this) {
+        // Detener la música anterior si hay una reproduciendose
+        if (musicaReproduciendose != null) {
             musicaReproduciendose.stop();
         }
 
@@ -47,7 +47,7 @@ public class Musica {
             // El loop se aplica al archivo principal, no a la intro
             musicaLoop.setLooping(bucle);
             
-            // LA MAGIA: Cuando la intro termine, reproducir el loop
+            // Cuando la intro termine, reproducir el loop
             musicaIntro.setOnCompletionListener(m -> {
                 musicaLoop.play();
             });

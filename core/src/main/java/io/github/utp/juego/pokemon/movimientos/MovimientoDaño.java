@@ -1,7 +1,5 @@
 package io.github.utp.juego.pokemon.movimientos;
 
-import com.badlogic.gdx.math.Interpolation;
-
 import io.github.utp.batalla.CalculadoraDaño;
 import io.github.utp.batalla.ContextoBatalla;
 import io.github.utp.batalla.HpCaja;
@@ -16,7 +14,6 @@ import io.github.utp.sistemas.cinematica.EsperaPaso;
 import io.github.utp.sistemas.cinematica.MoverPaso;
 import io.github.utp.sistemas.cinematica.ParaleloPaso;
 import io.github.utp.sistemas.cinematica.SecuenciaPaso;
-import io.github.utp.sistemas.cinematica.TweenPaso;
 
 public class MovimientoDaño implements Movimiento {
     private final String nombre;
@@ -88,7 +85,7 @@ public class MovimientoDaño implements Movimiento {
         Pokemon defensor = spriteDefensor.getPokemon();
 
         float posX = spriteAtacante.x;
-        float desplazamiento = esJugador ? 20f : -20f;;
+        float desplazamiento = esJugador ? 20f : -20f;
 
         // Animacion
         cinematica.add(new MoverPaso(posX, posX + desplazamiento, 250f, x -> spriteAtacante.x = x));
