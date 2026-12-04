@@ -4,12 +4,13 @@ import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.Vector2;
 
 import io.github.utp.Consts;
+import io.github.utp.batalla.HpCajaJugador;
+import io.github.utp.batalla.HpCajaOponente;
 import io.github.utp.batalla.MenuBatalla;
 import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.Entrenador;
 import io.github.utp.entidad.EntrenadorJugador;
 import io.github.utp.entidad.PokemonSprite;
-import io.github.utp.entidad.SpriteAnimado;
 import io.github.utp.juego.JugadorSkin;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.Textura;
@@ -34,6 +35,8 @@ public class IntroBatallaBuilder {
     private ParticulasViento particulas;
     private CajaDialogo cajaDialogo;
     private JugadorSkin jugadorSkin, oponenteSkin;
+    private HpCajaJugador hpCajaJugador;
+    private HpCajaOponente hpCajaOponente;
     private Entidad miniPokebola;
     private DialogoPaso pasoDialogo;
     private PokemonSprite pokemonJugador;
@@ -60,6 +63,11 @@ public class IntroBatallaBuilder {
     public IntroBatallaBuilder conPokemonOponente(PokemonSprite pokemonOponente) { this.pokemonOponente = pokemonOponente; return this; }
     public IntroBatallaBuilder conFlashBlanco(Entidad flashBlanco) { this.flashBlanco = flashBlanco; return this; }
     public IntroBatallaBuilder conMenuBatalla(MenuBatalla menuBatalla) { this.menuBatalla = menuBatalla; return this; }
+    public IntroBatallaBuilder conHpCajas(HpCajaJugador hpCajaJugador, HpCajaOponente hpCajaOponente) {
+        this.hpCajaJugador = hpCajaJugador;
+        this.hpCajaOponente = hpCajaOponente;
+        return this;
+    }
 
     public Cinematica construir(
         float pastoOponenteX, float pastoJugadorX, float pastoJugadorY
@@ -152,12 +160,17 @@ public class IntroBatallaBuilder {
         }));
 
         // El entrenador sale corriendo
-        cinematica.add(new MoverPaso(
-            oponenteFinalX,
-            Consts.ANCHO + 50f,
-            100f,
-            x -> oponenteBatalla.x = x
-        ));
+        cinematica.add(
+            new ParaleloPaso(
+                new MoverPaso(
+                    oponenteFinalX,
+                    Consts.ANCHO + 50f,
+                    100f,
+                    x -> oponenteBatalla.x = x
+                ),
+                hpCajaOponente.mostrar()
+            )   
+        );
 
         cinematica.add(new EsperaPaso(0.3f));
     }
@@ -196,7 +209,9 @@ public class IntroBatallaBuilder {
 
         // El jugador sale a la izquierda y la pokebola viaja al pasto
         cinematica.add(new ParaleloPaso(
-            new TardePaso(() -> jugadorBatalla.moverX(-75.0f)),
+            new TardePaso(() -> {
+                return jugadorBatalla.moverX(-75.0f);
+            }),
             new MoverPaso(miniPokebolaPosicion.x, pastoJugadorX + 60f, 100f, x -> miniPokebola.x = x),
             new MoverPaso(miniPokebolaPosicion.y, miniPokebolaPosicion.y + 75f, 70f, y -> miniPokebola.y = y),
 
@@ -205,7 +220,8 @@ public class IntroBatallaBuilder {
                 new AccionPaso((() -> {
                     miniPokebola.visible = true;
                 }))
-            )
+            ),
+            hpCajaJugador.mostrar()
         ));
 
         // La pokebola "golpea" el suelo y se abre

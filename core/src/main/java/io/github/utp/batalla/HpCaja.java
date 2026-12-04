@@ -14,6 +14,7 @@ import io.github.utp.recursos.Fuente;
 import io.github.utp.recursos.Fuente.Estilo;
 import io.github.utp.sistemas.Textura;
 import io.github.utp.sistemas.cinematica.Cinematica;
+import io.github.utp.sistemas.cinematica.MoverPaso;
 import io.github.utp.sistemas.cinematica.TweenPaso;
 
 public class HpCaja extends Entidad {
@@ -21,6 +22,7 @@ public class HpCaja extends Entidad {
     private int barraHpX, barraHpY;
     protected Fuente fuente;
     protected Pokemon pokemon;
+    protected float velocidad = 150.0f;
     private Estilo estiloGenero;
     private String generoIcono;
 
@@ -36,6 +38,7 @@ public class HpCaja extends Entidad {
 
     protected float hpAnimado;
     private Cinematica cinematicaHp;
+    private Vector2 posicionBase;
 
     private static final BarraColores[] COLORES_HP_BARRA = {
         // Rojo
@@ -55,10 +58,10 @@ public class HpCaja extends Entidad {
         int barraHpX, int barraHpY
     ) {
         super(
-            new EntidadBuilder()
-                .conPosicion(x, y),
+            new EntidadBuilder(),
             sprite
         );
+        this.posicionBase = new Vector2(x, y);
 
         this.nombreX = nombreX;
         this.nombreY = nombreY;
@@ -66,6 +69,7 @@ public class HpCaja extends Entidad {
 
         this.barraHpX = barraHpX;
         this.barraHpY = barraHpY;
+        this.y = y;
 
         this.pokemon = skin.getPokemonElegido();
 
@@ -74,6 +78,17 @@ public class HpCaja extends Entidad {
 
         this.hpAnimado = pokemon.getHpMaximo();
         this.cinematicaHp = new Cinematica();
+        ocultar();
+    }
+
+    public void ocultar() {}
+
+    public MoverPaso mostrar() {
+        return new MoverPaso(
+            x, posicionBase.x,
+            velocidad,
+            (x) -> this.x = x
+        );
     }
 
     public void dibujarBarra(

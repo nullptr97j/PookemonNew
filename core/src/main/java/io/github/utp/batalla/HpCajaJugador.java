@@ -23,6 +23,11 @@ public class HpCajaJugador extends HpCaja {
             47, 17
         );
         animacionFlotar = new AnimacionFlotar(0.75f, 2);
+        velocidad = 200.0f;
+    }
+
+    public void ocultar() {
+        x = Consts.ANCHO+textura.getAncho();
     }
 
     public void setAnimacionFlotar(AnimacionFlotar animacion) {

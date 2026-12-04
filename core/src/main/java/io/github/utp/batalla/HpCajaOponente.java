@@ -18,4 +18,8 @@ public class HpCajaOponente extends HpCaja {
             39, 17
         );
     }
+
+    public void ocultar() {
+        x = -textura.getAncho();
+    }
 }

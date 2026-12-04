@@ -12,6 +12,7 @@ public class TardePaso implements CinemaPaso {
 
     public void comenzar() {
         paso = pasoSupplier.get();
+        paso.comenzar();
     }
 
     public void actualizar(float dt) {

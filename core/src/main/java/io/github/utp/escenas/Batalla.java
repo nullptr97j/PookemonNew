@@ -68,7 +68,7 @@ public class Batalla extends Escena {
     private ControladorBatalla controlador;
 
     private HpCajaJugador hpJugador;
-    private HpCaja hpOponente;
+    private HpCajaOponente hpOponente;
     private DialogoPaso pasoDialogo;
 
     public Batalla(Entrada entrada, Ui ui, Fuente fuente, GestorEscenas gestor) {
@@ -191,6 +191,7 @@ public class Batalla extends Escena {
             .conPokemonJugador(pokemonJugador)
             .conPokemonOponente(pokemonOponente)
             .conMenuBatalla(menuBatalla)
+            .conHpCajas(hpJugador, hpOponente)
 
             .conFlashBlanco(flashBlanco)
             .construir(PASTO_OPONENTE_X, PASTO_JUGADOR_X, PASTO_JUGADOR_Y);
