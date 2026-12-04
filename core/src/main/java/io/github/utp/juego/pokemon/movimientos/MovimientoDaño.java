@@ -118,14 +118,20 @@ public class MovimientoDaño implements Movimiento {
                     }
                 }),
                 new SecuenciaPaso(
-                    new TweenPaso(1.0f, 0.0f, 0.2f, Interpolation.linear, a -> spriteDefensor.setOpacidad(a)),
-                    new TweenPaso(0.0f, 1.0f, 0.2f, Interpolation.linear, a -> spriteDefensor.setOpacidad(a)),
+                    new EsperaPaso(0.1f),
+                    new AccionPaso(() -> spriteDefensor.setOpacidad(0.0f)),
+                    new EsperaPaso(0.1f),
+                    new AccionPaso(() -> spriteDefensor.setOpacidad(1.0f)),
 
-                    new TweenPaso(1.0f, 0.0f, 0.2f, Interpolation.linear, a -> spriteDefensor.setOpacidad(a)),
-                    new TweenPaso(0.0f, 1.0f, 0.2f, Interpolation.linear, a -> spriteDefensor.setOpacidad(a)),
+                    new EsperaPaso(0.1f),
+                    new AccionPaso(() -> spriteDefensor.setOpacidad(0.0f)),
+                    new EsperaPaso(0.1f),
+                    new AccionPaso(() -> spriteDefensor.setOpacidad(1.0f)),
 
-                    new TweenPaso(1.0f, 0.0f, 0.2f, Interpolation.linear, a -> spriteDefensor.setOpacidad(a)),
-                    new TweenPaso(0.0f, 1.0f, 0.2f, Interpolation.linear, a -> spriteDefensor.setOpacidad(a))
+                    new EsperaPaso(0.1f),
+                    new AccionPaso(() -> spriteDefensor.setOpacidad(0.0f)),
+                    new EsperaPaso(0.1f),
+                    new AccionPaso(() -> spriteDefensor.setOpacidad(1.0f))
                 )
             )
         );
