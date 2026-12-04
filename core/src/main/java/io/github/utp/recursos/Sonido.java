@@ -14,6 +14,6 @@ public class Sonido {
 
     public void reproducir() {
         long id = sonido.play();
-        sonido.setVolume(id, Configuracion.singleton.getVolumen());
+        sonido.setVolume(id, Configuracion.getInstancia().getVolumen());
     }
 }

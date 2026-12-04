@@ -1,6 +1,5 @@
 package io.github.utp.batalla;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.Interpolation;
 import com.badlogic.gdx.math.Vector2;
@@ -90,8 +89,12 @@ public class HpCaja extends Entidad {
         Textura.dibujarRect(batch, x, y, anchoBarra, 1, colores.inferior);
     }
 
+    public float getHpAnimado() {
+        return Math.round(hpAnimado);
+    }
+
     private BarraColores obtenerColorBarra() {
-        float porcentaje = hpAnimado / pokemon.getHpMaximo();
+        float porcentaje = getHpAnimado() / pokemon.getHpMaximo();
         if (porcentaje > 0.5f) return COLORES_HP_BARRA[2];      // Verde
         if (porcentaje > 0.2f) return COLORES_HP_BARRA[1];      // Amarillo
         return COLORES_HP_BARRA[0];                              // Rojo
@@ -101,8 +104,8 @@ public class HpCaja extends Entidad {
         cinematicaHp.resetear();
         cinematicaHp.add(new TweenPaso(
             hpAnimado, nuevoHp,
-            0.5f,
-            Interpolation.fade,
+            1.0f,
+            Interpolation.linear,
             (hp) -> this.hpAnimado = hp
         ));
         cinematicaHp.comenzar();
@@ -144,7 +147,7 @@ public class HpCaja extends Entidad {
         dibujarBarra(
             batch,
             obtenerColorBarra(),
-            hpAnimado / pokemon.getHpMaximo()
+            getHpAnimado() / pokemon.getHpMaximo()
         );
     }
 }

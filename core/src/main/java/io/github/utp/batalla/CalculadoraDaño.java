@@ -2,6 +2,7 @@ package io.github.utp.batalla;
 
 import com.badlogic.gdx.math.MathUtils;
 
+import io.github.utp.juego.pokemon.Estadisticas;
 import io.github.utp.juego.pokemon.Pokemon;
 import io.github.utp.juego.pokemon.movimientos.MovimientoDaño;
 import io.github.utp.recursos.Audio;
@@ -39,9 +40,12 @@ public class CalculadoraDaño {
     }
 
     public static int calcularDaño(Pokemon atacante, Pokemon defensor, MovimientoDaño movimiento, Efectividad efectividad) {
+        Estadisticas atacanteEstadisticas = atacante.getEstadisticas();
+        Estadisticas defensorEstadisticas = defensor.getEstadisticas();
+
         int nivel = atacante.getNivel();
-        int ataque = atacante.getEstadisticas().ataque;
-        int defensa = defensor.getEstadisticas().defensa;
+        int ataque = movimiento.esEspecial() ? atacanteEstadisticas.ataqueEspecial : atacanteEstadisticas.ataque;
+        int defensa = movimiento.esEspecial() ? defensorEstadisticas.defensaEspecial : defensorEstadisticas.defensa;
         int potencia = movimiento.getPotencia();
 
         float daño = (((2.0f * nivel / 5.0f + 2.0f) * potencia * ataque / defensa) / 50.0f + 2.0f);

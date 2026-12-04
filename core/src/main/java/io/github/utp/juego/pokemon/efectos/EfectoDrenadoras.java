@@ -14,7 +14,7 @@ public class EfectoDrenadoras implements Efecto {
     
     @Override
     public int alFinalDeTurno(ContextoBatalla ctx, Pokemon objetivo, Pokemon beneficiario) {
-        int drenaje = Math.max(1, objetivo.getHpMaximo() / 8); // 1/8 del HP máximo
+        int drenaje = Math.max(1, objetivo.getHpMaximo() / 16); // 1/16 del HP máximo
         objetivo.recibirDaño(drenaje);
         beneficiario.curar(drenaje);
         

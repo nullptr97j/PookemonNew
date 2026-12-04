@@ -37,7 +37,7 @@ public class Musica {
             musicaReproduciendose.stop();
         }
 
-        float volumen = Configuracion.singleton.getVolumen();
+        float volumen = Configuracion.getInstancia().getVolumen();
 
         if (tieneIntro) {
             // Configurar volumenes

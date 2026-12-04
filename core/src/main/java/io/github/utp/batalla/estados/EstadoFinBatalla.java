@@ -71,7 +71,7 @@ public class EstadoFinBatalla implements EstadoBatalla {
         cinematicaFin.add(
             new AccionPaso(() -> {
                 ctx.pasoDialogo.marcarComenzado();
-                Audio.CURACION_SFX.reproducir();
+                Audio.CURACION_MUS.reproducir();
                 ctx.cajaDialogo.onMensajes(new String[] {
                     "La vida de tus Pokémones ha sido restaurada"
                 });

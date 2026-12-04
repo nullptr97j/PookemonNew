@@ -7,8 +7,8 @@ public class Audio {
     public static Sonido BULBASAUR_SFX;
     public static Sonido CHARMANDER_SFX;
     public static Sonido GOLPE_SFX, GOLPE_DEBIL, GOLPE_CRITICO;
-    public static Sonido CURACION_SFX;
 
+    public static Musica CURACION_MUS;
     public static Musica MENU_MUS;
     public static Musica BATALLA_MUS;
     public static Musica OPONENTE_MUS;
@@ -22,8 +22,6 @@ public class Audio {
         BULBASAUR_SFX = new Sonido("bulbasaur.ogg");
         CHARMANDER_SFX = new Sonido("charmander.ogg");
         
-        CURACION_SFX = new Sonido("curacion.ogg");
-
         GOLPE_SFX = new Sonido("golpe.ogg");
         GOLPE_DEBIL = new Sonido("golpe_debil.ogg");
         GOLPE_CRITICO = new Sonido("golpe_critico.ogg");
@@ -32,5 +30,6 @@ public class Audio {
         BATALLA_MUS = new Musica("batalla_mus");
         OPONENTE_MUS = new Musica("oponente_mus");
         VICTORIA_MUS = new Musica("victoria_mus");
+        CURACION_MUS = new Musica("curacion_mus");
     }
 }

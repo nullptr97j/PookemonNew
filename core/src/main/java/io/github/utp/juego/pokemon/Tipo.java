@@ -30,7 +30,7 @@ public enum Tipo {
     }
 
     public Efectividad obtenerEfectividadContra(Tipo defensor) {
-        if (fuerteContra == defensor) return Efectividad.valueOf(null, null);
+        if (fuerteContra == defensor) return Efectividad.Critico;
         if (debilContra == defensor) return Efectividad.Debil;
         return Efectividad.Normal;
     }

@@ -92,7 +92,7 @@ public class MovimientoEstado implements Movimiento {
     }
 
     private void aplicarCambio(Pokemon p, Stat stat, int etapas) {
-        float multiplicador = 1.0f + (etapas * 0.5f);
+        float multiplicador = 1.0f + (etapas * 0.25f);
         if (multiplicador < 0.25f) multiplicador = 0.25f;
         if (multiplicador > 4.0f) multiplicador = 4.0f;
 

@@ -24,6 +24,7 @@ public class MovimientoDaño implements Movimiento {
     private final int potencia;
     private final int precision;
     private final int ppMaximo;
+    private boolean ataqueEspecial = false;
     private int pp;
 
     public MovimientoDaño(String nombre, Tipo tipo, int potencia, int precision, int pp) {
@@ -33,6 +34,15 @@ public class MovimientoDaño implements Movimiento {
         this.precision = precision;
         this.pp = pp;
         this.ppMaximo = pp;
+    }
+
+    public MovimientoDaño marcarAtaqueEspecial(boolean ataqueEspecial) {
+        this.ataqueEspecial = ataqueEspecial;
+        return this;
+    }
+
+    public boolean esEspecial() {
+        return ataqueEspecial;
     }
 
     @Override public void reiniciar() {

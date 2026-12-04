@@ -2,6 +2,7 @@ package io.github.utp.entidad;
 
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.utp.sistemas.Textura;
+import io.github.utp.sistemas.cinematica.MoverPaso;
 
 public class Entidad {
     public float x = 0.0f, y = 0.0f;
@@ -53,6 +54,14 @@ public class Entidad {
             (int)x, (int)y,
             escalaX, escalaY,
             voltearX, voltearY
+        );
+    }
+
+    public MoverPaso moverX(float destinoX, float velocidad) {
+        return new MoverPaso(
+            x, destinoX,
+            velocidad,
+            x -> this.x = x
         );
     }
 }

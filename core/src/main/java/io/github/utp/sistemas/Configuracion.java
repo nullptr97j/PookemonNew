@@ -1,9 +1,23 @@
+
 package io.github.utp.sistemas;
 
 public class Configuracion {
-    private float volumen = 0.2f;
+    private float volumen = 0.75f;
 
-    public final static Configuracion singleton = new Configuracion();
+    //SINGLETON
+
+    // Atributo privado
+    private final static Configuracion singleton = getInstancia();
+
+    // Constructor privado
+    private Configuracion (){
+    }
+
+    // Metodo estático para obtener la instancia
+    public static Configuracion getInstancia(){
+        if (singleton == null) return new Configuracion();
+        return singleton;
+    }
 
     public void setVolumen(float volumen) {
         this.volumen = volumen;

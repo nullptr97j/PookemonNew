@@ -17,18 +17,20 @@ public class Charmander extends Pokemon {
                 Sprites.CHARMANDER_DETRAS,
                 Audio.CHARMANDER_SFX
             )
+            .conTipo(Tipo.FUEGO)
             .conNombre("Charmander")
-            .conHp(41)
+            .conHp(39)
             .conNivel(15)
-            .conAtaque(200)
-            .conDefensa(22)
-            .conAtaqueEspecial(27)
-            .conDefensaEspecial(24)
-            .conVelocidad(29)
+            .conAtaque(52)
+            .conDefensa(43)
+            .conAtaqueEspecial(60)
+            .conDefensaEspecial(50)
+            .conVelocidad(65)
             .conMovimientos(
                 new MovimientoDaño("Arañazo", Tipo.NORMAL, 40, 100, 35),
                 new MovimientoEstado("Gruñido", Tipo.NORMAL, 100, 40, List.of(new CambioStat(false, Stat.ATAQUE, -1))),
-                new MovimientoDaño("Ascuas", Tipo.FUEGO, 40, 100, 25),
+                new MovimientoDaño("Ascuas", Tipo.FUEGO, 40, 100, 25)
+                    .marcarAtaqueEspecial(true),
                 new MovimientoEstado("PantallaHumo", Tipo.NORMAL, 100, 20, List.of(new CambioStat(false, Stat.VELOCIDAD, -1)))
             )
         );

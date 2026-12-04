@@ -1,6 +1,5 @@
 package io.github.utp.juego.pokemon;
 
-import io.github.utp.Consts;
 import io.github.utp.juego.Animaciones;
 import io.github.utp.juego.pokemon.movimientos.Movimiento;
 import io.github.utp.recursos.Sonido;
