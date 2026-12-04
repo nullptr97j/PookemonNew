@@ -7,6 +7,7 @@ public class Audio {
     public static Sonido BULBASAUR_SFX;
     public static Sonido CHARMANDER_SFX;
     public static Sonido GOLPE_SFX, GOLPE_DEBIL, GOLPE_CRITICO;
+    public static Sonido BAJAR_STATS_SFX;
 
     public static Musica CURACION_MUS;
     public static Musica MENU_MUS;
@@ -21,6 +22,8 @@ public class Audio {
         PIKACHU_SFX = new Sonido("pikachu.ogg");
         BULBASAUR_SFX = new Sonido("bulbasaur.ogg");
         CHARMANDER_SFX = new Sonido("charmander.ogg");
+
+        BAJAR_STATS_SFX = new Sonido("bajar_stats.ogg");
         
         GOLPE_SFX = new Sonido("golpe.ogg");
         GOLPE_DEBIL = new Sonido("golpe_debil.ogg");

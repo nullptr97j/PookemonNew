@@ -5,6 +5,7 @@ import io.github.utp.batalla.ContextoBatalla;
 import io.github.utp.entidad.PokemonSprite;
 import io.github.utp.juego.pokemon.Pokemon;
 import io.github.utp.juego.pokemon.Tipo;
+import io.github.utp.recursos.Audio;
 import io.github.utp.sistemas.cinematica.AccionPaso;
 import io.github.utp.sistemas.cinematica.Cinematica;
 import io.github.utp.sistemas.cinematica.EsperaPaso;
@@ -79,6 +80,7 @@ public class MovimientoEstado implements Movimiento {
                     Pokemon target = cambio.esUsuario ? usuario : objetivo;
                     aplicarCambio(target, cambio.stat, cambio.etapas);
                 }
+                Audio.BAJAR_STATS_SFX.reproducir();
             })
         );
 

@@ -29,6 +29,8 @@ public class TransicionBatalla implements Transicion {
     private static final float TIEMPO_ROTACION = 0.05f;  // Tiempo entre cada "salto" de ángulo
     private static final float ANGULO_POR_SALTO = 45.0f;  // 8 saltos = rotación completa
     
+    private static final float PROGRESO_MAXIMO = 1.0f + (32.0f / Consts.ANCHO);
+    
     private float[] progresoBarras = new float[NUM_BARRAS];
     private float[] rotacionPokebolas = new float[NUM_BARRAS];
     private float[] timerRotacion = new float[NUM_BARRAS];
@@ -124,9 +126,9 @@ public class TransicionBatalla implements Transicion {
             float tiempoBarra = tiempoBarras - (i * OFFSET_ENTRE_BARRAS);
             
             if (tiempoBarra > 0) {
-                float progreso = Math.min(1.0f, (tiempoBarra * VELOCIDAD_BARRA) / Consts.ANCHO);
+                float progreso = Math.min(PROGRESO_MAXIMO, (tiempoBarra * VELOCIDAD_BARRA) / Consts.ANCHO);
                 progresoBarras[i] = progreso;
-                
+
                 // Rotacion
                 timerRotacion[i] += dt;
                 if (timerRotacion[i] >= TIEMPO_ROTACION) {
@@ -138,7 +140,7 @@ public class TransicionBatalla implements Transicion {
                     }
                 }
                 
-                if (progreso < 1.0f) {
+                if (progreso < PROGRESO_MAXIMO) {
                     barrasCompletadas = false;
                 }
             } else {
@@ -193,7 +195,8 @@ public class TransicionBatalla implements Transicion {
         // Dibujar barras negras
         for (int i = 0; i < NUM_BARRAS; i++) {
             float y = i * ALTO_BARRA;
-            float anchoBarra = progresoBarras[i] * Consts.ANCHO;
+            // La barra negra nunca debe exceder el ancho de la pantalla (1.0f)
+            float anchoBarra = Math.min(1.0f, progresoBarras[i]) * Consts.ANCHO;
             
             if (anchoBarra > 0) {
                 if (direccionBarras[i]) {
@@ -207,7 +210,8 @@ public class TransicionBatalla implements Transicion {
         
         // Dibujar pokebolas con rotacion
         for (int i = 0; i < NUM_BARRAS; i++) {
-            if (progresoBarras[i] > 0 && progresoBarras[i] < 1.0f) {
+            // Permitir dibujar hasta que alcance PROGRESO_MAXIMO
+            if (progresoBarras[i] > 0 && progresoBarras[i] <= PROGRESO_MAXIMO) {
                 float y = i * ALTO_BARRA;
                 float x;
                 float centroY = y + (ALTO_BARRA / 2);
