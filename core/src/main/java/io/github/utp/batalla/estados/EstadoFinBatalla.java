@@ -31,7 +31,7 @@ public class EstadoFinBatalla implements EstadoBatalla {
             : ctx.spritePkmJugador;
         
         String mensaje = victoria 
-            ? "¡" + ctx.pokemonOponente.getNombre() + " se debilitó! ¡Ganaste la batalla!"
+            ? "¡" + ctx.pokemonOponente.getNombre() + " enemigo se debilitó! ¡Ganaste la batalla!"
             : "¡" + ctx.pokemonJugador.getNombre() + " se debilitó! Perdiste la batalla.";
 
         cinematicaFin = new Cinematica();
@@ -58,14 +58,14 @@ public class EstadoFinBatalla implements EstadoBatalla {
             ctx.pasoDialogo.marcarComenzado();
             if (victoria) {
                 ctx.cajaDialogo.onMensajes(new String[] {
-                    "Vaya... !No sabía que eras tan buen entrenador!",
-                    "No me contento, ¡Hagamos una revancha!"
+                    "Vaya... ¡No sabía que eras tan buen entrenador!",
+                    "No me contento, ¡Tengamos una revancha!"
                 });
             }
             else {
                 ctx.cajaDialogo.onMensajes(new String[] {
                     "Wow, ¡lo hiciste excelente!",
-                    "Mejor suerte para la próxima",
+                    "Mejor suerte para la próxima.",
                     "¿Quieres una revancha?"
                 });
             }
@@ -76,7 +76,7 @@ public class EstadoFinBatalla implements EstadoBatalla {
                 ctx.pasoDialogo.marcarComenzado();
                 Audio.CURACION_MUS.reproducir();
                 ctx.cajaDialogo.onMensajes(new String[] {
-                    "La vida de tus Pokémones ha sido restaurada"
+                    "La vida de tus Pokémones ha sido restaurada."
                 });
             })
         );

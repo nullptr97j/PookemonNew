@@ -60,7 +60,7 @@ public class PokemonSprite extends SpriteAnimado {
     }
 
     public void setAura(float opacidad) {
-        color.set(Color.PURPLE);
+        color.set(Color.WHITE);
         color.a = opacidad;
     }
 

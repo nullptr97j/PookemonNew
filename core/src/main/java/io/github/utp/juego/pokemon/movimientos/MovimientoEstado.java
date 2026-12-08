@@ -9,6 +9,7 @@ import io.github.utp.recursos.Audio;
 import io.github.utp.sistemas.cinematica.AccionPaso;
 import io.github.utp.sistemas.cinematica.Cinematica;
 import io.github.utp.sistemas.cinematica.EsperaPaso;
+import io.github.utp.sistemas.cinematica.MoverPaso;
 import io.github.utp.sistemas.cinematica.ParaleloPaso;
 import io.github.utp.sistemas.cinematica.TweenPaso;
 
@@ -62,15 +63,22 @@ public class MovimientoEstado implements Movimiento {
 
     @Override
     public void ejecutar(ContextoBatalla ctx, Cinematica cinematica, boolean esJugador) {
-        PokemonSprite spriteUsuario = ctx.getAtacante(esJugador);
+        PokemonSprite spriteAtacante = ctx.getAtacante(esJugador);
+        PokemonSprite spriteDefensor = ctx.getDefensor(esJugador);
         Pokemon objetivo = ctx.getDefensor(esJugador).getPokemon();
-        Pokemon usuario = spriteUsuario.getPokemon();
+        Pokemon usuario = spriteDefensor.getPokemon();
 
+        // Movimiento de ataque de estado al pokemon
+        float posY = spriteAtacante.y;
+        float desplazamiento = esJugador ? 5f : 3f;
+
+        cinematica.add(new MoverPaso(posY, posY + desplazamiento, 40f, y -> spriteAtacante.y = y));
+        cinematica.add(new MoverPaso(posY + desplazamiento, posY, 40f, y -> spriteAtacante.y = y));
         // 3 parpadeos de aura
         for (int i = 0; i < 3; i++) {
             cinematica.add(new ParaleloPaso(
-                new TweenPaso(1.0f, 0.3f, 0.2f, Interpolation.linear, a -> spriteUsuario.setAura(a)),
-                new TweenPaso(0.3f, 1.0f, 0.2f, Interpolation.linear, a -> spriteUsuario.setAura(a))
+                new TweenPaso(1.0f, 0.3f, 0.2f, Interpolation.linear, a -> spriteDefensor.setAura(a)),
+                new TweenPaso(0.3f, 1.0f, 0.2f, Interpolation.linear, a -> spriteDefensor.setAura(a))
             ));
         }
 
@@ -85,7 +93,7 @@ public class MovimientoEstado implements Movimiento {
         );
 
         cinematica.add(new AccionPaso(() -> {
-            spriteUsuario.setColor(Color.WHITE);
+            spriteDefensor.setColor(Color.WHITE);
             ctx.pasoDialogo.marcarComenzado();
             ctx.cajaDialogo.onMensajes(new String[] { generarMensajeEfecto(usuario, objetivo) });
         }));

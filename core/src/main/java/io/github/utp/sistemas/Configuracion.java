@@ -1,8 +1,7 @@
-
 package io.github.utp.sistemas;
 
 public class Configuracion {
-    private float volumen = 0.75f;
+    private float volumen = 0.25f;
 
     //SINGLETON
 
@@ -14,7 +13,7 @@ public class Configuracion {
     }
 
     // Metodo estático para obtener la instancia
-    public static Configuracion getInstancia(){
+    public static Configuracion getInstancia() {
         if (singleton == null) {
             singleton = new Configuracion();
         }

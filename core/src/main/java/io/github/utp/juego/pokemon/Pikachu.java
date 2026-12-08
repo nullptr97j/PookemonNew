@@ -27,7 +27,7 @@ public class Pikachu extends Pokemon {
             .conDefensaEspecial(50)
             .conVelocidad(90)
             .conMovimientos(
-                new MovimientoEstado("Gruñido", Tipo.NORMAL, 100, 40, List.of(new CambioStat(false, Stat.ATAQUE, -1))),
+                new MovimientoDaño("AtqRápido", Tipo.NORMAL, 40, 100, 30),
                 new MovimientoDaño("Impactrueno", Tipo.ELECTRICO, 40, 100, 30)
                     .marcarAtaqueEspecial(true),
                 new MovimientoEstado("Látigo", Tipo.NORMAL, 100, 30, List.of(new CambioStat(false, Stat.DEFENSA, -1))),

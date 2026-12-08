@@ -53,10 +53,6 @@ public class Recursos {
         };
     }
 
-    public static void setInstancia(Recursos recursos) {
-        Recursos.instancia = recursos;
-    }
-
     public static Recursos getInstancia() {
         if (instancia == null) {
             instancia = new Recursos();

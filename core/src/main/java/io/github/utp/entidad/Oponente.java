@@ -99,8 +99,8 @@ public class Oponente extends Humano {
             notificarDialogo(new String[] {
                 "¡Hola, " + jugador.getSkin().getNombre() + "!",
                 "¡Que gusto verte en el estadio Pokémon!",
-                "Hm, ¿Te gustaría tener una batalla Pokémon?",
-                "¡Claro! Preparate, ¡He estado entrenando!"
+                "He estado entrenando para nuestra siguiente batalla.",
+                "¿Estás listo?"
             });
         }))
         .add(pasoDialogo);
