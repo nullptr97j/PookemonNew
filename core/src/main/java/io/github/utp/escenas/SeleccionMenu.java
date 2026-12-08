@@ -61,7 +61,9 @@ public class SeleccionMenu extends Escena {
             Consts.ANCHO-16, 96
         );
 
-        ObservadorElemento observador = new ObservadorConfirmar((elemento) -> abrirMenuPokemon());
+        ObservadorElemento observador = new ObservadorConfirmar(
+            (elemento) -> abrirMenuPokemon()
+        );
 
         menu.setId(submenu.ordinal());
         menu.agregarElemento(

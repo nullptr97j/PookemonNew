@@ -64,7 +64,7 @@ public class MenuBatalla {
         }
 
         public void onConfirmar(Elemento elemento) {
-            onConfirmar.run();;
+            onConfirmar.run();
         }
 
         public void onSeleccionado(Elemento elemento) {

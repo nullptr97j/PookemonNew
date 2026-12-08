@@ -10,11 +10,12 @@ public class EjecutorMovimiento {
             ContextoBatalla ctx,
             Cinematica cinematica,
             Movimiento movimiento,
-            boolean esJugador) {
+            boolean esJugador
+        ) {
 
         int precision = movimiento.getPrecision();
         int random = (int) (Math.random() * 100) + 1;
-        boolean movimientoFallo = precision > random;
+        boolean movimientoFallo = precision <= random;
 
         Pokemon atacante = ctx.getAtacante(esJugador).getPokemon();
         cinematica.add(new AccionPaso(() -> movimiento.gastarPp()));
