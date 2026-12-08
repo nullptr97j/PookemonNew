@@ -23,6 +23,7 @@ public class MoverPaso implements CinemaPaso {
         actual = comienzo;
         terminado = false;
     }
+    
     public void actualizar(float dt) {
         float delta = dt * velocidad;
         if (actual < meta) {
@@ -36,5 +37,8 @@ public class MoverPaso implements CinemaPaso {
         }
         consumidor.accept(actual);
     }
-    public boolean terminado() { return terminado; }
+
+    public boolean terminado() {
+        return terminado;
+    }
 }

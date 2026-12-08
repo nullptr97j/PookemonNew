@@ -24,7 +24,11 @@ public class TweenPaso implements CinemaPaso {
         this.consumidor = consumidor;
     }
 
-    public void comenzar() { pasado = 0.0f; consumidor.accept(desde); }
+    public void comenzar() {
+        pasado = 0.0f;
+        consumidor.accept(desde);
+    }
+
     public void actualizar(float delta) {
         pasado += delta;
         float t = Math.min(1f, pasado / duracion);
