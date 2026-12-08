@@ -10,7 +10,7 @@ public class Configuracion {
     private static Configuracion singleton;
 
     // Constructor privado
-    private Configuracion (){
+    private Configuracion() {
     }
 
     // Metodo estático para obtener la instancia
