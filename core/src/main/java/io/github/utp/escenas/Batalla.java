@@ -5,10 +5,8 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import io.github.utp.Consts;
 import io.github.utp.batalla.transicion.IntroBatallaBuilder;
 import io.github.utp.batalla.transicion.ParticulasViento;
-import io.github.utp.batalla.AnimacionFlotar;
 import io.github.utp.batalla.ContextoBatalla;
 import io.github.utp.batalla.ControladorBatalla;
-import io.github.utp.batalla.HpCaja;
 import io.github.utp.batalla.HpCajaJugador;
 import io.github.utp.batalla.HpCajaOponente;
 import io.github.utp.batalla.MenuBatalla;
@@ -16,11 +14,9 @@ import io.github.utp.batalla.estados.EstadoSeleccionAccion;
 import io.github.utp.batalla.transicion.CortinaVertical;
 import io.github.utp.entidad.Entidad;
 import io.github.utp.entidad.EntidadBuilder;
-import io.github.utp.entidad.Entrenador;
 import io.github.utp.entidad.EntrenadorJugador;
 import io.github.utp.entidad.EntrenadorOponente;
 import io.github.utp.entidad.PokemonSprite;
-import io.github.utp.entidad.SpriteAnimado;
 import io.github.utp.juego.Entrada;
 import io.github.utp.juego.Escena;
 import io.github.utp.juego.JugadorSkin;
@@ -29,7 +25,6 @@ import io.github.utp.recursos.Recursos;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.FabricaEscena;
 import io.github.utp.sistemas.GestorEscenas;
-import io.github.utp.sistemas.Textura;
 import io.github.utp.sistemas.cinematica.Cinematica;
 import io.github.utp.sistemas.cinematica.DialogoPaso;
 import io.github.utp.ui.CajaDialogo;
@@ -167,7 +162,6 @@ public class Batalla extends Escena {
             ui, entrada,
             cajaDialogo, fuente,
             fuenteMini,
-            hpJugador, hpOponente,
             pokemonJugador
         );
 

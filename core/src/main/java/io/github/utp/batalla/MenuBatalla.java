@@ -31,7 +31,6 @@ public class MenuBatalla {
     private PokemonSprite pokemonJugador;
     private Textura tiles[] = Sprites.CAJA_FRAMES;
     private Entrada entrada;
-    private HpCaja hpOponente, hpJugador;
 
     private final int MENU_PRINCIPAL_X = 120;
     private final int MENU_PRINCIPAL_Y = 112;
@@ -78,7 +77,6 @@ public class MenuBatalla {
         ObservadorDialogo observadorDialogo,
         Fuente fuente,
         Fuente fuenteMini,
-        HpCaja hpJugador, HpCaja hpOponente,
         PokemonSprite pokemon
     ) {
         this.ui = ui;
@@ -87,8 +85,6 @@ public class MenuBatalla {
         this.pokemonJugador = pokemon;
         this.entrada = entrada;
         this.observadorDialogo = observadorDialogo;
-        this.hpJugador = hpJugador;
-        this.hpOponente = hpOponente;
 
         ui.limpiarObservadores();
         ObservadorMenu observadorMenu = (menuAbiertoId, _menuCerradoId) -> {
