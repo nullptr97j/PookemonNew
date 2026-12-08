@@ -17,7 +17,7 @@ public class Recursos {
     private JugadorSkin[] skins;
     private JugadorSkin skinElegida;
 
-    public void cargar() {
+    private Recursos() {
         fuente = new Fuente(
             Sprites.FUENTE,
             "ABCDEFGHIJKLMNOPQRSTUVWXYZ" + 
@@ -58,6 +58,9 @@ public class Recursos {
     }
 
     public static Recursos getInstancia() {
+        if (instancia == null) {
+            instancia = new Recursos();
+        }
         return instancia;
     }
     

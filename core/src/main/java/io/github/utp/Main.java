@@ -10,7 +10,6 @@ import io.github.utp.escenas.SeleccionMenu;
 import io.github.utp.juego.Escena;
 import io.github.utp.juego.Juego;
 import io.github.utp.recursos.Audio;
-import io.github.utp.recursos.Recursos;
 import io.github.utp.recursos.Sprites;
 import io.github.utp.sistemas.GestorEscenas;
 
@@ -22,10 +21,6 @@ public class Main extends Game {
     public void create() {
         Sprites.cargar();
         Audio.cargar();
-
-        Recursos recursos = new Recursos();
-        recursos.cargar();
-        Recursos.setInstancia(recursos);
         
         juego = new Juego(this);
         gestorEscenas = new GestorEscenas(this, juego); 
