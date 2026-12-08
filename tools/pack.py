@@ -11,7 +11,7 @@ try:
 except ImportError:
     Sprite = None  # Gracefully handle missing dependency if only PNGs exist
 
-PAGE_SIZE = 2048
+PAGE_SIZE = 1024
 PADDING = 1
 CLASS_NAME = "Sprites"
 PACKAGE = "io.github.utp.recursos"

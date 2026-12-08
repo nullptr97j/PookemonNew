@@ -41,19 +41,22 @@ public class EstadoFinBatalla implements EstadoBatalla {
             ctx.cajaDialogo.onMensajes(new String[] { mensaje });
         }));
 
-        cinematicaFin.add(ctx.pasoDialogo);
+        cinematicaFin.add(ctx.pasoDialogo)
+            .add(new AccionPaso(() -> {
+                if (victoria) {
+                    Audio.VICTORIA_MUS.reproducir(true);
+                }
+            }));
         float metaX = ctx.spriteOponente.getPosicionBase().x;
         if (!victoria) {
             metaX += 20.0f;
         }
-
         cinematicaFin.add(
             ctx.spriteOponente.moverX(metaX)
         );
         cinematicaFin.add(new AccionPaso(() -> {
             ctx.pasoDialogo.marcarComenzado();
             if (victoria) {
-                Audio.VICTORIA_MUS.reproducir(true);
                 ctx.cajaDialogo.onMensajes(new String[] {
                     "Vaya... !No sabía que eras tan buen entrenador!",
                     "No me contento, ¡Hagamos una revancha!"

@@ -21,13 +21,14 @@ public class Entrada {
         Keys.Z, Keys.X
     };
 
-    // Rastrea el estado de los botones del control en el frame anterior 
+    // Rastrea el estado de los botones del control en el frame anterior
     // para emular el comportamiento de "isKeyJustPressed"
     private boolean[] botonesControllerAnterior = new boolean[Boton.values().length];
 
-    public Entrada() {}
+    public Entrada() {
+    }
 
-    /** Obtiene el primer controlador conectado de forma segura. */
+    // Obtiene el primer controlador conectado de forma segura
     private Controller getController() {
         if (Controllers.getControllers().size > 0) {
             return Controllers.getControllers().first();
@@ -35,22 +36,22 @@ public class Entrada {
         return null;
     }
 
-    /** Evalúa si un botón específico del controlador está activo (D-pad o Stick). */
+    // Evalua si un boton especifico del controlador esta activo (D-pad o Stick)
     private boolean isControllerButtonActive(Controller c, Boton boton) {
         ControllerMapping map = c.getMapping();
         switch (boton) {
             case Up:
-                return c.getAxis(map.axisLeftY) < -0.5f || 
-                       c.getButton(map.buttonDpadUp);
+                return c.getAxis(map.axisLeftY) < -0.5f ||
+                        c.getButton(map.buttonDpadUp);
             case Down:
-                return c.getAxis(map.axisLeftY) > 0.5f || 
-                       c.getButton(map.buttonDpadDown);
+                return c.getAxis(map.axisLeftY) > 0.5f ||
+                        c.getButton(map.buttonDpadDown);
             case Left:
-                return c.getAxis(map.axisLeftX) < -0.5f || 
-                       c.getButton(map.buttonDpadLeft);
+                return c.getAxis(map.axisLeftX) < -0.5f ||
+                        c.getButton(map.buttonDpadLeft);
             case Right:
-                return c.getAxis(map.axisLeftX) > 0.5f || 
-                       c.getButton(map.buttonDpadRight);
+                return c.getAxis(map.axisLeftX) > 0.5f ||
+                        c.getButton(map.buttonDpadRight);
             case Start:
                 return c.getButton(map.buttonStart);
             case Select:
@@ -64,24 +65,19 @@ public class Entrada {
         }
     }
 
-    public boolean botonPresionado(Boton boton) {
+    boolean mandoBotonPresionado(Boton boton) {
         int index = boton.ordinal();
-
-        // 1. Prioridad al Teclado (nativamente tiene "just pressed")
-        if (Gdx.input.isKeyJustPressed(teclas[index])) {
-            return true;
-        }
-
-        // 2. Verificar Controlador
+        // Verificar Controlador
         Controller c = getController();
         if (c != null) {
             boolean estadoActual = isControllerButtonActive(c, boton);
-            // Solo retorna true si está presionado AHORA, pero NO lo estaba en el frame anterior
+            // Solo retorna true si esta presionado AHORA, pero NO lo estaba en el frame
+            // anterior
             boolean fuePresionado = estadoActual && !botonesControllerAnterior[index];
-            
+
             // Actualizamos el estado para el próximo frame
             botonesControllerAnterior[index] = estadoActual;
-            
+
             return fuePresionado;
         }
 
@@ -90,13 +86,24 @@ public class Entrada {
         return false;
     }
 
+    public boolean botonPresionado(Boton boton) {
+        int index = boton.ordinal();
+        boolean botonMandoPresionado = mandoBotonPresionado(boton);
+
+        // Prioridad al Teclado
+        if (Gdx.input.isKeyJustPressed(teclas[index])) {
+            return true;
+        }
+        return botonMandoPresionado;
+    }
+
     public boolean botonSostenido(Boton boton) {
-        // 1. Prioridad al Teclado
+        // Prioridad al Teclado
         if (Gdx.input.isKeyPressed(teclas[boton.ordinal()])) {
             return true;
         }
 
-        // 2. Verificar Controlador
+        // Verificar Controlador
         Controller c = getController();
         if (c != null) {
             return isControllerButtonActive(c, boton);
